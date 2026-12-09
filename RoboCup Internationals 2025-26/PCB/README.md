@@ -18,9 +18,9 @@ The previous main board revision is archived in
 
 ## Power board: the `24V_Out1` label
 
-One output header on the Power PCB is labelled `24V_Out1` on the silkscreen. That
-label is from the first plan, a 24 V supply for the solenoid kicker. The solenoid
-later ran at 48 V from a stronger boost converter.
+The step-up converter's output terminal on the Power PCB is labelled `24V_Out1` on
+the silkscreen. That label is from the first plan, a 24 V supply for the solenoid
+kicker. The solenoid later ran at 48 V from a stronger boost converter.
 
 ## Opening the sources
 
