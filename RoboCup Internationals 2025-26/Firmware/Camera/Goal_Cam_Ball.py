@@ -1,5 +1,5 @@
 # ============================================================================
-#  goal_cam.py  —  OpenMV H7 forward-facing goal vision for RCJ Lightweight
+#  goal_cam.py  —  OpenMV H7 forward-facing goal vision for RCJ Soccer Infrared
 #  VVS Ballers  |  single H7, NO mirror, looking forward  ->  Teensy 4.1
 # ----------------------------------------------------------------------------
 #  WHAT THIS DOES
@@ -9,7 +9,7 @@
 #   to face it, how far it is, and which CORNER is OPEN to shoot at (dodging the
 #   keeper). It does NOT aim by the ball — the IR ring stays your PRIMARY ball
 #   sensor — but it now ALSO detects the orange ball and draws its bearing in
-#   the IDE overlay (the 2026 Lightweight ball is orange AND emits IR, so the
+#   the IDE overlay (the 2026 Soccer Infrared ball is orange AND emits IR, so the
 #   camera can corroborate the IR ring). See the UART note at the bottom for
 #   sending the ball bearing to the Teensy for camera+IR fusion.
 #

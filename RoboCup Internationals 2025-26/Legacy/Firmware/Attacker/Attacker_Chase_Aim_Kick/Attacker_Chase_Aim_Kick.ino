@@ -1,7 +1,7 @@
 /*
   ============================================================================
   ATTACKER MAIN  -  IR CHASE + ULTRASONIC AVOID + CAMERA AIM-CORNER + KICK
-  Teensy 4.1 main board  |  RoboCup Junior Lightweight attacker
+  Teensy 4.1 main board  |  RoboCup Junior Soccer Infrared attacker
   ----------------------------------------------------------------------------
   REBUILT FROM the working ir_ball_chase_avoid_angle.ino with the SMALLEST
   changes needed for the four asks - everything else is byte-for-byte the old

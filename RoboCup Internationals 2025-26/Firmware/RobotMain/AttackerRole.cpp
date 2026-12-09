@@ -16,7 +16,7 @@ namespace {
 /*
   ============================================================================
   ATTACKER MAIN  -  IR CHASE + FUSED LINE/US BOUNDARY ESCAPE + CAMERA AIM + KICK
-  Teensy 4.1 main board  |  RoboCup Junior Lightweight attacker
+  Teensy 4.1 main board  |  RoboCup Junior Soccer Infrared attacker
   ----------------------------------------------------------------------------
   Sensor links and behaviour:
    - Line PCB receiver on Serial8 (RX8 = pin 34 <- Line PCB TX7/pin 29). Parses the
