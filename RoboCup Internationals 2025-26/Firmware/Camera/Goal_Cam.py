@@ -1,5 +1,5 @@
 # ============================================================================
-#  goal_cam.py  —  OpenMV H7 forward-facing goal vision for RCJ Lightweight
+#  goal_cam.py  —  OpenMV H7 forward-facing goal vision for RCJ Soccer Infrared
 #  VVS Ballers  |  single H7, NO mirror, looking forward  ->  Teensy 4.1
 # ----------------------------------------------------------------------------
 #  WHAT THIS DOES
