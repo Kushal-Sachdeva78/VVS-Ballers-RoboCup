@@ -187,8 +187,9 @@ RoboCup Internationals 2025-26/
 ## Build & flash
 
 All boards build in the **Arduino IDE** (each sketch folder is named to match its
-`.ino`); the Teensy/Nano sketches also build under **PlatformIO** via the
-`platformio.ini` in each folder.
+`.ino`), with Teensyduino for the Teensy 4.1 boards, or with **arduino-cli**. The
+exact core and library versions they build with are listed in
+[`Firmware/README.md`](Firmware/README.md#builds-with).
 
 | Target | Board setting | Libraries / notes |
 |---|---|---|
@@ -198,9 +199,6 @@ All boards build in the **Arduino IDE** (each sketch folder is named to match it
 | Ultrasonic | Arduino Nano Every (megaAVR) | none; *Registers emulation → None (ATMEGA4809)* |
 | Motor-current | Arduino Nano Every | none |
 | Camera | OpenMV H7 | save `Goal_Cam.py` to the H7 flash as `main.py` |
-
-PlatformIO example: `pio run -e teensy41 -t upload` (Teensy) or
-`pio run -e nano_every -t upload` (Nano).
 
 ## Inter-board links (summary)
 

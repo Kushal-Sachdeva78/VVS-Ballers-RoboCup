@@ -6,8 +6,7 @@ the four field walls / nearby robots and streams the four distances to the main
 PCB over a **framed, CRC-checked UART packet** — built for a fast robot on the
 **182 cm × 243 cm** field, so the values are *accurate, fast, and correct*.
 
-Two sketches, each opens directly in the **Arduino IDE** and also builds under
-PlatformIO:
+Two sketches, each opens directly in the **Arduino IDE**:
 
 | Folder (open the matching `.ino`) | What it is |
 |---|---|
@@ -120,12 +119,7 @@ it does not touch the `Serial1` data link.
 5. Select the **Port**, click **Upload**.
 6. **Tools ▸ Serial Monitor @115200** → live `F=… R=… B=… L=… mm  ~Hz` stream.
 
-### PlatformIO (optional — same folder)
-```powershell
-python -m platformio run   -d "Ultrasonic_NanoEvery"            # build
-python -m platformio run   -d "Ultrasonic_NanoEvery" -t upload  # build + upload
-python -m platformio device monitor -b 115200                   # USB monitor
-```
+With arduino-cli the same board setting is `arduino:megaavr:nona4809:mode=off`.
 
 ---
 
