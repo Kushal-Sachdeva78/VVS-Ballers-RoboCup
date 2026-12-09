@@ -54,8 +54,8 @@ is made against those facts — score in the goal, never cross the line, stay le
 
 | Member | Roles |
 |---|---|
-| **Kushal Sachdeva** (Team Leader) | Electrical, Software & CAD |
-| **Darsh Goel** | Mechanical & CAD |
+| **Kushal Sachdeva** (Team Leader) | Electronics, firmware and CAD |
+| **Darsh Goel** | Mechanical: assembled both robots, set the sensor positions, helped design the omni wheels |
 
 Region: **India** · League: **RoboCupJunior Soccer Infrared**
 
