@@ -108,14 +108,16 @@ IR link), keeping the fast sensor loops off the main control CPU.
 | Board | MCU | Does | KiCad | Firmware |
 |---|---|---|---|---|
 | **Main** | Teensy 4.1 | Drive (4x DRV8263H), BNO055 IMU, capture sensor, kicker relay, all links | `PCB/Main` | `Firmware/Attacker`, `Firmware/Defender` |
-| **IR ring** | Teensy 4.1 | 16x TSSP58038 for ball bearing and distance | `PCB/IR` | `Firmware/IR_Ball_Sensor` |
-| **Line ring** | Teensy 4.1 | 4x QTR-MD-05A (18 ch) for white-line detection | `PCB/Line` | `Firmware/Line_Sensor` |
+| **IR ring** | Teensy 4.1 | 16x TSSP58038 for ball bearing and distance | `PCB/IR` | `Firmware/IR_Ball_Sensor/Code2_Calibrated` |
+| **Line ring** | Teensy 4.1 | 4x QTR-MD-05A (18 ch) for white-line detection | `PCB/Line` | `Firmware/Line_Sensor/Line_PCB_Detect` |
 | **Ultrasonic** | Arduino Nano Every | 4x HC-SR04 for wall distances | `PCB/Ultrasonic` | `Firmware/Ultrasonic` |
 | **Camera** | OpenMV H7 | Goal / keeper / open-corner vision | - | `Firmware/Camera` |
-| **Power** | - | 12 V / 5 V / 3.3 V rails + 48 V solenoid boost | `PCB/Power` | - |
-| **Motor-current** (optional) | Arduino Nano Every | DRV8263H stall / over-current watchdog | - | `Firmware/Motor_Current` |
+| **Power** | - | 12 V / 5 V / 3.3 V rails + 48 V solenoid boost. The silkscreen label `24V_Out1` is from the first plan, a 24 V solenoid supply; the solenoid later ran at 48 V from a stronger boost converter. | `PCB/Power` | - |
+| **Motor-current limiter** | Arduino Nano Every | Reads each DRV8263H's IPROPI current output and coasts that motor (DRVOFF) whenever it is above ~1 A | - | `Firmware/Motor_Current/Motor_Current_Limit_1A` |
 
-Human-readable wiring PDFs for the Main, Power, IR, and Line boards are in
+The [Firmware README](RoboCup%20Internationals%202025-26/Firmware/README.md) marks
+the sketch each board ran at RoboCup 2026. Human-readable wiring PDFs for the Main,
+Power, IR, and Line boards are in
 **[`PCB/Wiring/`](RoboCup%20Internationals%202025-26/PCB/Wiring)**.
 
 ## How it plays: design choices vs. the game
