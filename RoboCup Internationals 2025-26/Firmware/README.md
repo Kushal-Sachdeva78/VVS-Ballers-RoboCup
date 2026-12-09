@@ -47,7 +47,9 @@ the current limiter).
 
 Every Teensy 4.1 and Nano Every sketch in this folder and in
 [`../Legacy/Firmware`](../Legacy/Firmware) compiles with these versions and the
-board settings above:
+board settings above. They are the versions every sketch was compiled with in
+December 2026, not a record of what was installed on the laptop that flashed the
+robots for Incheon.
 
 | Tool or library | Version |
 |---|---|
