@@ -23,6 +23,20 @@ actually runs and uses today.
   ring and no state machine. A dependable fallback; superseded by `Defender_Full`,
   which uses the line ring as the primary box reference.
 
+### Sketches that did not run at RoboCup 2026 (moved here in December 2026)
+- **`Firmware/IR_Ball_Sensor/Code2_Refined`** — the IR ring sketch with default,
+  uncalibrated baselines and gains. `Firmware/IR_Ball_Sensor/Code2_Calibrated` is
+  the same code with this board's calibration baked in, and is the one that ran at
+  Incheon.
+- **`Firmware/Line_Sensor/Line_PCB_Baseline`** — the alternative line detector: it
+  learns each channel's green level for 1 s at boot, then flags white on a drop
+  below that baseline. `Firmware/Line_Sensor/Line_PCB_Detect` (fixed per-sensor
+  thresholds) is the one that ran at Incheon; both send the same 9-byte frame.
+- **`Firmware/Motor_Current/Motor_Current_Supervisor`** — the stall-timer version
+  of the motor-current limiter: a motor must stay above 1 A for 200 ms before it is
+  coasted for 400 ms. `Firmware/Motor_Current/Motor_Current_Limit_1A`, which coasts
+  a motor as soon as it is above ~1 A, is the one that ran at Incheon.
+
 ### `PCB/Main_v1/`
 - The **first main-board revision** (`Main_PCB`), replaced by `PCB/Main`
   (`Main_PCB 2.0`).
