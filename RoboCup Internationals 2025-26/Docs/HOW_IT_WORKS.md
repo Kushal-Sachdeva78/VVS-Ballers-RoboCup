@@ -45,7 +45,7 @@ is rejected rather than acted on.
 | Ultrasonic | Nano Every | Serial3 (binary) | [`Firmware/Ultrasonic`](../Firmware/Ultrasonic) |
 | Camera | OpenMV H7 | Serial2 (binary) | [`Firmware/Camera`](../Firmware/Camera) |
 | Comms module | (referee) | Serial7 + GO/STOP pins | rules module |
-| Motor-current (optional) | Nano Every | — (external DRVOFF) | [`Firmware/Motor_Current`](../Firmware/Motor_Current) |
+| Motor-current limiter | Nano Every | — (drives each motor driver's DRVOFF) | [`Firmware/Motor_Current/Motor_Current_Limit_1A`](../Firmware/Motor_Current/Motor_Current_Limit_1A) |
 
 ---
 
@@ -96,8 +96,11 @@ Four omni wheels in a diamond, each on a **DRV8263H** brushed driver in PH/EN mo
 | M4 | 11 / 12 | `M4_EN=12, M4_DIR=11` |
 
 `setMotor()` drives one pin as direction and PWMs the other (`analogWrite`, speed
-clamped to ±255). The optional **IPROPI** current-sense and **FAULT** outputs are
-broken out but unused in the default build.
+clamped to ±255). Each driver's **IPROPI** current-sense output goes to the
+motor-current limiter, a separate Nano Every that coasts that motor through its
+DRVOFF pin whenever its current is above ~1 A
+([`Firmware/Motor_Current/Motor_Current_Limit_1A`](../Firmware/Motor_Current/Motor_Current_Limit_1A)).
+The **FAULT** outputs are broken out but unused.
 
 ### Translation without rotation
 
@@ -161,9 +164,11 @@ be tracked.
 **Calibration** (baked into `Code2_Calibrated`, captured 2026-06-27): per-channel
 no-ball baselines (≈ 1006–1007, just under the 10-bit rail) and per-channel gains
 (all within ±4 % of 1.0 — the ring is well matched, so gain is not the limiting
-factor). `Code2_Refined` is the same code with default (uncalibrated) values for
-reference, and `Calibration.ino` is the bench tool that captures baselines and
-streams all 16 channels to the Serial Plotter.
+factor). `Code2_Calibrated` is the IR sketch that ran at RoboCup 2026 in Incheon.
+[`Legacy/Firmware/IR_Ball_Sensor/Code2_Refined`](../Legacy/Firmware/IR_Ball_Sensor/Code2_Refined)
+is the same code with default (uncalibrated) values, kept for reference, and
+`Calibration.ino` is the bench tool that captures baselines and streams all 16
+channels to the Serial Plotter.
 
 **Output to main** (IR board Serial2 → main Serial4): legacy ASCII frame
 `"<dir>a\t\r\n<dist>b\t\r\n"`, with `500` as the no-ball sentinel. The main board
@@ -220,9 +225,11 @@ sketches share the exact pin map:
 
 - **`Line_PCB_Raw_Reader`** — streams raw ADC for every channel; the calibration tool.
 - **`Line_PCB_Detect`** — per-channel fixed thresholds (~200) with hysteresis, 500 Hz.
-- **`Line_PCB_Baseline`** — learns each channel's green level for 1 s at boot, then
-  flags white on a drop of ≥ 5 below that baseline, 1 kHz. No per-sensor tuning; this
-  is the easiest to deploy on a new field.
+  This is the line sketch that ran at RoboCup 2026 in Incheon.
+- **`Line_PCB_Baseline`** (now in
+  [`Legacy/Firmware/Line_Sensor`](../Legacy/Firmware/Line_Sensor)) — learns each
+  channel's green level for 1 s at boot, then flags white on a drop of ≥ 5 below that
+  baseline, 1 kHz. No per-sensor tuning; this is the easiest to deploy on a new field.
 
 Both detectors emit the **identical 9-byte packet** (§5.3), so the main board decodes
 either with no change.

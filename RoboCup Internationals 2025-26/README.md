@@ -167,11 +167,11 @@ RoboCup Internationals 2025-26/
 ├─ Firmware/                  ← all microcontroller code
 │  ├─ Attacker/               ← main-board attacker (current: …_Line)
 │  ├─ Defender/               ← main-board goalkeeper (Defender_Full)
-│  ├─ IR_Ball_Sensor/         ← IR ring (Code2_Calibrated = flight build)
-│  ├─ Line_Sensor/            ← QTR line ring (Detect / Baseline / Raw)
+│  ├─ IR_Ball_Sensor/         ← IR ring (Code2_Calibrated ran at Incheon) + calibration tool
+│  ├─ Line_Sensor/            ← QTR line ring (Line_PCB_Detect ran at Incheon) + raw reader
 │  ├─ Ultrasonic/             ← Nano Every HC-SR04 board + main-board parser
 │  ├─ Camera/                 ← OpenMV H7 goal vision (MicroPython)
-│  ├─ Motor_Current/          ← optional over-current watchdog
+│  ├─ Motor_Current/          ← 1 A motor-current limiter (Nano Every, ran at Incheon)
 │  └─ README.md
 ├─ PCB/                       ← KiCad sources, Gerbers, wiring PDFs, fab zips
 │  ├─ Main/ IR/ Line/ Ultrasonic/ Power/
