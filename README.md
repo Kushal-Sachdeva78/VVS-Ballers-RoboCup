@@ -25,12 +25,25 @@ git clone https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup
 
 ## Results
 
-- **RoboCup 2026, Incheon, South Korea (International): 9th place, RoboCupJunior Soccer (IR League).** Two self-built robots, designed, wired, and programmed by a team of two.
-- **RoboCupJunior India, 2025-26 season**: came up through the Indian regional and national rounds to qualify for RoboCup 2026. The trophy and finals footage from the national event are in the [Nationals gallery](RoboCup%20Nationals%202025-26/Gallery).
+| Season | Competition | Result |
+|---|---|---|
+| 2025-26 | RoboCup 2026, Incheon, South Korea (international), Soccer Infrared league | **9th place** (top 10) |
+| 2025-26 | Nationals, India | **1st place** |
+| 2025-26 | Regionals, India | Best Innovation Award |
+| 2024-25 | RoboCup 2025, Salvador, Brazil (international) | Top 20 |
+| 2024-25 | Nationals, India | 3rd place |
+| 2024-25 | Regionals, India | 3rd place |
+| 2023-24 | Nationals, India | Best Robot Design Award |
+| 2023-24 | Regionals, India | Best Innovation Award |
+
+At Incheon we played with two self-built robots, designed, wired, and programmed by a
+team of two. The trophy and finals footage from the 2025-26 Nationals are in the
+[Nationals gallery](RoboCup%20Nationals%202025-26/Gallery).
 
 ## Press and media
 
 - [Two Students, Two Self-Built Robots, And A 9th-Place Finish At The Robot "World Cup"](https://www.republicworld.com/sports/two-students-two-self-built-robots-and-a-ninth-place-finish-at-the-robot-world-cup-2026-07-14-132303) (Republic World, July 2026)
+- The Times of India, Delhi Times, 26 July 2026
 - [Team Instagram](https://www.instagram.com/vvs_ballers) - Robot builds, competition footage, and event coverage
 
 ---
@@ -40,7 +53,7 @@ git clone https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup
 | Season | What's inside |
 |---|---|
 | **[RoboCup Internationals 2025-26](RoboCup%20Internationals%202025-26/)** ⭐ *current* | Two autonomous Soccer-Infrared robots (attacker + defender): a Teensy 4.1 multi-board stack with an IR ball ring, line ring, ultrasonic, OpenMV goal camera, and 48 V solenoid kicker. Firmware + KiCad PCBs + Fusion CAD. |
-| **[RoboCup Nationals 2025-26](RoboCup%20Nationals%202025-26/)** | Nationals build: EV3 robot program (HiTechnic IR seeker and compass), an Arduino relay-driven solenoid kicker, 3D-printed chassis parts, the season poster, and the trophy and finals gallery. |
+| **[RoboCup Nationals 2025-26](RoboCup%20Nationals%202025-26/)** | Two robots: a fully custom attacker (Teensy 4.1 with our own IR ring board, still in testing) and an EV3 hybrid defender (EV3 brick running DC motors, HiTechnic IR seeker and compass, faster colour sensors, Arduino Nano kicker). The folder has the defender's EV3 program and kicker sketch, 3D-printed parts, the season poster, and the trophy and finals gallery. |
 | **[RoboCup Regionals 2025-26](RoboCup%20Regionals%202025-26/)** | EV3 holonomic robot (diamond omni drive, dual underside colour sensors, side IR distance, IR seeker, compass heading hold) + an Arduino ultrasonic-triggered kicker + printable parts + poster. |
 | **[RoboCup 2024-25](RoboCup%202024-25/)** | Prior season: international Team Description Paper, posters, and earlier EV3 reference designs. |
 
@@ -63,9 +76,12 @@ git clone https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup
   walls; an IR seeker for ball tracking; and a compass for heading correction. An
   external Arduino kicker (TB6612FNG H-bridge + gearmotor, ultrasonic ball detect)
   steps through kick, hold, retract, and cooldown phases.
-- **Nationals 2025-26 (EV3):** the same EV3 sensing platform, upgraded with a
-  relay-driven solenoid kicker triggered by an ultrasonic capture sensor. The custom
-  Teensy and KiCad electronics stack was developed next, for the Internationals robots.
+- **Nationals 2025-26 (two robots):** the attacker was fully custom, a Teensy 4.1
+  with our own IR ring board, and still in testing. The defender was an EV3 hybrid:
+  the EV3 brick ran DC motors, with a HiTechnic IR seeker and compass, faster colour
+  sensors, and an Arduino Nano kicker (a relay-driven solenoid fired by an ultrasonic
+  capture sensor). We kept the defender on the EV3 because of its four motor ports and
+  its line rejection, and because our IR board was still in testing.
 
 ---
 
@@ -145,8 +161,8 @@ Full byte-level layouts are in the
 
 | Member | Roles |
 |---|---|
-| **Kushal Sachdeva** (Team Leader) | Electrical, Software & CAD |
-| **Darsh Goel** | Mechanical & CAD |
+| **Kushal Sachdeva** (Team Leader) | Electronics, firmware and CAD |
+| **Darsh Goel** | Mechanical: assembled both robots, set the sensor positions, helped design the omni wheels |
 
 Region: **India** · League: **RoboCupJunior Soccer Infrared**
 
