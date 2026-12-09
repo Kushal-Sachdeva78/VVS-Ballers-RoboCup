@@ -2,8 +2,7 @@
 
 All microcontroller code for the robot. Each sub-folder targets one board. Each
 sketch folder is named to match its `.ino`, because the Arduino IDE requires the
-folder name to match the sketch, and most folders also carry a `platformio.ini` for
-PlatformIO.
+folder name to match the sketch.
 
 See [`../Docs/HOW_IT_WORKS.md`](../Docs/HOW_IT_WORKS.md) for the full explanation of
 each subsystem and the inter-board protocols.
@@ -31,10 +30,30 @@ Superseded no-line versions live in [`../Legacy/Firmware`](../Legacy/Firmware).
 
 ## Build quick-reference
 
-- **Teensy 4.1** sketches: Arduino IDE → *Teensy 4.1*, USB Type *Serial*; or
-  `pio run -e teensy41 -t upload`. The main board needs **Adafruit BNO055** +
-  **Adafruit Unified Sensor** (and SSD1306 + GFX only if the Defender OLED option is
-  enabled).
+- **Teensy 4.1** sketches: Arduino IDE with Teensyduino → *Teensy 4.1*, USB Type
+  *Serial* (arduino-cli: `teensy:avr:teensy41`). The main board needs
+  **Adafruit BNO055** + **Adafruit Unified Sensor** (and SSD1306 + GFX only if the
+  Defender OLED option is enabled). `RobotMain` also needs **RF24** (TMRh20).
 - **Nano Every** sketches: Arduino IDE → *Arduino Nano Every*, Registers emulation
-  *None (ATMEGA4809)*; or `pio run -e nano_every -t upload`.
+  *None (ATMEGA4809)* (arduino-cli: `arduino:megaavr:nona4809:mode=off`).
 - **OpenMV H7:** copy `Goal_Cam.py` onto the camera's flash as `main.py`.
+
+### Builds with
+
+Every Teensy 4.1 and Nano Every sketch in this folder and in
+[`../Legacy/Firmware`](../Legacy/Firmware) compiles with these versions and the
+board settings above:
+
+| Tool or library | Version |
+|---|---|
+| arduino-cli | 1.5.1 |
+| Teensy core `teensy:avr` (Teensyduino) | 1.62.0 |
+| Arduino megaAVR core `arduino:megaavr` | 1.8.8 |
+| Adafruit BNO055 | 1.6.4 |
+| Adafruit Unified Sensor | 1.1.15 |
+| Adafruit BusIO | 1.17.4 |
+| RF24 (TMRh20) | 1.6.2 |
+
+`Comms/RoleDispatch_Example` is a scaffold that expects `RobotLink.h`/`.cpp` next to
+it; it compiles when `Comms/RobotLink` is passed as a library
+(`arduino-cli compile --library Comms/RobotLink ...`).
