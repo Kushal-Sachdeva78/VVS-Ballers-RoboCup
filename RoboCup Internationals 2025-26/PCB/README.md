@@ -9,12 +9,18 @@ wiring and ready-to-order fab packages.
 | `IR/` | IR ball ring | 16× TSSP58038 + Teensy |
 | `Line/` | Line ring | 4× QTR-MD-05A + Teensy |
 | `Ultrasonic/` | Ultrasonic board | 4× HC-SR04 + Nano Every |
-| `Power/` | Power board | 12 V / 5 V / 3.3 V rails + 48 V solenoid boost |
+| `Power/` | Power board | 12 V / 5 V / 3.3 V rails + 48 V solenoid boost (see the note on `24V_Out1` below) |
 | `Wiring/` | — | **one wiring PDF per board** (the netlist in plain language) |
 | `Fabrication/` | — | ready-to-order Gerber **zips** |
 
 The previous main board revision is archived in
 [`../Legacy/PCB/Main_v1`](../Legacy/PCB/Main_v1).
+
+## Power board: the `24V_Out1` label
+
+One output header on the Power PCB is labelled `24V_Out1` on the silkscreen. That
+label is from the first plan, a 24 V supply for the solenoid kicker. The solenoid
+later ran at 48 V from a stronger boost converter.
 
 ## Opening the sources
 
