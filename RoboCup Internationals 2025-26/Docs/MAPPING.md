@@ -33,17 +33,14 @@ and how it was renamed.
 | `Attacker/attacker_chase_aim_kick_line` | `Attacker/Attacker_Chase_Aim_Kick_Line` |
 | `Defender/Defender_Full` | `Defender/Defender_Full` |
 | `IR Code/Code2_Calibrated` | `IR_Ball_Sensor/Code2_Calibrated` |
-| `IR Code/Code2_Refined` | `IR_Ball_Sensor/Code2_Refined` |
 | `IR Code/Calibration` | `IR_Ball_Sensor/Calibration` |
 | `Firmware Ultrasonic/Ultrasonic_NanoEvery` | `Ultrasonic/Ultrasonic_NanoEvery` |
 | `Firmware Ultrasonic/Ultrasonic_Receiver_MainBoard` | `Ultrasonic/Ultrasonic_Receiver_MainBoard` |
 | `Firmware Ultrasonic/README.md` | `Ultrasonic/README_ultrasonic.md` |
 | `Line PCB Codes/line_pcb_detect` | `Line_Sensor/Line_PCB_Detect` |
-| `Line PCB Codes/line_pcb_baseline` | `Line_Sensor/Line_PCB_Baseline` |
 | `Line PCB Codes/line_pcb_raw_reader` | `Line_Sensor/Line_PCB_Raw_Reader` |
 | `Camera Code/goal_cam.py` | `Camera/Goal_Cam.py` |
 | `Camera Code/goal_cam_ball.py` | `Camera/Goal_Cam_Ball.py` |
-| `Motor Current Control Code/motor_current_supervisor` | `Motor_Current/Motor_Current_Supervisor` |
 | `Motor Current Control Code/motor_current_limit_1A` | `Motor_Current/Motor_Current_Limit_1A` |
 
 ## PCB
@@ -70,6 +67,9 @@ and how it was renamed.
 | `Codes/Attacker/attacker_chase_aim_kick` | `Firmware/Attacker/Attacker_Chase_Aim_Kick` |
 | `Codes/Attacker/ir_ball_chase_avoid_angle` | `Firmware/Attacker/IR_Ball_Chase_Avoid_Angle` |
 | `Codes/Defender/Defender_NoLine` | `Firmware/Defender/Defender_NoLine` |
+| `Codes/IR Code/Code2_Refined` | `Firmware/IR_Ball_Sensor/Code2_Refined` (moved from `Firmware/` in December 2026) |
+| `Codes/Line PCB Codes/line_pcb_baseline` | `Firmware/Line_Sensor/Line_PCB_Baseline` (moved from `Firmware/` in December 2026) |
+| `Codes/Motor Current Control Code/motor_current_supervisor` | `Firmware/Motor_Current/Motor_Current_Supervisor` (moved from `Firmware/` in December 2026) |
 | `PCB/PCB Main/Main_PCB` | `PCB/Main_v1` |
 | `CAD/Old Models/` | `CAD/Old_Models/` |
 | `CAD/Not Using/` | `CAD/Unused/` |
