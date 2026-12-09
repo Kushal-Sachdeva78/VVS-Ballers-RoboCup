@@ -19,7 +19,7 @@
 //        ADC adc;  // adc.adc0->...; adc.adc1->...; adc.analogSynchronizedRead(pinA,pinB)
 //      #endif
 //  It is OFF by default so the firmware builds with zero external deps; enable
-//  by installing the "ADC" library (Pedvide) and defining USE_ADC_LIB.
+//  by defining USE_ADC_LIB (the "ADC" library by Pedvide comes with Teensyduino).
 //
 //  Path (ii) - MAX responsiveness (small RC rework): see README. Shrinking each
 //  channel's filter (C 0.22uF -> ~1-4.7 nF, or R 10k -> ~330R-1k) preserves the
