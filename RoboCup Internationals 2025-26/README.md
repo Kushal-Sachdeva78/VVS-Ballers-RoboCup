@@ -221,7 +221,9 @@ Full byte-level layouts are in [How the robot works](Docs/HOW_IT_WORKS.md).
 Our thanks to **Amazon · DLF · Havells · OpenMV · Magnum Ventures · Budtree
 Management** for supporting the team.
 
-## License
+## Licences
 
-Released under the [MIT License](LICENSE) © 2026 VVS Ballers. You're welcome to
-learn from and build on this work — please keep the attribution.
+© 2026 VVS Ballers (Kushal Sachdeva, Darsh Goel). The firmware is under the MIT
+License, the hardware (KiCad, CAD and print files) under the CERN-OHL-S-2.0, and the
+documentation, photos and videos under CC BY 4.0. The
+[Licences section of the main README](../README.md#licences) says which covers what.
