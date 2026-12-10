@@ -1,0 +1,62 @@
+name: Firmware build
+
+# Compiles every Teensy 4.1 and Nano Every sketch with arduino-cli, and checks
+# that the files RobotMain generates or copies are up to date. The same
+# commands work on a laptop: see tools/.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generated-files:
+    name: Generated files are up to date
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: RobotMain role files and RobotLink copy
+        run: python tools/sync_robotmain.py --check
+
+  build:
+    name: Compile sketches
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: "1.5.1"
+
+      - name: Cache Arduino cores and libraries
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.arduino15
+            ~/Arduino/libraries
+          key: arduino-${{ runner.os }}-${{ hashFiles('tools/setup_arduino_cli.sh') }}
+
+      - name: Install the pinned cores and libraries
+        run: bash tools/setup_arduino_cli.sh
+
+      - name: Compile every sketch
+        run: python tools/build_firmware.py --hex-dir firmware-hex
+
+      - name: Upload .hex files
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: firmware-hex
+          path: firmware-hex/*.hex
+          if-no-files-found: warn

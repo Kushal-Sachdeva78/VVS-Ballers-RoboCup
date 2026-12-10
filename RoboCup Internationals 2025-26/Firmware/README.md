@@ -64,3 +64,21 @@ robots for Incheon.
 `Comms/RoleDispatch_Example` is a scaffold that expects `RobotLink.h`/`.cpp` next to
 it; it compiles when `Comms/RobotLink` is passed as a library
 (`arduino-cli compile --library Comms/RobotLink ...`).
+
+### Build check
+
+The [firmware build check](../../.github/workflows/firmware.yml) runs on every push
+to `main` and on every pull request. It installs exactly the versions above with
+[`tools/setup_arduino_cli.sh`](../../tools/setup_arduino_cli.sh) and compiles every
+sketch in this folder and in `../Legacy/Firmware` with
+[`tools/build_firmware.py`](../../tools/build_firmware.py), including
+`Code2_Calibrated` a second time with `USE_CALIBRATION 0`. The `.hex` files are kept
+as a download on each run. To do the same on a laptop, from the repository root:
+
+```
+bash tools/setup_arduino_cli.sh
+python tools/build_firmware.py --hex-dir firmware-hex
+```
+
+The same check also runs `python tools/sync_robotmain.py --check`, which fails if
+`RobotMain`'s generated role files or its copy of RobotLink are out of date.

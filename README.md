@@ -13,6 +13,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/actions/workflows/firmware.yml"><img src="https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/actions/workflows/firmware.yml/badge.svg?branch=main" alt="Firmware build"></a>
+</p>
+
+<p align="center">
   <img src="RoboCup%20Internationals%202025-26/Docs/Images/Robots/Both_Robots.jpg" alt="The two Internationals 2025-26 robots with the IR ball" width="760">
 </p>
 
