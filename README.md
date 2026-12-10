@@ -111,15 +111,17 @@ IR link), keeping the fast sensor loops off the main control CPU.
 
 | Board | MCU | Does | KiCad | Firmware |
 |---|---|---|---|---|
-| **Main** | Teensy 4.1 | Drive (4x DRV8263H), BNO055 IMU, capture sensor, kicker relay, all links | `PCB/Main` | `Firmware/Attacker`, `Firmware/Defender` |
-| **IR ring** | Teensy 4.1 | 16x TSSP58038 for ball bearing and distance | `PCB/IR` | `Firmware/IR_Ball_Sensor/Code2_Calibrated` |
-| **Line ring** | Teensy 4.1 | 4x QTR-MD-05A (18 ch) for white-line detection | `PCB/Line` | `Firmware/Line_Sensor/Line_PCB_Detect` |
-| **Ultrasonic** | Arduino Nano Every | 4x HC-SR04 for wall distances | `PCB/Ultrasonic` | `Firmware/Ultrasonic` |
+| **Main** | Teensy 4.1 | Drive (4x DRV8263H), BNO055 IMU, capture sensor, kicker relay, all links | `PCB/Main` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_pcb)) | `Firmware/Attacker`, `Firmware/Defender` |
+| **IR ring** | Teensy 4.1 | 16x TSSP58038 for ball bearing and distance | `PCB/IR` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/IR/IR_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/IR/IR_PCB.kicad_pcb)) | `Firmware/IR_Ball_Sensor/Code2_Calibrated` |
+| **Line ring** | Teensy 4.1 | 4x QTR-MD-05A (18 ch) for white-line detection | `PCB/Line` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Line/Line_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Line/Line_PCB.kicad_pcb)) | `Firmware/Line_Sensor/Line_PCB_Detect` |
+| **Ultrasonic** | Arduino Nano Every | 4x HC-SR04 for wall distances | `PCB/Ultrasonic` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Ultrasonic/Ultrasonic_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Ultrasonic/Ultrasonic_PCB.kicad_pcb)) | `Firmware/Ultrasonic` |
 | **Camera** | OpenMV H7 | Goal / keeper / open-corner vision | - | `Firmware/Camera` |
-| **Power** | - | 12 V / 5 V / 3.3 V rails + 48 V solenoid boost. The silkscreen label `24V_Out1` is from the first plan, a 24 V solenoid supply; the solenoid later ran at 48 V from a stronger boost converter. | `PCB/Power` | - |
+| **Power** | - | 12 V / 5 V / 3.3 V rails + 48 V solenoid boost. The silkscreen label `24V_Out1` is from the first plan, a 24 V solenoid supply; the solenoid later ran at 48 V from a stronger boost converter. | `PCB/Power` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Power/Power_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Power/Power_PCB.kicad_pcb)) | - |
 | **Motor-current limiter** | Arduino Nano Every | Reads each DRV8263H's IPROPI current output and coasts that motor (DRVOFF) whenever it is above ~1 A | - | `Firmware/Motor_Current/Motor_Current_Limit_1A` |
 
-The [Firmware README](RoboCup%20Internationals%202025-26/Firmware/README.md) marks
+The schematic and board links open each board's KiCad files from this repository
+in [KiCanvas](https://kicanvas.org), a viewer that runs in the browser (nothing to
+install). The [Firmware README](RoboCup%20Internationals%202025-26/Firmware/README.md) marks
 the sketch each board ran at RoboCup 2026. Human-readable wiring PDFs for the Main,
 Power, IR, and Line boards are in
 **[`PCB/Wiring/`](RoboCup%20Internationals%202025-26/PCB/Wiring)**.
