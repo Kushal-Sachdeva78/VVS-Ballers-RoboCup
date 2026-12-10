@@ -10,7 +10,10 @@ So if a robot dies or is removed, its partner drops to goalkeeper within
 base-attacker resumes attacking at the next referee **GO** (kick-off).
 
 - **Module:** [`RobotLink/RobotLink.h`](RobotLink/RobotLink.h) +
-  [`RobotLink/RobotLink.cpp`](RobotLink/RobotLink.cpp)
+  [`RobotLink/RobotLink.cpp`](RobotLink/RobotLink.cpp). This is the master copy.
+  [`../RobotMain`](../RobotMain) carries a copy so it builds on its own;
+  `python tools/sync_robotmain.py` refreshes it, and the firmware build check fails
+  if the two differ.
 - **Scaffold:** [`RoleDispatch_Example/RoleDispatch_Example.ino`](RoleDispatch_Example/RoleDispatch_Example.ino)
 - **Library required:** RF24 (TMRh20) — <https://github.com/nRF24/RF24>
 
