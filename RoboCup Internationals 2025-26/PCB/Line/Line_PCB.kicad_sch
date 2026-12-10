@@ -3938,7 +3938,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2fae664f-6893-41dd-a967-b3a6ec153a49")
-		(property "Reference" "J4"
+		(property "Reference" "Color Sensor 4"
 			(at 189.23 52.07 0)
 			(effects
 				(font
@@ -3954,7 +3954,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PinHeader_1x08_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical"
 			(at 189.23 68.58 0)
 			(effects
 				(font
@@ -4008,7 +4008,7 @@
 		(instances
 			(project "Line_PCB"
 				(path "/0cf620af-7336-4af3-8600-17da2c4bc4e0"
-					(reference "J4")
+					(reference "Color Sensor 4")
 					(unit 1)
 				)
 			)
@@ -4169,7 +4169,7 @@
 				)
 			)
 		)
-		(property "Footprint" "CP_Radial_D4.0mm_P2.00mm"
+		(property "Footprint" "Capacitor_THT:CP_Radial_D4.0mm_P2.00mm"
 			(at 203.5048 40.64 0)
 			(effects
 				(font
@@ -4302,7 +4302,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PinHeader_1x02_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 			(at 189.23 31.75 0)
 			(effects
 				(font
@@ -4436,7 +4436,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PinHeader_1x02_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 			(at 189.23 45.72 0)
 			(effects
 				(font
@@ -4619,7 +4619,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "78e35f34-ae15-4c92-b7d2-f1657ddd0645")
-		(property "Reference" "J3"
+		(property "Reference" "Color Sensor 3"
 			(at 189.23 80.01 0)
 			(effects
 				(font
@@ -4635,7 +4635,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PinHeader_1x08_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical"
 			(at 189.23 96.52 0)
 			(effects
 				(font
@@ -4689,7 +4689,7 @@
 		(instances
 			(project "Line_PCB"
 				(path "/0cf620af-7336-4af3-8600-17da2c4bc4e0"
-					(reference "J3")
+					(reference "Color Sensor 3")
 					(unit 1)
 				)
 			)
@@ -4770,7 +4770,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7cab0221-4055-48eb-b850-f5a75e0994b9")
-		(property "Reference" "IC1"
+		(property "Reference" "Teensy 4.1"
 			(at 135.89 35.56 0)
 			(effects
 				(font
@@ -5144,7 +5144,7 @@
 		(instances
 			(project ""
 				(path "/0cf620af-7336-4af3-8600-17da2c4bc4e0"
-					(reference "IC1")
+					(reference "Teensy 4.1")
 					(unit 1)
 				)
 			)
@@ -5160,7 +5160,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "941828c1-78a2-4d3e-8cb6-067b7739c177")
-		(property "Reference" "J7"
+		(property "Reference" "5V IN"
 			(at 227.33 36.83 0)
 			(effects
 				(font
@@ -5176,7 +5176,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PinHeader_1x02_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 			(at 227.33 45.72 0)
 			(effects
 				(font
@@ -5212,7 +5212,7 @@
 		(instances
 			(project "Line_PCB"
 				(path "/0cf620af-7336-4af3-8600-17da2c4bc4e0"
-					(reference "J7")
+					(reference "5V IN")
 					(unit 1)
 				)
 			)
@@ -5622,7 +5622,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c7b678ad-0b8c-4030-9aad-a09c0a4e9fa0")
-		(property "Reference" "J1"
+		(property "Reference" "Color Sensor 1"
 			(at 227.33 80.01 0)
 			(effects
 				(font
@@ -5638,7 +5638,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PinHeader_1x08_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical"
 			(at 227.33 96.52 0)
 			(effects
 				(font
@@ -5692,7 +5692,7 @@
 		(instances
 			(project "Line_PCB"
 				(path "/0cf620af-7336-4af3-8600-17da2c4bc4e0"
-					(reference "J1")
+					(reference "Color Sensor 1")
 					(unit 1)
 				)
 			)
@@ -5972,7 +5972,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e38a123b-f757-4269-9de7-56d5f5758818")
-		(property "Reference" "J2"
+		(property "Reference" "Color Sensor 2"
 			(at 227.33 52.07 0)
 			(effects
 				(font
@@ -5988,7 +5988,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PinHeader_1x08_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical"
 			(at 227.33 68.58 0)
 			(effects
 				(font
@@ -6042,7 +6042,7 @@
 		(instances
 			(project ""
 				(path "/0cf620af-7336-4af3-8600-17da2c4bc4e0"
-					(reference "J2")
+					(reference "Color Sensor 2")
 					(unit 1)
 				)
 			)
