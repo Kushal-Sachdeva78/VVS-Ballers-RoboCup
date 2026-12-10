@@ -70,7 +70,76 @@
         }
       },
       "diff_pair_dimensions": [],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "footprint_symbol_field_mismatch|104225000|121000000|488eb3fd-eb23-422a-a423-3a65f044ecdf|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|113069980|75381352|d6fa5f61-a5f6-437e-9e95-2258cbbc3040|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|113460001|121000000|ade01c6a-728a-4443-a8fa-57e040ac7d84|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|120690000|134500000|c33bfea4-865d-4403-9863-8cc96ee6e1f0|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|122540000|121000000|950371f2-352a-4dca-9b5b-ee186324dcf3|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|125775000|88000000|9611cc97-81be-4839-991a-78dee4a6e1c7|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|126725000|121000000|9d7f2496-b8c1-47a1-97d3-6e2bf1d0566f|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|133225000|121000000|720889f7-7885-48f4-81b5-ce1a0fbf7317|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|135930025|70301333|1bb868a5-b2bc-44cc-8912-b9039476f71c|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|145500000|121000000|6932e363-fb0c-4563-a97e-0efbf445c9d6|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|153000000|121000000|61425c39-db3b-45ae-a09a-0ecb51dfc249|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|158000000|159000000|06956e70-df4e-4e7b-a74d-564895ff94bc|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|158000000|84000000|683711d3-dc4c-4b26-b336-452b2288b524|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|204040000|119000000|1105390b-e0ca-4728-91ce-5446afd0abba|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|91000000|126000000|e22a64d0-330a-4cb2-bd87-0d948423f000|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|91000000|84000000|3c09cec9-018e-4f22-9034-6e76685147f2|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|95500000|121000000|6b91f6be-73f5-420b-a87f-8dda6070975d|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ]
+      ],
       "meta": {
         "version": 2
       },

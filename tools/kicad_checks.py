@@ -12,8 +12,11 @@ and the same command works on a laptop with KiCad installed:
 
 ERC and DRC report every severity, and DRC also compares the board with its
 schematic (--schematic-parity). Errors and warnings are counted with the
-severities set in each board's .kicad_pro. The script prints one table of counts
-per board and exits 1 if any board has an ERC or DRC error, or if an export fails.
+severities set in each board's .kicad_pro. Violations excluded in a .kicad_pro
+(each exclusion carries a comment saying why) are counted on their own, not as
+errors or warnings, as KiCad's DRC dialog does. The script prints one table of
+counts per board and exits 1 if any board has an ERC or DRC error, or if an
+export fails.
 
 Outputs go to --out (default kicad-out/), one folder per board:
   erc.json/.rpt, drc.json/.rpt        the full reports
@@ -55,13 +58,18 @@ def run(cmd, log):
     return proc.returncode, proc.stdout
 
 
+def severity(v: dict) -> str:
+    # an excluded violation is reported with its severity plus "excluded": true
+    return "excluded" if v.get("excluded") else v.get("severity", "?")
+
+
 def count_erc(report: Path):
     data = json.loads(report.read_text(encoding="utf-8"))
     sev, kinds = Counter(), Counter()
     for sheet in data.get("sheets", []):
         for v in sheet.get("violations", []):
-            sev[v.get("severity", "?")] += 1
-            kinds[(v.get("severity", "?"), v.get("type", "?"))] += 1
+            sev[severity(v)] += 1
+            kinds[(severity(v), v.get("type", "?"))] += 1
     return sev, kinds
 
 
@@ -70,10 +78,10 @@ def count_drc(report: Path):
     sev, kinds, parts = Counter(), Counter(), {}
     for key in ("violations", "unconnected_items", "schematic_parity"):
         items = data.get(key, [])
-        parts[key] = len(items)
+        parts[key] = sum(1 for v in items if not v.get("excluded"))
         for v in items:
-            sev[v.get("severity", "?")] += 1
-            kinds[(v.get("severity", "?"), v.get("type", "?"))] += 1
+            sev[severity(v)] += 1
+            kinds[(severity(v), v.get("type", "?"))] += 1
     return sev, kinds, parts
 
 
@@ -119,7 +127,7 @@ def main() -> int:
 
         if not erc_json.exists() or not drc_json.exists():
             problems.append(f"{name}: kicad-cli did not write an ERC or DRC report (see kicad-cli.log)")
-            rows.append((name, "-", "-", "-", "-", "-", "-"))
+            rows.append((name, "-", "-", "-", "-", "-", "-", "-"))
             continue
 
         erc, erc_kinds = count_erc(erc_json)
@@ -129,9 +137,10 @@ def main() -> int:
         if drc["error"]:
             errors_found.append(f"{name}: {drc['error']} DRC errors ({kinds_text(drc_kinds, 'error')})")
         rows.append((name, erc["error"], erc["warning"], drc["error"], drc["warning"],
-                     parts["unconnected_items"], parts["schematic_parity"]))
+                     parts["unconnected_items"], parts["schematic_parity"], drc["excluded"]))
         details.append(f"- **{name}**: ERC warnings: {kinds_text(erc_kinds, 'warning')}; "
-                       f"DRC warnings: {kinds_text(drc_kinds, 'warning')}")
+                       f"DRC warnings: {kinds_text(drc_kinds, 'warning')}; "
+                       f"DRC excluded: {kinds_text(drc_kinds, 'excluded')}")
 
         if args.export:
             gerbers = bdir / "gerbers"
@@ -167,13 +176,15 @@ def main() -> int:
 
     log.close()
 
-    table = ["| Board | ERC errors | ERC warnings | DRC errors | DRC warnings | of which unconnected | of which schematic parity |",
-             "|---|---|---|---|---|---|---|"]
-    table += [f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} | {r[5]} | {r[6]} |" for r in rows]
+    table = ["| Board | ERC errors | ERC warnings | DRC errors | DRC warnings | of which unconnected "
+             "| of which schematic parity | DRC excluded |",
+             "|---|---|---|---|---|---|---|---|"]
+    table += [f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} | {r[5]} | {r[6]} | {r[7]} |" for r in rows]
     summary = (f"### KiCad board checks ({version})\n\n" + "\n".join(table) + "\n\n"
                "Severities are the ones set in each board's .kicad_pro. "
-               "Any ERC or DRC error fails the check.\n\n"
-               "Warnings by type:\n\n" + "\n".join(details) + "\n")
+               "Any ERC or DRC error fails the check. Excluded violations are the ones "
+               "a board's .kicad_pro excludes, each with a comment saying why.\n\n"
+               "Warnings and exclusions by type:\n\n" + "\n".join(details) + "\n")
     if errors_found:
         summary += "\n**Errors:**\n" + "".join(f"- {e}\n" for e in errors_found)
     if problems:
