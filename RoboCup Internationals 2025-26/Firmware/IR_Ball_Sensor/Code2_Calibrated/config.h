@@ -45,6 +45,13 @@ static const uint8_t IR_PIN[16] = {
 #define SERIAL2_BAUD       115200
 #define DEBUG_USB_PLOTTER            // human-readable status stream on USB Serial
 
+// ===== Calibration switch ==================================================
+// 1 = this board's calibration (2026-06-27), baked into IRSensor.cpp: the build
+//     that ran at RoboCup 2026 in Incheon.
+// 0 = uncalibrated defaults (every baseline ADC_MAX, every gain 1.0), filled in
+//     by IRSensor::begin(). This is what the old Code2_Refined sketch did.
+#define USE_CALIBRATION 1
+
 // ===== Per-sensor calibration (fill from the Calibration sketch) ============
 //   IR_baseline[i] : no-ball idle reading of channel i (~ADC_MAX). Default ADC_MAX.
 //   IR_gain[i]     : multiplier that equalises channel sensitivity. Default 1.0.

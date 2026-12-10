@@ -12,7 +12,7 @@ each subsystem and the inter-board protocols.
 
 | Board | Folder | Status | What it does |
 |---|---|---|---|
-| IR ring (Teensy 4.1) | `IR_Ball_Sensor/Code2_Calibrated` | **ran at Incheon 2026** | ball bearing and distance from 16 receivers, with this board's calibration baked in (2026-06-27) |
+| IR ring (Teensy 4.1) | `IR_Ball_Sensor/Code2_Calibrated` | **ran at Incheon 2026** | ball bearing and distance from 16 receivers, with this board's calibration baked in (2026-06-27); `USE_CALIBRATION 0` in `config.h` builds it uncalibrated |
 | IR ring | `IR_Ball_Sensor/Calibration` | tool | baseline capture + Serial-Plotter readout |
 | Line ring (Teensy 4.1) | `Line_Sensor/Line_PCB_Detect` | **ran at Incheon 2026** | per-sensor thresholds + hysteresis |
 | Line ring | `Line_Sensor/Line_PCB_Raw_Reader` | tool | raw ADC streamer for calibration |
@@ -28,10 +28,10 @@ each subsystem and the inter-board protocols.
 | Camera (OpenMV H7) | `Camera/Goal_Cam_Ball.py` | tool | same frame + orange-ball overlay, for tuning |
 
 Earlier and alternative versions live in [`../Legacy/Firmware`](../Legacy/Firmware):
-the no-line attacker and keeper, and three sketches that did not run at Incheon
-(`Code2_Refined`, the IR sketch before calibration; `Line_PCB_Baseline`, the
-auto-learning line detector; `Motor_Current_Supervisor`, the stall-timer version of
-the current limiter).
+the no-line attacker and keeper, and two sketches that did not run at Incheon
+(`Line_PCB_Baseline`, the auto-learning line detector; `Motor_Current_Supervisor`,
+the stall-timer version of the current limiter). `Code2_Refined`, the IR sketch
+before calibration, is now the `USE_CALIBRATION 0` setting of `Code2_Calibrated`.
 
 ## Build quick-reference
 
