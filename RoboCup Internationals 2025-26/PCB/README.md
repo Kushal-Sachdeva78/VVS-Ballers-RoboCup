@@ -34,6 +34,27 @@ Each board folder is a KiCad project — open the `*.kicad_pro` (the matching
 zipped packages in [`Fabrication/`](Fabrication). KiCad local-settings files
 (`*.kicad_prl`) and auto-backups are intentionally git-ignored.
 
+## Board checks
+
+The [board checks](../../.github/workflows/boards.yml) run KiCad 10.0.4 on all five
+boards on every push to `main` and every pull request: ERC on each schematic, and
+DRC on each board including the comparison with its schematic. They also export
+each board's schematic PDF, BOM, Gerbers with drill files, and 3D renders, which can
+be downloaded from the run. Any ERC or DRC error fails the check. The same check on a
+laptop with KiCad 10, from the repository root:
+
+```
+python tools/kicad_checks.py --export
+```
+
+In December 2026 DRC reported no errors on any board. ERC reported 11 errors, all
+"input power pin not driven by any output power pin": 3 each on the Main, IR and
+Line schematics and 2 on the Ultrasonic schematic (the Power schematic has none).
+KiCad raises this when a power net is fed only from a connector or module pin;
+a `PWR_FLAG` symbol on each of those nets clears it. Until that is done, the board
+check fails. Both checks also report warnings (library and schematic-parity
+differences, silkscreen overlaps); the run summary lists them by type.
+
 ## Licence
 
 The board files in this folder are open hardware under the

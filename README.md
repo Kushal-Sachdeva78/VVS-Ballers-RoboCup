@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/actions/workflows/firmware.yml"><img src="https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/actions/workflows/firmware.yml/badge.svg?branch=main" alt="Firmware build"></a>
+  <a href="https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/actions/workflows/boards.yml"><img src="https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/actions/workflows/boards.yml/badge.svg?branch=main" alt="Board checks"></a>
 </p>
 
 <p align="center">
