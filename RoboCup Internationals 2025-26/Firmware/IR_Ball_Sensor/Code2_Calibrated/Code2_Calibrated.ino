@@ -9,6 +9,9 @@
 //                      well-matched; gain is not the limiting factor here).
 //    * IR_distLUT[]  : IR peak intensity -> approximate cm (interpolated). The main
 //                      board tracks by angle + detected(); distance is supplementary.
+//  USE_CALIBRATION in config.h (default 1) turns the calibration off when set to
+//  0, which gives the uncalibrated defaults Code2_Refined used. Code2_Refined is
+//  merged into this sketch that way.
 // ============================================================================
 // ============================================================================
 
