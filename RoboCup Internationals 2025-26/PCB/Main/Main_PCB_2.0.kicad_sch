@@ -4,6 +4,12 @@
 	(generator_version "9.0")
 	(uuid "da8943de-5e41-40ae-8982-35aa5705ed5a")
 	(paper "A4")
+	(title_block
+		(title "Main PCB")
+		(date "2026-06-28")
+		(rev "2.0")
+		(company "Kushal Sachdeva")
+	)
 	(lib_symbols
 		(symbol "2472:2472"
 			(pin_names
