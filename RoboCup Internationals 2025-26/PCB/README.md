@@ -47,13 +47,27 @@ laptop with KiCad 10, from the repository root:
 python tools/kicad_checks.py --export
 ```
 
-In December 2026 DRC reported no errors on any board. ERC reported 11 errors, all
-"input power pin not driven by any output power pin": 3 each on the Main, IR and
-Line schematics and 2 on the Ultrasonic schematic (the Power schematic has none).
-KiCad raises this when a power net is fed only from a connector or module pin;
-a `PWR_FLAG` symbol on each of those nets clears it. Until that is done, the board
-check fails. Both checks also report warnings (library and schematic-parity
-differences, silkscreen overlaps); the run summary lists them by type.
+ERC reports no errors on any schematic, and DRC reports no errors on any board.
+Each supply that comes in through a connector carries a `PWR_FLAG`, so ERC knows
+the net is driven. The schematics follow the boards as fabricated: every footprint
+has a symbol with the same reference, value and footprint, and each net holds the
+same pads. The `.kicad_pcb` files are left as fabricated (only their title blocks
+were filled in), so two kinds of schematic-parity difference stay. Each is excluded
+in the board's `.kicad_pro`, with a comment saying why:
+
+- **Datasheet `~`.** The boards store KiCad's `~` placeholder for "no datasheet",
+  and KiCad 10 reads the schematic's `~` as empty.
+- **Net names on the Line and Ultrasonic boards.** Some parts were renamed on the
+  board (`IC1` became `Teensy 4.1`, for example), and the board's net names still
+  carry the old references. The pads on each net are the same.
+
+Both checks also report warnings: library differences (footprints and symbols that
+differ from, or are missing in, the KiCad libraries on the computer running the
+check), silkscreen checks (overlaps, clearance to the board edge, text thickness),
+the four `*_IPROPI` labels on Main that each reach only one pin on that board, and
+on IR, Line and Main a `PWR_FLAG` on a net with Teensy 4.1 pins that the symbol
+types as bidirectional. The run summary lists the warnings and the exclusions by
+type.
 
 ## Licence
 
