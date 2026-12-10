@@ -44,6 +44,11 @@ actually runs and uses today.
 ### `CAD/`
 - **`Old_Models/`** and **`Unused/`** — earlier chassis, motor-bracket, and
   support-beam studies that were iterated past.
+- **`Old_Models/Motor_Bracket/`** also holds two models that are not the team's
+  work: `pololu-20d-mm-metal-gearmotor-bracket` and
+  `20d-metal-gearmotor-25-31-with-extended-motor-shaft` (`.step` and `.stl`), CAD
+  models of the Pololu 20D gearmotor bracket and a 20D gearmotor, exported from
+  SolidWorks in 2016 and 2017. They are not covered by this repository's licences.
 
 > These were **archived rather than deleted** so the design history — and the
 > "why we changed it" — stays available.
