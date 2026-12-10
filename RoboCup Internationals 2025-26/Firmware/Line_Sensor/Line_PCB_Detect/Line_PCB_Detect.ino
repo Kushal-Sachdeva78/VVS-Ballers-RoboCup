@@ -1,7 +1,7 @@
 /*
   ============================================================================
   LINE PCB  -  WHITE-LINE-ON-GREEN DETECTION FIRMWARE  (Teensy 4.1)
-  RoboCup Junior Lightweight soccer  |  Line sensing board
+  RoboCup Junior Soccer Infrared  |  Line sensing board
   ----------------------------------------------------------------------------
   Built from line_pcb_raw_reader.ino (kept its EXACT pin order, emitter pin and
   12-bit ADC setup) and extended into a detection + UART-link firmware.
