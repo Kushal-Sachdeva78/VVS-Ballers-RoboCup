@@ -15,13 +15,26 @@ Flash the **same** sketch to both robots; they differ only by two `#define`s.
 | `Roles.h` | Declares the role entry points. |
 | `AttackerRole.cpp` | The attacker body, **generated** from `../Attacker/Attacker_Chase_Aim_Kick_Line`, wrapped in an anonymous namespace. |
 | `DefenderRole.cpp` | The defender body, **generated** from `../Defender/Defender_Full` (its `config.h` inlined). |
-| `RobotLink.h` / `.cpp` | A bundled copy of the radio module (canonical source: `../Comms/RobotLink`). |
+| `RobotLink.h` / `.cpp` | A copy of the radio module. The master copy is `../Comms/RobotLink`. |
 
 The two `*Role.cpp` are **generated copies** — they're wrapped in anonymous
 namespaces so the two sketches' identical globals (`setMotor`, `us_crc8`, …) and
 clashing `#define`s (`CAPTURE_BALL_MM` 45 vs 50, the two kicker tables) stay
 isolated and link cleanly. Edit the **canonical** Attacker/Defender sketches and
 regenerate these, not the copies.
+
+To regenerate, run this from the repository root:
+
+```
+python tools/sync_robotmain.py
+```
+
+It rewrites `AttackerRole.cpp` and `DefenderRole.cpp` from the canonical sketches
+and copies `RobotLink.h` / `.cpp` from `../Comms/RobotLink`, touching only the files
+that are out of date. The firmware build check runs
+`python tools/sync_robotmain.py --check` and fails if any of the four files does
+not match its source. The script's docstring lists exactly what the generator
+does.
 
 ## Set up per robot
 
