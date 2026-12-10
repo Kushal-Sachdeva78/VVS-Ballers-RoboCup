@@ -219,7 +219,7 @@ void setup() {
     g_lastGood[i] = MAX_RANGE_MM;
   }
 
-  Serial1.begin(UART_BAUD);          // -> main PCB (D1=TX, D0=RX, connector J2)
+  Serial1.begin(UART_BAUD);          // -> main PCB (D1=TX, D0=RX, connector RX)
 #ifdef DEBUG_USB
   Serial.begin(DEBUG_USB_BAUD);      // -> USB, debug only
 #endif

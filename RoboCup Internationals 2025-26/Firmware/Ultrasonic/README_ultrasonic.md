@@ -31,13 +31,13 @@ netlist, not guessed). Index order is **clockwise: FRONT, RIGHT, BACK, LEFT**.
 `"Arduino Nano"`. The four sensors sit at the four board edges around the Nano.
 
 **Other nets**
-- **UART to main PCB** — connector **J2**: pin 1 → **D0 (RX)**, pin 2 → **D1
-  (TX)**. On the Nano Every these are the hardware **`Serial1`** UART, so the USB
-  `Serial` stays free for debugging.
-- **Power** — connector **J1**: pin 1 → **VIN**, pin 2 → **GND**. Every HC-SR04
-  `VCC` is tied to the VIN rail, so feed J1 a clean **5 V** (HC-SR04 needs 5 V;
-  the Nano Every's regulator also accepts it on VIN). Common GND with the main
-  board is required for the UART.
+- **UART to main PCB** — connector **RX** (J2 in the old schematic): pin 1 →
+  **D1 (TX)**, pin 2 → **D0 (RX)**. On the Nano Every these are the hardware
+  **`Serial1`** UART, so the USB `Serial` stays free for debugging.
+- **Power** — connector **5V** (was J1): pin 1 → **VIN**, pin 2 → **GND**. Every
+  HC-SR04 `VCC` is tied to the VIN rail, so feed the 5V connector a clean **5 V**
+  (HC-SR04 needs 5 V; the Nano Every's regulator also accepts it on VIN). Common
+  GND with the main board is required for the UART.
 
 > **"Which sensor is FRONT?"** `FRONT` is defined here as the board edge carrying
 > **U4**. The true forward direction depends on how you bolt the board into the
