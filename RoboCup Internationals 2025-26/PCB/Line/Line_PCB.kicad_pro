@@ -70,7 +70,208 @@
         }
       },
       "diff_pair_dimensions": [],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "footprint_symbol_field_mismatch|116920001|44000000|d81f5e46-23ec-4315-ae2e-491d9d6ab552|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|119000000|142500000|e83f4c2c-37ac-4778-a71e-d1621ce36729|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|124500000|132000000|8433b69c-2228-4aa0-8cad-f3a7acdd2b33|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|132500000|49500000|cead1800-2b01-4826-8cdb-e55b498aa461|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|134410000|148000000|bcba1e2a-438e-4fe9-ba3e-ca1d7bc8ac54|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|161000000|116225000|261489ae-5480-46d6-bc44-0d5bb2c6e2f2|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|193500000|124000000|59b8feb2-3276-4cbe-8379-fb4fc2cafc4f|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|199000000|108380000|0c345ff1-813c-4ac2-9cb4-4530693184aa|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|52000000|126500000|1a73e7f6-d7ab-48ba-a400-b4e6733d114c|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|57500000|111000000|76027d90-0e7a-4407-961f-896444abdf3a|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|90000000|112500000|1dd12db6-eb09-46e0-9a6c-15d149afccc5|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|90000000|125275000|38ab1f75-5df9-4af8-bb25-1866dd01cfad|00000000-0000-0000-0000-000000000000",
+          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|162f742b-26d5-48bf-9da3-eeeb3f3642a3|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-D+-Pad50) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|1b55d9ea-4107-4b45-89dc-9c6b221b4c07|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-CRX3-Pad30) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|2692772f-efa3-4325-9cc8-c7be4f0fce84|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-GND_5-Pad70) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|2aed9891-6027-47c0-9fe0-1c7b37ed93d1|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-BCLK2-Pad4) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|33db3fc1-3ef2-4815-939f-583eede4bdf4|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-CS_2-Pad36) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|3778db28-0430-4f20-a0a0-372d704c31e8|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-GND_3-Pad49) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|41a1d54a-3ebc-4648-ad3b-fcde48ec477c|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-MISO-Pad12) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|4eaef8ba-dd5d-4b52-9f55-195d0cfbfc41|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-TX2-Pad8) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|528dd68a-13a1-4971-9e96-414b24bcb362|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-RX1-Pad57) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|5b2c7da5-6a77-491e-8020-bb35f3352b20|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-SCK-Pad13) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|640ff9c0-fe38-4ae0-b265-9517e1f1d6f9|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-RX8-Pad34) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|6470e7d5-9999-461a-819e-a5cba0020faa|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-CS_1-Pad10) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|6a794d51-6394-4b77-86ac-e0db59c2c416|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-+5V-Pad52) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|6b87f2f4-ccd4-4b24-addd-500c71bcb5e7|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-VUSB-Pad68) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|6ccb3a38-0996-4e93-8fb9-a4a7c0561719|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-CS_3-Pad37) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|6f4e3b0f-5252-425c-a6de-a1cda55b397e|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-D--Pad51) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|8f103332-00b0-44b3-a728-6a4b3720c4ec|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-MOSI-Pad11) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|930cd09a-374e-4385-b8cc-4e2d7188cdc7|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-3.3V_1-Pad42) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|97a97556-5e22-4473-8bfd-2112cbb99b35|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-VBAT-Pad43) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|a189b52a-6c95-4376-a324-1bf452368ae7|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-OUT2-Pad2) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|a3a1a8cd-42a2-4693-b7da-b4b5fa240042|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-3.3V_2-Pad44) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|a92a6219-131d-4433-9283-4caeb7d443e0|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-GND_4-Pad69) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|b1815a96-d5f6-4d7f-bdda-e24b509878c4|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-TX8-Pad35) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|b286444b-fb27-43eb-8eba-92dfdebb6bfe|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-3.3V_(250_M_A_MAX)-Pad53) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|b6e992ef-cb3d-44fb-84b1-d7cde31e31a2|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-ON/OFF-Pad47) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|c254c9e0-fba1-4073-9f56-1be49fb8c573|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-RX2-Pad7) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|c4ef13d8-febb-4e73-b481-c16983f37c7a|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-OUT1C-Pad9) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|c7459048-b226-43f6-9ab0-1aecb9fc0d61|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-CTX3-Pad31) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|caf638a1-c6a2-4041-9102-ca10cd8d6dc8|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-TX1-Pad1) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|cd54c96e-046c-4033-a013-97ef1a2a4dd5|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-PROGRAM-Pad46) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|d2e2ad7e-f5b6-4393-b523-84a399eca59a|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-IN2-Pad5) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|d410f69c-21be-4eb3-a9d2-738404559c58|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-GND_2-Pad48) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|d5964b46-fec7-4851-a9d1-a87299b38ee8|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-GND_1-Pad45) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|d75df0e8-72d6-4090-b24a-6d37eac8a548|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-LRCLK2-Pad3) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|dbf4d1f9-8298-4ef7-accf-6959a13c6e8f|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-OUT1B-Pad32) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|101360000|125160000|fc986c97-e932-4cd5-894f-5fe9b88b8539|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(IC1-MCLK2-Pad33) uses the reference this part had in the schematic before it was renamed Teensy 4.1 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|116920001|44000000|1a185aaa-0c3a-4197-aed6-db0aaea4f0e4|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(J4-Pin_5-Pad5) uses the reference this part had in the schematic before it was renamed Color Sensor 4 on the board. Board file left as fabricated."
+        ],
+        [
+          "net_conflict|116920001|44000000|6331c7f4-5bf1-4fe8-98d6-c92d21d4e578|00000000-0000-0000-0000-000000000000",
+          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(J4-Pin_1-Pad1) uses the reference this part had in the schematic before it was renamed Color Sensor 4 on the board. Board file left as fabricated."
+        ]
+      ],
       "meta": {
         "version": 2
       },
