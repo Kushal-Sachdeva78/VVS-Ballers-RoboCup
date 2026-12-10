@@ -5,9 +5,9 @@
 <h1 align="center">VVS Ballers: RoboCupJunior Soccer</h1>
 
 <p align="center">
-  Autonomous RoboCupJunior Soccer robots by Team VVS Ballers, designed and iterated
-  across multiple seasons, from EV3 regional robots to a custom Teensy-based
-  international platform.<br>
+  Our robots for RoboCupJunior Soccer, season by season: from LEGO EV3 robots to the
+  two robots we designed and built around the Teensy 4.1, which placed 9th at
+  RoboCup 2026 in Incheon.<br>
   Firmware (C++) · multi-board electronics (KiCad) · mechanical design (Fusion 360).<br>
   For RoboCupJunior teams building their own robots.
 </p>
@@ -58,8 +58,8 @@ team of two. The trophy and finals footage from the 2025-26 Nationals are in the
 |---|---|
 | **[RoboCup Internationals 2025-26](RoboCup%20Internationals%202025-26/)** ⭐ *current* | Two autonomous Soccer-Infrared robots (attacker + defender): a Teensy 4.1 multi-board stack with an IR ball ring, line ring, ultrasonic, OpenMV goal camera, and 48 V solenoid kicker. Firmware + KiCad PCBs + Fusion CAD. |
 | **[RoboCup Nationals 2025-26](RoboCup%20Nationals%202025-26/)** | Two robots: a fully custom attacker (Teensy 4.1 with our own IR ring board, still in testing) and an EV3 hybrid defender (EV3 brick running DC motors, HiTechnic IR seeker and compass, faster colour sensors, Arduino Nano kicker). The folder has the defender's EV3 program and kicker sketch, 3D-printed parts, the season poster, and the trophy and finals gallery. |
-| **[RoboCup Regionals 2025-26](RoboCup%20Regionals%202025-26/)** | EV3 holonomic robot (diamond omni drive, dual underside colour sensors, side IR distance, IR seeker, compass heading hold) + an Arduino ultrasonic-triggered kicker + printable parts + poster. |
-| **[RoboCup 2024-25](RoboCup%202024-25/)** | Prior season: international Team Description Paper, posters, and earlier EV3 reference designs. |
+| **[RoboCup Regionals 2025-26](RoboCup%20Regionals%202025-26/)** | An EV3 robot with four omni wheels in a diamond, colour sensors underneath, IR distance sensors on both sides, an IR seeker and a compass, plus a separate Arduino kicker that fires when an ultrasonic sensor sees the ball. The folder has the EV3 program, the kicker sketch, the 3D-printed parts and the poster. |
+| **[RoboCup 2024-25](RoboCup%202024-25/)** | The season before: the Team Description Paper, EV3 program and poster from RoboCup 2025 in Salvador, and the Nationals poster. |
 
 > The **Internationals 2025-26** robots are the current flagship, and the rest of this
 > page focuses on them. The full detail lives in that folder's
@@ -75,11 +75,12 @@ team of two. The trophy and finals footage from the 2025-26 Nationals are in the
 
 ### Earlier-season highlights
 
-- **Regionals 2025-26 (EV3):** EV3 motors driving omni wheels in a **diamond** layout;
-  underside colour sensors for white-line and goal-area avoidance; side IR sensors for
-  walls; an IR seeker for ball tracking; and a compass for heading correction. An
-  external Arduino kicker (TB6612FNG H-bridge + gearmotor, ultrasonic ball detect)
-  steps through kick, hold, retract, and cooldown phases.
+- **Regionals 2025-26 (EV3):** four EV3 motors drove omni wheels set in a diamond.
+  Colour sensors underneath kept the robot off the white lines and out of the goal
+  area, IR distance sensors on the sides watched the walls, an IR seeker found the
+  ball, and a compass kept the robot pointing the right way. A separate Arduino ran
+  the kicker: when its ultrasonic sensor saw the ball, a gearmotor driven through a
+  TB6612FNG swung forward, held and pulled back.
 - **Nationals 2025-26 (two robots):** the attacker was fully custom, a Teensy 4.1
   with our own IR ring board, and still in testing. The defender was an EV3 hybrid:
   the EV3 brick ran DC motors, with a HiTechnic IR seeker and compass, faster colour
