@@ -1837,7 +1837,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0d0b56dc-8a48-4cb1-a900-a3d021aedfdf")
-		(property "Reference" "U1"
+		(property "Reference" "Arduino Nano"
 			(at 107.95 21.59 0)
 			(effects
 				(font
@@ -2084,7 +2084,7 @@
 		(instances
 			(project ""
 				(path "/7ba91ddb-39b9-4c24-878a-0ec146ac8860"
-					(reference "U1")
+					(reference "Arduino Nano")
 					(unit 1)
 				)
 			)
@@ -2100,7 +2100,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "265f9e2f-1dcc-4a2d-a508-8d2fdc0cee4a")
-		(property "Reference" "U4"
+		(property "Reference" "U2"
 			(at 172.72 66.0399 0)
 			(effects
 				(font
@@ -2251,7 +2251,7 @@
 		(instances
 			(project ""
 				(path "/7ba91ddb-39b9-4c24-878a-0ec146ac8860"
-					(reference "U4")
+					(reference "U2")
 					(unit 1)
 				)
 			)
@@ -2434,7 +2434,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8ed2f232-2a08-4333-8ff3-44ea6556e332")
-		(property "Reference" "J2"
+		(property "Reference" "RX"
 			(at 82.55 66.04 0)
 			(effects
 				(font
@@ -2450,7 +2450,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PinHeader_1x02_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 			(at 82.55 74.93 0)
 			(effects
 				(font
@@ -2486,7 +2486,7 @@
 		(instances
 			(project ""
 				(path "/7ba91ddb-39b9-4c24-878a-0ec146ac8860"
-					(reference "J2")
+					(reference "RX")
 					(unit 1)
 				)
 			)
@@ -2502,7 +2502,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a6c8ff62-a816-4b46-83c0-ac0cbe2e96da")
-		(property "Reference" "U5"
+		(property "Reference" "U4"
 			(at 172.72 82.5499 0)
 			(effects
 				(font
@@ -2653,7 +2653,7 @@
 		(instances
 			(project ""
 				(path "/7ba91ddb-39b9-4c24-878a-0ec146ac8860"
-					(reference "U5")
+					(reference "U4")
 					(unit 1)
 				)
 			)
@@ -2669,7 +2669,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b0927d62-8b9b-47d7-a4b4-e5e8b601d4ec")
-		(property "Reference" "U2"
+		(property "Reference" "U1"
 			(at 172.72 33.0199 0)
 			(effects
 				(font
@@ -2820,7 +2820,7 @@
 		(instances
 			(project ""
 				(path "/7ba91ddb-39b9-4c24-878a-0ec146ac8860"
-					(reference "U2")
+					(reference "U1")
 					(unit 1)
 				)
 			)
@@ -2836,7 +2836,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c9ecf922-77f7-42fa-8259-2af6c66c7180")
-		(property "Reference" "J1"
+		(property "Reference" "5V"
 			(at 146.05 22.8599 0)
 			(effects
 				(font
@@ -2854,7 +2854,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PinHeader_1x02_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 			(at 143.51 22.86 0)
 			(effects
 				(font
@@ -2890,7 +2890,7 @@
 		(instances
 			(project ""
 				(path "/7ba91ddb-39b9-4c24-878a-0ec146ac8860"
-					(reference "J1")
+					(reference "5V")
 					(unit 1)
 				)
 			)
