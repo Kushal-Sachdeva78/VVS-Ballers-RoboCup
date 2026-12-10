@@ -1,0 +1,7 @@
+# Outputs of the build and board checks (tools/build_firmware.py, tools/kicad_checks.py)
+firmware-hex/
+kicad-out/
+
+# Python
+__pycache__/
+*.pyc
