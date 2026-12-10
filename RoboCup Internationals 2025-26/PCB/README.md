@@ -103,6 +103,12 @@ The board files in this folder are open hardware under the
 [CERN-OHL-S-2.0](../../LICENSE-HARDWARE). Source location:
 <https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup>.
 
+Not covered: the third-party part models inside the board STEP exports
+(`*/*.step`, and `Line/Line_PCB.stl`, which is a STEP export too) and inside the
+fabrication zips: Teensy 4.1, BNO055 breakout (`2472`), Pololu DRV8263H carrier,
+Pololu QTR-MD-05x, `CW-019`, `modul_v3`, `RF1-1A-DC-2-R-1`, HC-SR04 and Arduino
+Nano Every (`ABX00028`). They remain their owners' work under their owners' terms.
+
 ## Start with the wiring PDFs
 
 If you only read one thing, read [`Wiring/`](Wiring): `Main_PCB.pdf`, `Power_PCB.pdf`,
