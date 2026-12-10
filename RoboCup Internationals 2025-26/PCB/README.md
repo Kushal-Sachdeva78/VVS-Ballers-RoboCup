@@ -48,18 +48,27 @@ python tools/kicad_checks.py --export
 ```
 
 ERC reports no errors on any schematic, and DRC reports no errors on any board.
-Each supply that comes in through a connector carries a `PWR_FLAG`, so ERC knows
-the net is driven. The schematics follow the boards as fabricated: every footprint
-has a symbol with the same reference, value and footprint, and each net holds the
-same pads. The `.kicad_pcb` files are left as fabricated (only their title blocks
-were filled in), so two kinds of schematic-parity difference stay. Each is excluded
-in the board's `.kicad_pro`, with a comment saying why:
+Each supply that feeds a power-input pin carries a `PWR_FLAG` where it comes in.
+On the Power board that is only GND: its 12 V input and converter outputs reach
+connector pins only. The schematics follow the boards as fabricated: every
+footprint has a symbol with the same reference, value and footprint, and each net
+holds the same pads. The `.kicad_pcb` files are left as fabricated (only their
+title blocks were filled in), so two kinds of schematic-parity difference stay.
+Each is excluded in the board's `.kicad_pro`:
 
 - **Datasheet `~`.** The boards store KiCad's `~` placeholder for "no datasheet",
   and KiCad 10 reads the schematic's `~` as empty.
 - **Net names on the Line and Ultrasonic boards.** Some parts were renamed on the
   board (`IC1` became `Teensy 4.1`, for example), and the board's net names still
   carry the old references. The pads on each net are the same.
+
+KiCad ties an exclusion to a pad or footprint and the type of check, not to the
+difference it found, so an exclusion covers that pad or footprint for any later
+difference of the same type. So that a new difference cannot hide behind an old
+exclusion, each exclusion's comment quotes, in KiCad's words, the difference that
+was checked (`Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why:
+...`), and the board check fails if KiCad reports anything else for an excluded
+pad or footprint.
 
 Both checks also report warnings: library differences (footprints and symbols that
 differ from, or are missing in, the KiCad libraries on the computer running the
@@ -68,6 +77,25 @@ the four `*_IPROPI` labels on Main that each reach only one pin on that board, a
 on IR, Line and Main a `PWR_FLAG` on a net with Teensy 4.1 pins that the symbol
 types as bidirectional. The run summary lists the warnings and the exclusions by
 type.
+
+### 3D models
+
+The run summary also lists the 3D models KiCad cannot find. On a fresh clone they
+are:
+
+- **20 footprints whose part models were on the design computer**, behind a path
+  variable `${X}` that this repository does not define or an absolute path on that
+  computer: the Teensy 4.1 on IR, Line and Main; on Main the BNO055 breakout
+  (`2472`), the four DRV8263H carriers, `CW-019` and J6's `hub_board` and
+  `modul_v3`; the `RF1-1A-DC-2-R-1` switch on Power; the four QTR-MD-05x sensor
+  boards on Line; and the four HC-SR04 sensors and the Nano Every (`ABX00028`) on
+  Ultrasonic. These parts are missing from renders made from a fresh clone: only
+  their pads, silkscreen and any pin-header models show.
+- **The six Power terminal blocks** also name a MaiXu MX126 model that KiCad does
+  not ship. They render the Phoenix MKDS-1,5-2 model that each one lists as well.
+
+The Power board's three DC-DC converter modules (step-up, 5 V and 3.3 V
+step-down) have no model of their own: only their pin headers are modelled.
 
 ## Licence
 

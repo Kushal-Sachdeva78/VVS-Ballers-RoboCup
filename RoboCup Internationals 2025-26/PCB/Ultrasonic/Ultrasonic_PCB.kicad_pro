@@ -73,183 +73,183 @@
       "drc_exclusions": [
         [
           "footprint_symbol_field_mismatch|149275000|105000000|e277c62a-ae09-4e70-9905-41151cc0cc01|00000000-0000-0000-0000-000000000000",
-          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
         ],
         [
           "footprint_symbol_field_mismatch|149275000|64500000|a46f821e-47b5-4639-9da7-3beb6af8c79f|00000000-0000-0000-0000-000000000000",
-          "Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
         ],
         [
           "net_conflict|112125000|84310000|2f21e599-0002-4720-bc76-a391467c4c8d|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(Arduino Nano-D2). The board's net name Net-(U1-D2) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(U1-D2)) doesn't match net given by schematic (Net-(Arduino Nano-D2)). Why: Same pads as schematic net Net-(Arduino Nano-D2). The board's net name Net-(U1-D2) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|112125000|84310000|a1f10dd3-4ef6-4b4f-97a4-9930445571c7|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(5V-Pin_1). The board's net name Net-(J1-Pin_1) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(J1-Pin_1)) doesn't match net given by schematic (Net-(5V-Pin_1)). Why: Same pads as schematic net Net-(5V-Pin_1). The board's net name Net-(J1-Pin_1) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|112125000|84310000|ae9411cf-be0b-427e-bf16-62b9ec0b0620|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(Arduino Nano-D3/PWM). The board's net name Net-(U1-D3/PWM) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(U1-D3{slash}PWM)) doesn't match net given by schematic (Net-(Arduino Nano-D3{slash}PWM)). Why: Same pads as schematic net Net-(Arduino Nano-D3/PWM). The board's net name Net-(U1-D3/PWM) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|120375000|5a9e914b-a49c-4019-9dd2-51d6f2a7705f|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(5V-Pin_1). The board's net name Net-(J1-Pin_1) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(J1-Pin_1)) doesn't match net given by schematic (Net-(5V-Pin_1)). Why: Same pads as schematic net Net-(5V-Pin_1). The board's net name Net-(J1-Pin_1) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|120375000|ca1b5cd5-49c9-428e-80c5-e55b1f127e72|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(Arduino Nano-D6/PWM). The board's net name Net-(U1-D6/PWM) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(U1-D6{slash}PWM)) doesn't match net given by schematic (Net-(Arduino Nano-D6{slash}PWM)). Why: Same pads as schematic net Net-(Arduino Nano-D6/PWM). The board's net name Net-(U1-D6/PWM) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|120375000|f97a8759-9f90-475a-96cb-baf5b004e3f5|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(Arduino Nano-D7). The board's net name Net-(U1-D7) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(U1-D7)) doesn't match net given by schematic (Net-(Arduino Nano-D7)). Why: Same pads as schematic net Net-(Arduino Nano-D7). The board's net name Net-(U1-D7) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|48625000|32b51fa5-bf68-4df8-9518-7db40c193101|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(5V-Pin_1). The board's net name Net-(J1-Pin_1) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(J1-Pin_1)) doesn't match net given by schematic (Net-(5V-Pin_1)). Why: Same pads as schematic net Net-(5V-Pin_1). The board's net name Net-(J1-Pin_1) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|48625000|389f8607-0074-41f7-bb25-987e873ee6fc|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(Arduino Nano-D8). The board's net name Net-(U1-D8) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(U1-D8)) doesn't match net given by schematic (Net-(Arduino Nano-D8)). Why: Same pads as schematic net Net-(Arduino Nano-D8). The board's net name Net-(U1-D8) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|48625000|f74dd88f-d654-4ea8-98c4-61bb79e7e955|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(Arduino Nano-D9/PWM). The board's net name Net-(U1-D9/PWM) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(U1-D9{slash}PWM)) doesn't match net given by schematic (Net-(Arduino Nano-D9{slash}PWM)). Why: Same pads as schematic net Net-(Arduino Nano-D9/PWM). The board's net name Net-(U1-D9/PWM) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|0a537b8a-04fd-49c8-9061-41c1c1b243b8|00000000-0000-0000-0000-000000000000",
-          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-+3V3-Pad2) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
+          "Checked: Pad net (unconnected-(U1-+3V3-Pad2)) doesn't match net given by schematic (unconnected-(Arduino Nano-+3V3-Pad2)). Why: Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-+3V3-Pad2) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|1738a74b-8939-4a93-b110-a4f18fe02250|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(Arduino Nano-TX). The board's net name Net-(J2-Pin_1) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(J2-Pin_1)) doesn't match net given by schematic (Net-(Arduino Nano-TX)). Why: Same pads as schematic net Net-(Arduino Nano-TX). The board's net name Net-(J2-Pin_1) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|23c44cf7-7cf9-4b81-8cdb-3032a3161f22|00000000-0000-0000-0000-000000000000",
-          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-AREF-Pad3) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
+          "Checked: Pad net (unconnected-(U1-AREF-Pad3)) doesn't match net given by schematic (unconnected-(Arduino Nano-AREF-Pad3)). Why: Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-AREF-Pad3) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|3088329b-7112-417f-9ea3-efef47c83d33|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(Arduino Nano-D4). The board's net name Net-(U1-D4) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(U1-D4)) doesn't match net given by schematic (Net-(Arduino Nano-D4)). Why: Same pads as schematic net Net-(Arduino Nano-D4). The board's net name Net-(U1-D4) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|30aa9800-71b6-4ca6-bad7-508f9ebe8eb2|00000000-0000-0000-0000-000000000000",
-          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-A0/DAC0-Pad4) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
+          "Checked: Pad net (unconnected-(U1-A0{slash}DAC0-Pad4)) doesn't match net given by schematic (unconnected-(Arduino Nano-A0{slash}DAC0-Pad4)). Why: Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-A0/DAC0-Pad4) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|3bab5267-1f45-4ab2-be6b-e8f9155de44d|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(Arduino Nano-D8). The board's net name Net-(U1-D8) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(U1-D8)) doesn't match net given by schematic (Net-(Arduino Nano-D8)). Why: Same pads as schematic net Net-(Arduino Nano-D8). The board's net name Net-(U1-D8) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|416693fc-a120-4178-b901-5159f3253384|00000000-0000-0000-0000-000000000000",
-          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-A3-Pad7) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
+          "Checked: Pad net (unconnected-(U1-A3-Pad7)) doesn't match net given by schematic (unconnected-(Arduino Nano-A3-Pad7)). Why: Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-A3-Pad7) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|4b07cf4d-f72a-4294-a9ad-efa51e61318f|00000000-0000-0000-0000-000000000000",
-          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-A6-Pad10) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
+          "Checked: Pad net (unconnected-(U1-A6-Pad10)) doesn't match net given by schematic (unconnected-(Arduino Nano-A6-Pad10)). Why: Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-A6-Pad10) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|4d2ceed7-7a66-4f56-80a1-7a08c25d6a00|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(Arduino Nano-D6/PWM). The board's net name Net-(U1-D6/PWM) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(U1-D6{slash}PWM)) doesn't match net given by schematic (Net-(Arduino Nano-D6{slash}PWM)). Why: Same pads as schematic net Net-(Arduino Nano-D6/PWM). The board's net name Net-(U1-D6/PWM) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|5946f3ff-9cc6-4006-b1d6-9049923d47c2|00000000-0000-0000-0000-000000000000",
-          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-~{RESET}-Pad13) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
+          "Checked: Pad net (unconnected-(U1-~{RESET}-Pad13)) doesn't match net given by schematic (unconnected-(Arduino Nano-~{RESET}-Pad13)). Why: Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-~{RESET}-Pad13) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|627d02a4-ccd3-4662-9319-2245a4b8c54d|00000000-0000-0000-0000-000000000000",
-          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-A2-Pad6) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
+          "Checked: Pad net (unconnected-(U1-A2-Pad6)) doesn't match net given by schematic (unconnected-(Arduino Nano-A2-Pad6)). Why: Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-A2-Pad6) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|691b31ea-6776-4611-918e-4009783cb1ea|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(5V-Pin_1). The board's net name Net-(J1-Pin_1) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(J1-Pin_1)) doesn't match net given by schematic (Net-(5V-Pin_1)). Why: Same pads as schematic net Net-(5V-Pin_1). The board's net name Net-(J1-Pin_1) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|7384a33e-cd98-46df-b09c-65ec4a2ebeb5|00000000-0000-0000-0000-000000000000",
-          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-D13-Pad1) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
+          "Checked: Pad net (unconnected-(U1-D13-Pad1)) doesn't match net given by schematic (unconnected-(Arduino Nano-D13-Pad1)). Why: Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-D13-Pad1) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|798d2309-3dfc-4fc2-91df-1786d72c1120|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(Arduino Nano-D7). The board's net name Net-(U1-D7) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(U1-D7)) doesn't match net given by schematic (Net-(Arduino Nano-D7)). Why: Same pads as schematic net Net-(Arduino Nano-D7). The board's net name Net-(U1-D7) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|7f1e3433-fb1d-45b7-b97a-b9c3ad091ad5|00000000-0000-0000-0000-000000000000",
-          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-D10/PWM-Pad28) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
+          "Checked: Pad net (unconnected-(U1-D10{slash}PWM-Pad28)) doesn't match net given by schematic (unconnected-(Arduino Nano-D10{slash}PWM-Pad28)). Why: Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-D10/PWM-Pad28) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|8a58fa05-6a0a-4171-98f5-6d5b3416f0e8|00000000-0000-0000-0000-000000000000",
-          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-A7-Pad11) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
+          "Checked: Pad net (unconnected-(U1-A7-Pad11)) doesn't match net given by schematic (unconnected-(Arduino Nano-A7-Pad11)). Why: Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-A7-Pad11) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|8e664960-e9b3-44eb-ba1d-ef6c5e118248|00000000-0000-0000-0000-000000000000",
-          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-+5V-Pad12) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
+          "Checked: Pad net (unconnected-(U1-+5V-Pad12)) doesn't match net given by schematic (unconnected-(Arduino Nano-+5V-Pad12)). Why: Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-+5V-Pad12) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|8eb95cad-741f-47d0-b84e-bee461f605e4|00000000-0000-0000-0000-000000000000",
-          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-D12/MISO-Pad30) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
+          "Checked: Pad net (unconnected-(U1-D12{slash}MISO-Pad30)) doesn't match net given by schematic (unconnected-(Arduino Nano-D12{slash}MISO-Pad30)). Why: Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-D12/MISO-Pad30) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|9da65d9a-0bc4-41e9-b826-aafb6459c951|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(Arduino Nano-D2). The board's net name Net-(U1-D2) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(U1-D2)) doesn't match net given by schematic (Net-(Arduino Nano-D2)). Why: Same pads as schematic net Net-(Arduino Nano-D2). The board's net name Net-(U1-D2) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|b3aefb54-b290-4cfa-8cae-8f50482a1de0|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(Arduino Nano-D5/PWM). The board's net name Net-(U1-D5/PWM) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(U1-D5{slash}PWM)) doesn't match net given by schematic (Net-(Arduino Nano-D5{slash}PWM)). Why: Same pads as schematic net Net-(Arduino Nano-D5/PWM). The board's net name Net-(U1-D5/PWM) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|c663e09e-2f87-4c21-9450-80bdb8a7992b|00000000-0000-0000-0000-000000000000",
-          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-~{RESET}-Pad13)_1 uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
+          "Checked: Pad net (unconnected-(U1-~{RESET}-Pad13)_1) doesn't match net given by schematic (unconnected-(Arduino Nano-~{RESET}-Pad13)). Why: Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-~{RESET}-Pad13)_1 uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|d5657ecf-1854-4cec-b7bd-30559de39c1c|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(Arduino Nano-D3/PWM). The board's net name Net-(U1-D3/PWM) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(U1-D3{slash}PWM)) doesn't match net given by schematic (Net-(Arduino Nano-D3{slash}PWM)). Why: Same pads as schematic net Net-(Arduino Nano-D3/PWM). The board's net name Net-(U1-D3/PWM) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|d84b9b4e-94d0-4eba-9ae3-889a9e5d352c|00000000-0000-0000-0000-000000000000",
-          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-D11/MOSI-Pad29) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
+          "Checked: Pad net (unconnected-(U1-D11{slash}MOSI-Pad29)) doesn't match net given by schematic (unconnected-(Arduino Nano-D11{slash}MOSI-Pad29)). Why: Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-D11/MOSI-Pad29) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|dd13f8ab-1bad-4db0-9948-1b491a7d2bd7|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(Arduino Nano-D9/PWM). The board's net name Net-(U1-D9/PWM) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(U1-D9{slash}PWM)) doesn't match net given by schematic (Net-(Arduino Nano-D9{slash}PWM)). Why: Same pads as schematic net Net-(Arduino Nano-D9/PWM). The board's net name Net-(U1-D9/PWM) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|f106b19a-3f01-46b2-bbbe-5df98ca54f90|00000000-0000-0000-0000-000000000000",
-          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-A5/SCL-Pad9) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
+          "Checked: Pad net (unconnected-(U1-A5{slash}SCL-Pad9)) doesn't match net given by schematic (unconnected-(Arduino Nano-A5{slash}SCL-Pad9)). Why: Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-A5/SCL-Pad9) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|f506eb57-c654-4c48-81a1-fba80c67764d|00000000-0000-0000-0000-000000000000",
-          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-A4/SDA-Pad8) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
+          "Checked: Pad net (unconnected-(U1-A4{slash}SDA-Pad8)) doesn't match net given by schematic (unconnected-(Arduino Nano-A4{slash}SDA-Pad8)). Why: Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-A4/SDA-Pad8) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|f62e265a-bc08-4566-b2e4-1f629f53c5f4|00000000-0000-0000-0000-000000000000",
-          "Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-A1-Pad5) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
+          "Checked: Pad net (unconnected-(U1-A1-Pad5)) doesn't match net given by schematic (unconnected-(Arduino Nano-A1-Pad5)). Why: Unconnected pad, a no-connect pin in the schematic too. The board's net name unconnected-(U1-A1-Pad5) uses the reference this part had in the schematic before it was renamed Arduino Nano on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|148000000|84500000|f70afb86-25c1-4520-98c4-54dcd26aaafa|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(Arduino Nano-RX). The board's net name Net-(J2-Pin_2) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(J2-Pin_2)) doesn't match net given by schematic (Net-(Arduino Nano-RX)). Why: Same pads as schematic net Net-(Arduino Nano-RX). The board's net name Net-(J2-Pin_2) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|149275000|105000000|29ca86e6-1051-4f37-b50f-183f3c5ea674|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(5V-Pin_1). The board's net name Net-(J1-Pin_1) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(J1-Pin_1)) doesn't match net given by schematic (Net-(5V-Pin_1)). Why: Same pads as schematic net Net-(5V-Pin_1). The board's net name Net-(J1-Pin_1) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|149275000|64500000|41ba4eb5-add3-4845-9514-bd6a23a8a02a|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(Arduino Nano-RX). The board's net name Net-(J2-Pin_2) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(J2-Pin_2)) doesn't match net given by schematic (Net-(Arduino Nano-RX)). Why: Same pads as schematic net Net-(Arduino Nano-RX). The board's net name Net-(J2-Pin_2) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|149275000|64500000|c8b68950-b02d-4dab-acb4-d9efe780203a|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(Arduino Nano-TX). The board's net name Net-(J2-Pin_1) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(J2-Pin_1)) doesn't match net given by schematic (Net-(Arduino Nano-TX)). Why: Same pads as schematic net Net-(Arduino Nano-TX). The board's net name Net-(J2-Pin_1) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|183875000|84500000|1e4995bd-3c49-4652-86f4-e268520edae1|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(Arduino Nano-D5/PWM). The board's net name Net-(U1-D5/PWM) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(U1-D5{slash}PWM)) doesn't match net given by schematic (Net-(Arduino Nano-D5{slash}PWM)). Why: Same pads as schematic net Net-(Arduino Nano-D5/PWM). The board's net name Net-(U1-D5/PWM) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|183875000|84500000|44a9f707-7010-4984-b6d2-f82ec4d1a763|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(5V-Pin_1). The board's net name Net-(J1-Pin_1) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(J1-Pin_1)) doesn't match net given by schematic (Net-(5V-Pin_1)). Why: Same pads as schematic net Net-(5V-Pin_1). The board's net name Net-(J1-Pin_1) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ],
         [
           "net_conflict|183875000|84500000|5c7335a3-08ff-46b0-a3a2-e80805171318|00000000-0000-0000-0000-000000000000",
-          "Same pads as schematic net Net-(Arduino Nano-D4). The board's net name Net-(U1-D4) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
+          "Checked: Pad net (Net-(U1-D4)) doesn't match net given by schematic (Net-(Arduino Nano-D4)). Why: Same pads as schematic net Net-(Arduino Nano-D4). The board's net name Net-(U1-D4) uses the references the parts had in the schematic before they were renamed on the board. Board file left as fabricated."
         ]
       ],
       "meta": {
