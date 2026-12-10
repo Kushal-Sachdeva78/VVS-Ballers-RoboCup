@@ -143,7 +143,9 @@ def main() -> int:
                  "--labels", "Refs,Value,Footprint,Qty,DNP",
                  "--group-by", "Value,Footprint", sch],
                 [kc, "pcb", "export", "gerbers", "--board-plot-params", "-o", gerbers, pcb],
+                # route-mode slots, as in the drill files that went to the fab
                 [kc, "pcb", "export", "drill", "--format", "excellon", "--excellon-separate-th",
+                 "--excellon-oval-format", "route",
                  "--generate-map", "--map-format", "pdf", "-o", gerbers, pcb],
             ]
             if not args.no_render:
