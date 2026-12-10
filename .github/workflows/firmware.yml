@@ -1,8 +1,8 @@
 name: Firmware build
 
 # Compiles every Teensy 4.1 and Nano Every sketch with arduino-cli, and checks
-# that the files RobotMain generates or copies are up to date. The same
-# commands work on a laptop: see tools/.
+# that the generated files are up to date: RobotMain's role files and RobotLink
+# copy, and the BOM CSV. The same commands work on a laptop: see tools/.
 
 on:
   push:
@@ -22,8 +22,11 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - run: pip install openpyxl==3.1.5
       - name: RobotMain role files and RobotLink copy
         run: python tools/sync_robotmain.py --check
+      - name: BOM CSV matches the xlsx
+        run: python tools/bom_to_csv.py --check
 
   build:
     name: Compile sketches
