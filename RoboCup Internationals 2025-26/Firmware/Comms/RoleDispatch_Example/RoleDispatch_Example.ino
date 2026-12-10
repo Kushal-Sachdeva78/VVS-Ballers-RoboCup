@@ -30,8 +30,8 @@ void runAttacker()   { /* <- paste Attacker_Chase_Aim_Kick_Line.ino loop() body 
 void runDefender()   { /* <- paste Defender_Full.ino loop() body here */ }
 
 // Optional: feed the referee GO/STOP so a base-attacker only resumes attacking at
-// kick-off. Return your real comms state here (e.g. the USE_COMMS reader). If you
-// leave this returning false forever, RobotLink falls back to a timed resume.
+// kick-off. Return your real comms state here (e.g. the USE_COMMS reader). Only if
+// setRefereeGo() is never called does RobotLink fall back to a timed resume.
 static bool refereeGo() {
   // return commsRunning();        // <- wire to your GO/STOP reader when available
   return false;

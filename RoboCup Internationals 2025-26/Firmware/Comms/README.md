@@ -106,7 +106,11 @@ compilable skeleton.
 > **Referee GO hook (recommended):** feeding `setRefereeGo()` the GO/STOP state
 > means a base-attacker that dropped to keeper only **returns to attacking at the
 > next kick-off**, not mid-play. If you never call it, `RobotLink` falls back to a
-> timed resume (`PROMOTE_RESUME_MS`) once the partner is stable again.
+> timed resume (`PROMOTE_RESUME_MS`) once the partner is stable again. Calling it
+> with a value that is always `false` counts as wired and turns the timed resume
+> off: that is the case in `RobotMain` and `RoleDispatch_Example` today, whose
+> `refereeGo()` is a stub (see
+> [`../RobotMain/README.md`](../RobotMain/README.md#referee-go-refereego-is-a-stub)).
 
 ## 5. Arbitration behaviour
 
