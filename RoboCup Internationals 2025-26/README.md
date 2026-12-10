@@ -43,7 +43,7 @@ is made against those facts — score in the goal, never cross the line, stay le
 | 🎬 **TDP video** | [Watch / download](https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/releases/download/internationals-2025-26-media/VVS_Ballers_TDP_Video.mp4) (154 MB, hosted under [Releases](https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/releases)) |
 | 🖼️ **Poster** | [`Docs/RoboCup_Internationals_Poster.png`](Docs/RoboCup_Internationals_Poster.png) |
 | 🎤 **Group-interview deck** | [`Docs/VVS_Ballers_GroupInterview_Deck.pptx`](Docs/VVS_Ballers_GroupInterview_Deck.pptx) |
-| 📊 **Block diagram & BOM** | [`Docs/VVS_Ballers_Electronics_Block_Diagram.png`](Docs/VVS_Ballers_Electronics_Block_Diagram.png) · [`Docs/VVS_Ballers_BOM.xlsx`](Docs/VVS_Ballers_BOM.xlsx) |
+| 📊 **Block diagram & BOM** | [`Docs/VVS_Ballers_Electronics_Block_Diagram.png`](Docs/VVS_Ballers_Electronics_Block_Diagram.png) · [`Docs/VVS_Ballers_BOM.csv`](Docs/VVS_Ballers_BOM.csv) (table) · [`Docs/VVS_Ballers_BOM.xlsx`](Docs/VVS_Ballers_BOM.xlsx) |
 | 📷 **Photo gallery** | [`Docs/Images/`](Docs/Images) — robots · electronics · mechanical · diagrams · team |
 
 <p align="center">
@@ -99,7 +99,12 @@ The schematic and board links open each board's KiCad files from this repository
 install). Wiring for every board is in **[`PCB/Wiring/`](PCB/Wiring)** (one PDF per board) and
 explained in [How the robot works](Docs/HOW_IT_WORKS.md). A whole-robot
 [electronics block diagram](Docs/VVS_Ballers_Electronics_Block_Diagram.png) and the
-full [bill of materials](Docs/VVS_Ballers_BOM.xlsx) live in `Docs/`.
+full [bill of materials](Docs/VVS_Ballers_BOM.csv) live in `Docs/`. The BOM lists
+quantities per robot and for both robots, unit costs and a total per robot, in EUR.
+The five PCB prices are from the JLCPCB invoice; the other prices are researched
+market estimates, not what the team paid. The `.csv` is generated from
+[`VVS_Ballers_BOM.xlsx`](Docs/VVS_Ballers_BOM.xlsx) by `tools/bom_to_csv.py`, and
+the firmware build check fails if it is out of date.
 
 <p align="center">
   <img src="Docs/Images/Electronics/Main_PCB_2.0.png" alt="Main PCB 2.0" width="19%">
@@ -163,7 +168,8 @@ RoboCup Internationals 2025-26/
 │  ├─ TDP_images/             ← images embedded in TDP.md
 │  ├─ RoboCup_Internationals_Poster.png
 │  ├─ VVS_Ballers_GroupInterview_Deck.pptx
-│  ├─ VVS_Ballers_BOM.xlsx    ← bill of materials
+│  ├─ VVS_Ballers_BOM.xlsx    ← bill of materials (source)
+│  ├─ VVS_Ballers_BOM.csv     ← the same BOM as a table, with totals
 │  ├─ VVS_Ballers_Electronics_Block_Diagram.png
 │  └─ Images/                 ← gallery: Robots · Electronics · Mechanical · Diagrams · Team
 ├─ Firmware/                  ← all microcontroller code
