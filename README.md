@@ -197,6 +197,7 @@ kinds of work in this repository:
 | **Firmware and software:** the Arduino sketches (`.ino`, `.cpp`, `.h`), the OpenMV scripts (`.py`), the EV3 programs and the scripts in `tools/` | MIT | [`LICENSE`](LICENSE) |
 | **Hardware:** the KiCad projects, Gerbers, drill files and fabrication zips, the wiring PDFs, and the Fusion 360, STEP, STL and 3MF files | CERN-OHL-S-2.0 | [`LICENSE-HARDWARE`](LICENSE-HARDWARE) |
 | **Documentation:** the READMEs and other Markdown files, the Team Description Papers, posters, diagrams, slide deck and BOM, and the photos and videos | CC BY 4.0 | [`LICENSE-DOCS`](LICENSE-DOCS) |
+| **Not covered: third-party part models.** The Pololu 20D gearmotor and gearmotor-bracket models in `Legacy/CAD/Old_Models/Motor_Bracket` (`.step` and `.stl`), and the part models inside the board STEP exports and fabrication zips in `PCB/`: Teensy 4.1, BNO055 breakout (`2472`), Pololu DRV8263H carrier, Pololu QTR-MD-05x, `CW-019`, `modul_v3`, `RF1-1A-DC-2-R-1`, HC-SR04 and Arduino Nano Every (`ABX00028`) | Their owners' terms | - |
 
 You're welcome to learn from and build on this work. When you share it, credit
 "VVS Ballers (Kushal Sachdeva, Darsh Goel)" and link to this repository. Until
