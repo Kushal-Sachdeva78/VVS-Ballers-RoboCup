@@ -34,6 +34,12 @@ Each board folder is a KiCad project — open the `*.kicad_pro` (the matching
 zipped packages in [`Fabrication/`](Fabrication). KiCad local-settings files
 (`*.kicad_prl`) and auto-backups are intentionally git-ignored.
 
+## Licence
+
+The board files in this folder are open hardware under the
+[CERN-OHL-S-2.0](../../LICENSE-HARDWARE). Source location:
+<https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup>.
+
 ## Start with the wiring PDFs
 
 If you only read one thing, read [`Wiring/`](Wiring): `Main_PCB.pdf`, `Power_PCB.pdf`,
