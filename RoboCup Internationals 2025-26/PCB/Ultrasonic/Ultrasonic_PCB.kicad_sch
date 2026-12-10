@@ -4,6 +4,12 @@
 	(generator_version "9.0")
 	(uuid "7ba91ddb-39b9-4c24-878a-0ec146ac8860")
 	(paper "A4")
+	(title_block
+		(title "Ultrasonic PCB")
+		(date "2026-06-28")
+		(rev "1")
+		(company "Kushal Sachdeva")
+	)
 	(lib_symbols
 		(symbol "ABX00028:ABX00028"
 			(pin_names

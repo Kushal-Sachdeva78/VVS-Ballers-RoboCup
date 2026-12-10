@@ -4,6 +4,12 @@
 	(generator_version "9.0")
 	(uuid "3b874382-1b3c-4416-860f-82f10be3ca7a")
 	(paper "A4")
+	(title_block
+		(title "IR ring PCB")
+		(date "2026-06-28")
+		(rev "1")
+		(company "Kushal Sachdeva")
+	)
 	(lib_symbols
 		(symbol "Connector:Conn_01x04_Socket"
 			(pin_names
