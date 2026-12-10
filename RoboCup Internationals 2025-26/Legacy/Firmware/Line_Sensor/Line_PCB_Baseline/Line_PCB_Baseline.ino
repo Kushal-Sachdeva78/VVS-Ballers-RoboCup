@@ -1,7 +1,7 @@
 /*
   ============================================================================
   LINE PCB  -  WHITE-LINE DETECTION via 1 s GREEN-BASELINE + DROP  (Teensy 4.1)
-  RoboCup Junior Lightweight soccer  |  Line sensing board
+  RoboCup Junior Soccer Infrared  |  Line sensing board
   ----------------------------------------------------------------------------
   Different detection method from line_pcb_detect.ino (which uses fixed per-sensor
   thresholds). Here there is NOTHING to hand-tune per sensor:
