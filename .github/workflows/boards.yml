@@ -24,6 +24,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # A fresh container has no global library tables, so every library symbol
+      # and footprint would be reported as missing. Install KiCad's defaults, as a
+      # normal KiCad install does on first start.
+      - name: Use KiCad's default library tables
+        run: |
+          mkdir -p "$HOME/.config/kicad/10.0"
+          cp /usr/share/kicad/template/sym-lib-table /usr/share/kicad/template/fp-lib-table "$HOME/.config/kicad/10.0/"
+
       - name: ERC, DRC and exports
         run: python3 tools/kicad_checks.py --export --out kicad-out
 
