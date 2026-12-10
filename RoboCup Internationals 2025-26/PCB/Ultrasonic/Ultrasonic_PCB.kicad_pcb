@@ -9,8 +9,7 @@
 	(paper "A4")
 	(title_block
 		(title "Ultrasonic PCB")
-		(date "2026-06-28")
-		(rev "1")
+		(date "2026-03-22")
 		(company "Kushal Sachdeva")
 	)
 	(layers
