@@ -96,8 +96,9 @@ the fast sensor loops off the main control CPU.
 
 The schematic and board links open each board's KiCad files from this repository in
 [KiCanvas](https://kicanvas.org), a viewer that runs in the browser (nothing to
-install). Wiring for every board is in **[`PCB/Wiring/`](PCB/Wiring)** (one PDF per board) and
-explained in [How the robot works](Docs/HOW_IT_WORKS.md). A whole-robot
+install). Wiring PDFs for the Main, Power, IR and Line boards are in
+**[`PCB/Wiring/`](PCB/Wiring)**, and the wiring is explained in
+[How the robot works](Docs/HOW_IT_WORKS.md). A whole-robot
 [electronics block diagram](Docs/VVS_Ballers_Electronics_Block_Diagram.png) and the
 full [bill of materials](Docs/VVS_Ballers_BOM.csv) live in `Docs/`. The BOM lists
 quantities per robot and for both robots, unit costs and a total per robot, in EUR.
@@ -183,7 +184,7 @@ RoboCup Internationals 2025-26/
 │  └─ README.md
 ├─ PCB/                       ← KiCad sources, Gerbers, wiring PDFs, fab zips
 │  ├─ Main/ IR/ Line/ Ultrasonic/ Power/
-│  ├─ Wiring/        ← human-readable wiring per board (PDF)
+│  ├─ Wiring/        ← human-readable wiring PDFs (Main, Power, IR, Line)
 │  ├─ Fabrication/   ← ready-to-order Gerber zips
 │  └─ README.md
 ├─ CAD/                       ← Fusion 360 sources + printable STLs
