@@ -54,8 +54,8 @@ is made against those facts — score in the goal, never cross the line, stay le
 
 | Member | Roles |
 |---|---|
-| **Kushal Sachdeva** (Team Leader) | Electrical, Software & CAD |
-| **Darsh Goel** | Mechanical & CAD |
+| **Kushal Sachdeva** (Team Leader) | Electronics, firmware and CAD |
+| **Darsh Goel** | Mechanical: assembled both robots, set the sensor positions, helped design the omni wheels |
 
 Region: **India** · League: **RoboCupJunior Soccer Infrared**
 
@@ -87,12 +87,12 @@ the fast sensor loops off the main control CPU.
 | Board | MCU | Does | KiCad | Firmware |
 |---|---|---|---|---|
 | **Main** | Teensy 4.1 | Drive (4× DRV8263H), BNO055 IMU, capture sensor, kicker relay, all links | `PCB/Main` | `Firmware/Attacker`, `Firmware/Defender` |
-| **IR ring** | Teensy 4.1 | 16× TSSP58038 → ball bearing & distance | `PCB/IR` | `Firmware/IR_Ball_Sensor` |
-| **Line ring** | Teensy 4.1 | 4× QTR-MD-05A (18 ch) → white-line detection | `PCB/Line` | `Firmware/Line_Sensor` |
+| **IR ring** | Teensy 4.1 | 16× TSSP58038 → ball bearing & distance | `PCB/IR` | `Firmware/IR_Ball_Sensor/Code2_Calibrated` |
+| **Line ring** | Teensy 4.1 | 4× QTR-MD-05A (18 ch) → white-line detection | `PCB/Line` | `Firmware/Line_Sensor/Line_PCB_Detect` |
 | **Ultrasonic** | Arduino Nano Every | 4× HC-SR04 → wall distances | `PCB/Ultrasonic` | `Firmware/Ultrasonic` |
 | **Camera** | OpenMV H7 | Goal / keeper / open-corner vision | — | `Firmware/Camera` |
-| **Power** | — | 12 V / 5 V / 3.3 V rails + 48 V solenoid boost | `PCB/Power` | — |
-| **Motor-current** (optional) | Arduino Nano Every | DRV8263H stall / over-current watchdog | — | `Firmware/Motor_Current` |
+| **Power** | — | 12 V / 5 V / 3.3 V rails + 48 V solenoid boost. The silkscreen label `24V_Out1` is from the first plan, a 24 V solenoid supply; the solenoid later ran at 48 V from a stronger boost converter. | `PCB/Power` | — |
+| **Motor-current limiter** | Arduino Nano Every | Reads each DRV8263H's IPROPI current output and coasts that motor (DRVOFF) whenever it is above ~1 A | — | `Firmware/Motor_Current/Motor_Current_Limit_1A` |
 
 Wiring for every board is in **[`PCB/Wiring/`](PCB/Wiring)** (one PDF per board) and
 explained in [How the robot works](Docs/HOW_IT_WORKS.md). A whole-robot
@@ -167,11 +167,11 @@ RoboCup Internationals 2025-26/
 ├─ Firmware/                  ← all microcontroller code
 │  ├─ Attacker/               ← main-board attacker (current: …_Line)
 │  ├─ Defender/               ← main-board goalkeeper (Defender_Full)
-│  ├─ IR_Ball_Sensor/         ← IR ring (Code2_Calibrated = flight build)
-│  ├─ Line_Sensor/            ← QTR line ring (Detect / Baseline / Raw)
+│  ├─ IR_Ball_Sensor/         ← IR ring (Code2_Calibrated ran at Incheon) + calibration tool
+│  ├─ Line_Sensor/            ← QTR line ring (Line_PCB_Detect ran at Incheon) + raw reader
 │  ├─ Ultrasonic/             ← Nano Every HC-SR04 board + main-board parser
 │  ├─ Camera/                 ← OpenMV H7 goal vision (MicroPython)
-│  ├─ Motor_Current/          ← optional over-current watchdog
+│  ├─ Motor_Current/          ← 1 A motor-current limiter (Nano Every, ran at Incheon)
 │  └─ README.md
 ├─ PCB/                       ← KiCad sources, Gerbers, wiring PDFs, fab zips
 │  ├─ Main/ IR/ Line/ Ultrasonic/ Power/
@@ -187,20 +187,18 @@ RoboCup Internationals 2025-26/
 ## Build & flash
 
 All boards build in the **Arduino IDE** (each sketch folder is named to match its
-`.ino`); the Teensy/Nano sketches also build under **PlatformIO** via the
-`platformio.ini` in each folder.
+`.ino`), with Teensyduino for the Teensy 4.1 boards, or with **arduino-cli**. The
+exact core and library versions they build with are listed in
+[`Firmware/README.md`](Firmware/README.md#builds-with).
 
 | Target | Board setting | Libraries / notes |
 |---|---|---|
 | Main board (attacker/defender) | Teensy 4.1, USB Type *Serial* | Adafruit BNO055 + Adafruit Unified Sensor (Defender OLED option also needs SSD1306 + GFX) |
 | IR ring | Teensy 4.1 | none (core `analogRead`) — flash `Code2_Calibrated` |
-| Line ring | Teensy 4.1 | none |
+| Line ring | Teensy 4.1 | none — flash `Line_PCB_Detect` |
 | Ultrasonic | Arduino Nano Every (megaAVR) | none; *Registers emulation → None (ATMEGA4809)* |
-| Motor-current | Arduino Nano Every | none |
+| Motor-current limiter | Arduino Nano Every | none — flash `Motor_Current_Limit_1A` |
 | Camera | OpenMV H7 | save `Goal_Cam.py` to the H7 flash as `main.py` |
-
-PlatformIO example: `pio run -e teensy41 -t upload` (Teensy) or
-`pio run -e nano_every -t upload` (Nano).
 
 ## Inter-board links (summary)
 

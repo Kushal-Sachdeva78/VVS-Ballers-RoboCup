@@ -5,7 +5,7 @@
 //
 //  Live, Serial-Plotter-friendly readout of all 16 IR channels plus a quick
 //  full-ring centroid angle and peak channel. Use it for every calibration step
-//  in the README. Open the Arduino/PlatformIO Serial Plotter at 115200.
+//  in the README. Open the Arduino IDE Serial Plotter at 115200.
 //
 //  Serial commands (type one char, no newline needed):
 //    b : capture a no-ball BASELINE (remove the ball first)  -> prints values
