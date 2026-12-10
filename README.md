@@ -186,8 +186,18 @@ support.
 - [K.A.D-Ballers-Genius-Olympiad](https://github.com/Kushal-Sachdeva78/K.A.D-Ballers-Genius-Olympiad): our mecanum-drive robot for the GENIUS Olympiad robotics competition
 - More at [github.com/Kushal-Sachdeva78](https://github.com/Kushal-Sachdeva78)
 
-## License
+## Licences
 
-Released under the **MIT License**; see [`LICENSE`](LICENSE).
-© 2026 VVS Ballers (Kushal Sachdeva, Darsh Goel). You're welcome to learn from and
-build on this work; please keep the attribution.
+© 2026 VVS Ballers (Kushal Sachdeva, Darsh Goel). Three licences cover the three
+kinds of work in this repository:
+
+| What | Licence | Text |
+|---|---|---|
+| **Firmware and software:** the Arduino sketches (`.ino`, `.cpp`, `.h`), the OpenMV scripts (`.py`), the EV3 programs and the scripts in `tools/` | MIT | [`LICENSE`](LICENSE) |
+| **Hardware:** the KiCad projects, Gerbers, drill files and fabrication zips, the wiring PDFs, and the Fusion 360, STEP, STL and 3MF files | CERN-OHL-S-2.0 | [`LICENSE-HARDWARE`](LICENSE-HARDWARE) |
+| **Documentation:** the READMEs and other Markdown files, the Team Description Papers, posters, diagrams, slide deck and BOM, and the photos and videos | CC BY 4.0 | [`LICENSE-DOCS`](LICENSE-DOCS) |
+
+You're welcome to learn from and build on this work. When you share it, credit
+"VVS Ballers (Kushal Sachdeva, Darsh Goel)" and link to this repository. Until
+December 2026 the whole repository was released under the MIT License, and copies
+taken before then keep that licence.
