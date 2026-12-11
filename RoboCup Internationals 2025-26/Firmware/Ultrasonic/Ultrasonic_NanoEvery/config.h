@@ -66,7 +66,7 @@ static const uint8_t PING_PHASE[2][2] = { { 0, 2 }, { 1, 3 } };
                                // (stops a momentarily-missed echo from blinking the
                                // wall away under the main board).
 
-// ===== UART link to main PCB (Serial1 = D0/D1, via connector J2) ===========
+// ===== UART link to main PCB (Serial1 = D0/D1, via connector RX) ===========
 #define UART_BAUD      115200  // matches the IR board / main-board ecosystem
 #define PACKET_SYNC0   0xAA
 #define PACKET_SYNC1   0x55

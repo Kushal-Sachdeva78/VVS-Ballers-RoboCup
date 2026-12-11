@@ -12,7 +12,7 @@ each subsystem and the inter-board protocols.
 
 | Board | Folder | Status | What it does |
 |---|---|---|---|
-| IR ring (Teensy 4.1) | `IR_Ball_Sensor/Code2_Calibrated` | **ran at Incheon 2026** | ball bearing and distance from 16 receivers, with this board's calibration baked in (2026-06-27) |
+| IR ring (Teensy 4.1) | `IR_Ball_Sensor/Code2_Calibrated` | **ran at Incheon 2026** | ball bearing and distance from 16 receivers, with this board's calibration baked in (2026-06-27); `USE_CALIBRATION 0` in `config.h` builds it uncalibrated |
 | IR ring | `IR_Ball_Sensor/Calibration` | tool | baseline capture + Serial-Plotter readout |
 | Line ring (Teensy 4.1) | `Line_Sensor/Line_PCB_Detect` | **ran at Incheon 2026** | per-sensor thresholds + hysteresis |
 | Line ring | `Line_Sensor/Line_PCB_Raw_Reader` | tool | raw ADC streamer for calibration |
@@ -28,10 +28,10 @@ each subsystem and the inter-board protocols.
 | Camera (OpenMV H7) | `Camera/Goal_Cam_Ball.py` | tool | same frame + orange-ball overlay, for tuning |
 
 Earlier and alternative versions live in [`../Legacy/Firmware`](../Legacy/Firmware):
-the no-line attacker and keeper, and three sketches that did not run at Incheon
-(`Code2_Refined`, the IR sketch before calibration; `Line_PCB_Baseline`, the
-auto-learning line detector; `Motor_Current_Supervisor`, the stall-timer version of
-the current limiter).
+the no-line attacker and keeper, and two sketches that did not run at Incheon
+(`Line_PCB_Baseline`, the auto-learning line detector; `Motor_Current_Supervisor`,
+the stall-timer version of the current limiter). `Code2_Refined`, the IR sketch
+before calibration, is now the `USE_CALIBRATION 0` setting of `Code2_Calibrated`.
 
 ## Build quick-reference
 
@@ -64,3 +64,21 @@ robots for Incheon.
 `Comms/RoleDispatch_Example` is a scaffold that expects `RobotLink.h`/`.cpp` next to
 it; it compiles when `Comms/RobotLink` is passed as a library
 (`arduino-cli compile --library Comms/RobotLink ...`).
+
+### Build check
+
+The [firmware build check](../../.github/workflows/firmware.yml) runs on every push
+to `main` and on every pull request. It installs exactly the versions above with
+[`tools/setup_arduino_cli.sh`](../../tools/setup_arduino_cli.sh) and compiles every
+sketch in this folder and in `../Legacy/Firmware` with
+[`tools/build_firmware.py`](../../tools/build_firmware.py), including
+`Code2_Calibrated` a second time with `USE_CALIBRATION 0`. The `.hex` files are kept
+as a download on each run. To do the same on a laptop, from the repository root:
+
+```
+bash tools/setup_arduino_cli.sh
+python tools/build_firmware.py --hex-dir firmware-hex
+```
+
+The same check also runs `python tools/sync_robotmain.py --check`, which fails if
+`RobotMain`'s generated role files or its copy of RobotLink are out of date.

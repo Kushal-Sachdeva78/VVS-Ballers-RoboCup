@@ -165,10 +165,10 @@ be tracked.
 no-ball baselines (≈ 1006–1007, just under the 10-bit rail) and per-channel gains
 (all within ±4 % of 1.0 — the ring is well matched, so gain is not the limiting
 factor). `Code2_Calibrated` is the IR sketch that ran at RoboCup 2026 in Incheon.
-[`Legacy/Firmware/IR_Ball_Sensor/Code2_Refined`](../Legacy/Firmware/IR_Ball_Sensor/Code2_Refined)
-is the same code with default (uncalibrated) values, kept for reference, and
-`Calibration.ino` is the bench tool that captures baselines and streams all 16
-channels to the Serial Plotter.
+Setting `USE_CALIBRATION` to `0` in its `config.h` builds the same code with
+default (uncalibrated) values: every baseline `ADC_MAX` and every gain 1.0, as the
+former `Code2_Refined` sketch did. `Calibration.ino` is the bench tool that captures
+baselines and streams all 16 channels to the Serial Plotter.
 
 **Output to main** (IR board Serial2 → main Serial4): legacy ASCII frame
 `"<dir>a\t\r\n<dist>b\t\r\n"`, with `500` as the no-ball sentinel. The main board

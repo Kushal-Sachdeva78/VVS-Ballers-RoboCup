@@ -43,7 +43,7 @@ is made against those facts — score in the goal, never cross the line, stay le
 | 🎬 **TDP video** | [Watch / download](https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/releases/download/internationals-2025-26-media/VVS_Ballers_TDP_Video.mp4) (154 MB, hosted under [Releases](https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/releases)) |
 | 🖼️ **Poster** | [`Docs/RoboCup_Internationals_Poster.png`](Docs/RoboCup_Internationals_Poster.png) |
 | 🎤 **Group-interview deck** | [`Docs/VVS_Ballers_GroupInterview_Deck.pptx`](Docs/VVS_Ballers_GroupInterview_Deck.pptx) |
-| 📊 **Block diagram & BOM** | [`Docs/VVS_Ballers_Electronics_Block_Diagram.png`](Docs/VVS_Ballers_Electronics_Block_Diagram.png) · [`Docs/VVS_Ballers_BOM.xlsx`](Docs/VVS_Ballers_BOM.xlsx) |
+| 📊 **Block diagram & BOM** | [`Docs/VVS_Ballers_Electronics_Block_Diagram.png`](Docs/VVS_Ballers_Electronics_Block_Diagram.png) · [`Docs/VVS_Ballers_BOM.csv`](Docs/VVS_Ballers_BOM.csv) (table) · [`Docs/VVS_Ballers_BOM.xlsx`](Docs/VVS_Ballers_BOM.xlsx) |
 | 📷 **Photo gallery** | [`Docs/Images/`](Docs/Images) — robots · electronics · mechanical · diagrams · team |
 
 <p align="center">
@@ -86,18 +86,26 @@ the fast sensor loops off the main control CPU.
 
 | Board | MCU | Does | KiCad | Firmware |
 |---|---|---|---|---|
-| **Main** | Teensy 4.1 | Drive (4× DRV8263H), BNO055 IMU, capture sensor, kicker relay, all links | `PCB/Main` | `Firmware/Attacker`, `Firmware/Defender` |
-| **IR ring** | Teensy 4.1 | 16× TSSP58038 → ball bearing & distance | `PCB/IR` | `Firmware/IR_Ball_Sensor/Code2_Calibrated` |
-| **Line ring** | Teensy 4.1 | 4× QTR-MD-05A (18 ch) → white-line detection | `PCB/Line` | `Firmware/Line_Sensor/Line_PCB_Detect` |
-| **Ultrasonic** | Arduino Nano Every | 4× HC-SR04 → wall distances | `PCB/Ultrasonic` | `Firmware/Ultrasonic` |
+| **Main** | Teensy 4.1 | Drive (4× DRV8263H), BNO055 IMU, capture sensor, kicker relay, all links | `PCB/Main` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_pcb)) | `Firmware/Attacker`, `Firmware/Defender` |
+| **IR ring** | Teensy 4.1 | 16× TSSP58038 → ball bearing & distance | `PCB/IR` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/IR/IR_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/IR/IR_PCB.kicad_pcb)) | `Firmware/IR_Ball_Sensor/Code2_Calibrated` |
+| **Line ring** | Teensy 4.1 | 4× QTR-MD-05A (18 ch) → white-line detection | `PCB/Line` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Line/Line_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Line/Line_PCB.kicad_pcb)) | `Firmware/Line_Sensor/Line_PCB_Detect` |
+| **Ultrasonic** | Arduino Nano Every | 4× HC-SR04 → wall distances | `PCB/Ultrasonic` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Ultrasonic/Ultrasonic_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Ultrasonic/Ultrasonic_PCB.kicad_pcb)) | `Firmware/Ultrasonic` |
 | **Camera** | OpenMV H7 | Goal / keeper / open-corner vision | — | `Firmware/Camera` |
-| **Power** | — | 12 V / 5 V / 3.3 V rails + 48 V solenoid boost. The silkscreen label `24V_Out1` is from the first plan, a 24 V solenoid supply; the solenoid later ran at 48 V from a stronger boost converter. | `PCB/Power` | — |
+| **Power** | — | 12 V / 5 V / 3.3 V rails + 48 V solenoid boost. The silkscreen label `24V_Out1` is from the first plan, a 24 V solenoid supply; the solenoid later ran at 48 V from a stronger boost converter. | `PCB/Power` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Power/Power_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Power/Power_PCB.kicad_pcb)) | — |
 | **Motor-current limiter** | Arduino Nano Every | Reads each DRV8263H's IPROPI current output and coasts that motor (DRVOFF) whenever it is above ~1 A | — | `Firmware/Motor_Current/Motor_Current_Limit_1A` |
 
-Wiring for every board is in **[`PCB/Wiring/`](PCB/Wiring)** (one PDF per board) and
-explained in [How the robot works](Docs/HOW_IT_WORKS.md). A whole-robot
+The schematic and board links open each board's KiCad files from this repository in
+[KiCanvas](https://kicanvas.org), a viewer that runs in the browser (nothing to
+install). Wiring PDFs for the Main, Power, IR and Line boards are in
+**[`PCB/Wiring/`](PCB/Wiring)**, and the wiring is explained in
+[How the robot works](Docs/HOW_IT_WORKS.md). A whole-robot
 [electronics block diagram](Docs/VVS_Ballers_Electronics_Block_Diagram.png) and the
-full [bill of materials](Docs/VVS_Ballers_BOM.xlsx) live in `Docs/`.
+full [bill of materials](Docs/VVS_Ballers_BOM.csv) live in `Docs/`. The BOM lists
+quantities per robot and for both robots, unit costs and a total per robot, in EUR.
+The five PCB prices are from the JLCPCB invoice; the other prices are researched
+market estimates, not what the team paid. The `.csv` is generated from
+[`VVS_Ballers_BOM.xlsx`](Docs/VVS_Ballers_BOM.xlsx) by `tools/bom_to_csv.py`, and
+the firmware build check fails if it is out of date.
 
 <p align="center">
   <img src="Docs/Images/Electronics/Main_PCB_2.0.png" alt="Main PCB 2.0" width="19%">
@@ -161,7 +169,8 @@ RoboCup Internationals 2025-26/
 │  ├─ TDP_images/             ← images embedded in TDP.md
 │  ├─ RoboCup_Internationals_Poster.png
 │  ├─ VVS_Ballers_GroupInterview_Deck.pptx
-│  ├─ VVS_Ballers_BOM.xlsx    ← bill of materials
+│  ├─ VVS_Ballers_BOM.xlsx    ← bill of materials (source)
+│  ├─ VVS_Ballers_BOM.csv     ← the same BOM as a table, with totals
 │  ├─ VVS_Ballers_Electronics_Block_Diagram.png
 │  └─ Images/                 ← gallery: Robots · Electronics · Mechanical · Diagrams · Team
 ├─ Firmware/                  ← all microcontroller code
@@ -175,7 +184,7 @@ RoboCup Internationals 2025-26/
 │  └─ README.md
 ├─ PCB/                       ← KiCad sources, Gerbers, wiring PDFs, fab zips
 │  ├─ Main/ IR/ Line/ Ultrasonic/ Power/
-│  ├─ Wiring/        ← human-readable wiring per board (PDF)
+│  ├─ Wiring/        ← human-readable wiring PDFs (Main, Power, IR, Line)
 │  ├─ Fabrication/   ← ready-to-order Gerber zips
 │  └─ README.md
 ├─ CAD/                       ← Fusion 360 sources + printable STLs
@@ -219,7 +228,9 @@ Full byte-level layouts are in [How the robot works](Docs/HOW_IT_WORKS.md).
 Our thanks to **Amazon · DLF · Havells · OpenMV · Magnum Ventures · Budtree
 Management** for supporting the team.
 
-## License
+## Licences
 
-Released under the [MIT License](LICENSE) © 2026 VVS Ballers. You're welcome to
-learn from and build on this work — please keep the attribution.
+© 2026 VVS Ballers (Kushal Sachdeva, Darsh Goel). The firmware is under the MIT
+License, the hardware (KiCad, CAD and print files) under the CERN-OHL-S-2.0, and the
+documentation, photos and videos under CC BY 4.0. The
+[Licences section of the main README](../README.md#licences) says which covers what.

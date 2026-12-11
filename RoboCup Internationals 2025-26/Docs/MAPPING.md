@@ -67,7 +67,7 @@ and how it was renamed.
 | `Codes/Attacker/attacker_chase_aim_kick` | `Firmware/Attacker/Attacker_Chase_Aim_Kick` |
 | `Codes/Attacker/ir_ball_chase_avoid_angle` | `Firmware/Attacker/IR_Ball_Chase_Avoid_Angle` |
 | `Codes/Defender/Defender_NoLine` | `Firmware/Defender/Defender_NoLine` |
-| `Codes/IR Code/Code2_Refined` | `Firmware/IR_Ball_Sensor/Code2_Refined` (moved from `Firmware/` in December 2026) |
+| `Codes/IR Code/Code2_Refined` | merged into `Firmware/IR_Ball_Sensor/Code2_Calibrated` in December 2026 (`USE_CALIBRATION 0` in its `config.h`) |
 | `Codes/Line PCB Codes/line_pcb_baseline` | `Firmware/Line_Sensor/Line_PCB_Baseline` (moved from `Firmware/` in December 2026) |
 | `Codes/Motor Current Control Code/motor_current_supervisor` | `Firmware/Motor_Current/Motor_Current_Supervisor` (moved from `Firmware/` in December 2026) |
 | `PCB/PCB Main/Main_PCB` | `PCB/Main_v1` |

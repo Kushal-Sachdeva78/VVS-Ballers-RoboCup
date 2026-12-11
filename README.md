@@ -5,11 +5,16 @@
 <h1 align="center">VVS Ballers: RoboCupJunior Soccer</h1>
 
 <p align="center">
-  Autonomous RoboCupJunior Soccer robots by Team VVS Ballers, designed and iterated
-  across multiple seasons, from EV3 regional robots to a custom Teensy-based
-  international platform.<br>
+  Our robots for RoboCupJunior Soccer, season by season: from LEGO EV3 robots to the
+  two robots we designed and built around the Teensy 4.1, which placed 9th at
+  RoboCup 2026 in Incheon.<br>
   Firmware (C++) · multi-board electronics (KiCad) · mechanical design (Fusion 360).<br>
   For RoboCupJunior teams building their own robots.
+</p>
+
+<p align="center">
+  <a href="https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/actions/workflows/firmware.yml"><img src="https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/actions/workflows/firmware.yml/badge.svg?branch=main" alt="Firmware build"></a>
+  <a href="https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/actions/workflows/boards.yml"><img src="https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/actions/workflows/boards.yml/badge.svg?branch=main" alt="Board checks"></a>
 </p>
 
 <p align="center">
@@ -54,8 +59,8 @@ team of two. The trophy and finals footage from the 2025-26 Nationals are in the
 |---|---|
 | **[RoboCup Internationals 2025-26](RoboCup%20Internationals%202025-26/)** ⭐ *current* | Two autonomous Soccer-Infrared robots (attacker + defender): a Teensy 4.1 multi-board stack with an IR ball ring, line ring, ultrasonic, OpenMV goal camera, and 48 V solenoid kicker. Firmware + KiCad PCBs + Fusion CAD. |
 | **[RoboCup Nationals 2025-26](RoboCup%20Nationals%202025-26/)** | Two robots: a fully custom attacker (Teensy 4.1 with our own IR ring board, still in testing) and an EV3 hybrid defender (EV3 brick running DC motors, HiTechnic IR seeker and compass, faster colour sensors, Arduino Nano kicker). The folder has the defender's EV3 program and kicker sketch, 3D-printed parts, the season poster, and the trophy and finals gallery. |
-| **[RoboCup Regionals 2025-26](RoboCup%20Regionals%202025-26/)** | EV3 holonomic robot (diamond omni drive, dual underside colour sensors, side IR distance, IR seeker, compass heading hold) + an Arduino ultrasonic-triggered kicker + printable parts + poster. |
-| **[RoboCup 2024-25](RoboCup%202024-25/)** | Prior season: international Team Description Paper, posters, and earlier EV3 reference designs. |
+| **[RoboCup Regionals 2025-26](RoboCup%20Regionals%202025-26/)** | An EV3 robot with four omni wheels in a diamond, colour sensors underneath, IR distance sensors on both sides, an IR seeker and a compass, plus a separate Arduino kicker that fires when an ultrasonic sensor sees the ball. The folder has the EV3 program, the kicker sketch, the 3D-printed parts and the poster. |
+| **[RoboCup 2024-25](RoboCup%202024-25/)** | The season before: the Team Description Paper, EV3 program and poster from RoboCup 2025 in Salvador, and the Nationals poster. |
 
 > The **Internationals 2025-26** robots are the current flagship, and the rest of this
 > page focuses on them. The full detail lives in that folder's
@@ -71,11 +76,12 @@ team of two. The trophy and finals footage from the 2025-26 Nationals are in the
 
 ### Earlier-season highlights
 
-- **Regionals 2025-26 (EV3):** EV3 motors driving omni wheels in a **diamond** layout;
-  underside colour sensors for white-line and goal-area avoidance; side IR sensors for
-  walls; an IR seeker for ball tracking; and a compass for heading correction. An
-  external Arduino kicker (TB6612FNG H-bridge + gearmotor, ultrasonic ball detect)
-  steps through kick, hold, retract, and cooldown phases.
+- **Regionals 2025-26 (EV3):** four EV3 motors drove omni wheels set in a diamond.
+  Colour sensors underneath kept the robot off the white lines and out of the goal
+  area, IR distance sensors on the sides watched the walls, an IR seeker found the
+  ball, and a compass kept the robot pointing the right way. A separate Arduino ran
+  the kicker: when its ultrasonic sensor saw the ball, a gearmotor driven through a
+  TB6612FNG swung forward, held and pulled back.
 - **Nationals 2025-26 (two robots):** the attacker was fully custom, a Teensy 4.1
   with our own IR ring board, and still in testing. The defender was an EV3 hybrid:
   the EV3 brick ran DC motors, with a HiTechnic IR seeker and compass, faster colour
@@ -107,15 +113,17 @@ IR link), keeping the fast sensor loops off the main control CPU.
 
 | Board | MCU | Does | KiCad | Firmware |
 |---|---|---|---|---|
-| **Main** | Teensy 4.1 | Drive (4x DRV8263H), BNO055 IMU, capture sensor, kicker relay, all links | `PCB/Main` | `Firmware/Attacker`, `Firmware/Defender` |
-| **IR ring** | Teensy 4.1 | 16x TSSP58038 for ball bearing and distance | `PCB/IR` | `Firmware/IR_Ball_Sensor/Code2_Calibrated` |
-| **Line ring** | Teensy 4.1 | 4x QTR-MD-05A (18 ch) for white-line detection | `PCB/Line` | `Firmware/Line_Sensor/Line_PCB_Detect` |
-| **Ultrasonic** | Arduino Nano Every | 4x HC-SR04 for wall distances | `PCB/Ultrasonic` | `Firmware/Ultrasonic` |
+| **Main** | Teensy 4.1 | Drive (4x DRV8263H), BNO055 IMU, capture sensor, kicker relay, all links | `PCB/Main` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_pcb)) | `Firmware/Attacker`, `Firmware/Defender` |
+| **IR ring** | Teensy 4.1 | 16x TSSP58038 for ball bearing and distance | `PCB/IR` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/IR/IR_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/IR/IR_PCB.kicad_pcb)) | `Firmware/IR_Ball_Sensor/Code2_Calibrated` |
+| **Line ring** | Teensy 4.1 | 4x QTR-MD-05A (18 ch) for white-line detection | `PCB/Line` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Line/Line_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Line/Line_PCB.kicad_pcb)) | `Firmware/Line_Sensor/Line_PCB_Detect` |
+| **Ultrasonic** | Arduino Nano Every | 4x HC-SR04 for wall distances | `PCB/Ultrasonic` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Ultrasonic/Ultrasonic_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Ultrasonic/Ultrasonic_PCB.kicad_pcb)) | `Firmware/Ultrasonic` |
 | **Camera** | OpenMV H7 | Goal / keeper / open-corner vision | - | `Firmware/Camera` |
-| **Power** | - | 12 V / 5 V / 3.3 V rails + 48 V solenoid boost. The silkscreen label `24V_Out1` is from the first plan, a 24 V solenoid supply; the solenoid later ran at 48 V from a stronger boost converter. | `PCB/Power` | - |
+| **Power** | - | 12 V / 5 V / 3.3 V rails + 48 V solenoid boost. The silkscreen label `24V_Out1` is from the first plan, a 24 V solenoid supply; the solenoid later ran at 48 V from a stronger boost converter. | `PCB/Power` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Power/Power_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Power/Power_PCB.kicad_pcb)) | - |
 | **Motor-current limiter** | Arduino Nano Every | Reads each DRV8263H's IPROPI current output and coasts that motor (DRVOFF) whenever it is above ~1 A | - | `Firmware/Motor_Current/Motor_Current_Limit_1A` |
 
-The [Firmware README](RoboCup%20Internationals%202025-26/Firmware/README.md) marks
+The schematic and board links open each board's KiCad files from this repository
+in [KiCanvas](https://kicanvas.org), a viewer that runs in the browser (nothing to
+install). The [Firmware README](RoboCup%20Internationals%202025-26/Firmware/README.md) marks
 the sketch each board ran at RoboCup 2026. Human-readable wiring PDFs for the Main,
 Power, IR, and Line boards are in
 **[`PCB/Wiring/`](RoboCup%20Internationals%202025-26/PCB/Wiring)**.
@@ -179,8 +187,19 @@ support.
 - [K.A.D-Ballers-Genius-Olympiad](https://github.com/Kushal-Sachdeva78/K.A.D-Ballers-Genius-Olympiad): our mecanum-drive robot for the GENIUS Olympiad robotics competition
 - More at [github.com/Kushal-Sachdeva78](https://github.com/Kushal-Sachdeva78)
 
-## License
+## Licences
 
-Released under the **MIT License**; see [`LICENSE`](LICENSE).
-© 2026 VVS Ballers (Kushal Sachdeva, Darsh Goel). You're welcome to learn from and
-build on this work; please keep the attribution.
+© 2026 VVS Ballers (Kushal Sachdeva, Darsh Goel). Three licences cover the three
+kinds of work in this repository:
+
+| What | Licence | Text |
+|---|---|---|
+| **Firmware and software:** the Arduino sketches (`.ino`, `.cpp`, `.h`), the OpenMV scripts (`.py`), the EV3 programs and the scripts in `tools/` | MIT | [`LICENSE`](LICENSE) |
+| **Hardware:** the KiCad projects, Gerbers, drill files and fabrication zips, the wiring PDFs, and the Fusion 360, STEP, STL and 3MF files | CERN-OHL-S-2.0 | [`LICENSE-HARDWARE`](LICENSE-HARDWARE) |
+| **Documentation:** the READMEs and other Markdown files, the Team Description Papers, posters, diagrams, slide deck and BOM, and the photos and videos | CC BY 4.0 | [`LICENSE-DOCS`](LICENSE-DOCS) |
+| **Not covered: third-party part models.** The Pololu 20D gearmotor and gearmotor-bracket models in `Legacy/CAD/Old_Models/Motor_Bracket` (`.step` and `.stl`), and the part models inside the board STEP exports and fabrication zips in `PCB/`: Teensy 4.1, BNO055 breakout (`2472`), Pololu DRV8263H carrier, Pololu QTR-MD-05x, `CW-019`, `modul_v3`, `RF1-1A-DC-2-R-1`, HC-SR04 and Arduino Nano Every (`ABX00028`) | Their owners' terms | - |
+
+You're welcome to learn from and build on this work. When you share it, credit
+"VVS Ballers (Kushal Sachdeva, Darsh Goel)" and link to this repository. Until
+December 2026 the whole repository was released under the MIT License, and copies
+taken before then keep that licence.

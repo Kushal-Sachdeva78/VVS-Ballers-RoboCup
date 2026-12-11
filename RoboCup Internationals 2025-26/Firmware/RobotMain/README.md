@@ -15,13 +15,26 @@ Flash the **same** sketch to both robots; they differ only by two `#define`s.
 | `Roles.h` | Declares the role entry points. |
 | `AttackerRole.cpp` | The attacker body, **generated** from `../Attacker/Attacker_Chase_Aim_Kick_Line`, wrapped in an anonymous namespace. |
 | `DefenderRole.cpp` | The defender body, **generated** from `../Defender/Defender_Full` (its `config.h` inlined). |
-| `RobotLink.h` / `.cpp` | A bundled copy of the radio module (canonical source: `../Comms/RobotLink`). |
+| `RobotLink.h` / `.cpp` | A copy of the radio module. The master copy is `../Comms/RobotLink`. |
 
 The two `*Role.cpp` are **generated copies** — they're wrapped in anonymous
 namespaces so the two sketches' identical globals (`setMotor`, `us_crc8`, …) and
 clashing `#define`s (`CAPTURE_BALL_MM` 45 vs 50, the two kicker tables) stay
 isolated and link cleanly. Edit the **canonical** Attacker/Defender sketches and
 regenerate these, not the copies.
+
+To regenerate, run this from the repository root:
+
+```
+python tools/sync_robotmain.py
+```
+
+It rewrites `AttackerRole.cpp` and `DefenderRole.cpp` from the canonical sketches
+and copies `RobotLink.h` / `.cpp` from `../Comms/RobotLink`, touching only the files
+that are out of date. The firmware build check runs
+`python tools/sync_robotmain.py --check` and fails if any of the four files does
+not match its source. The script's docstring lists exactly what the generator
+does.
 
 ## Set up per robot
 
@@ -52,3 +65,24 @@ regenerate these, not the copies.
 
 See [`../Comms/README.md`](../Comms/README.md) for the link protocol, arbitration
 rules, fail-safe details, and the bench-test procedure.
+
+## Referee GO: `refereeGo()` is a stub
+
+`refereeGo()` in `RobotMain.ino` always returns `false`; it does not read the
+Communication Module's GO line yet. Read with the code as it is, that has a side
+effect worth knowing:
+
+- `loop()` calls `RobotLink.setRefereeGo(refereeGo())` on every pass, and RobotLink
+  treats any call to `setRefereeGo()` as "GO is wired" (`_refGoUsed` in
+  `RobotLink.cpp`). From then on, a robot whose base role is attacker only switches
+  to attacker on a rising GO edge, and the stub never gives one.
+- So the timed resume (`PROMOTE_RESUME_MS`, 3 s) never runs in this build. With a
+  working radio, the attacker-base robot starts as keeper (the boot role) and stays
+  keeper. With no nRF24 fitted, or one that fails to start, each robot plays its
+  static `MY_BASE_ROLE` and the radio logic is bypassed.
+
+To get the timed resume, remove the `RobotLink.setRefereeGo(refereeGo());` line:
+RobotLink then never sees a call and falls back to `PROMOTE_RESUME_MS`. To get the
+kick-off behaviour instead, make `refereeGo()` return the GO state; `commsRunning()`
+in `Defender_Full` (behind `USE_COMMS`, off by default) shows how the GO/STOP pins
+are read. The repository does not record whether `RobotMain` ran at Incheon.

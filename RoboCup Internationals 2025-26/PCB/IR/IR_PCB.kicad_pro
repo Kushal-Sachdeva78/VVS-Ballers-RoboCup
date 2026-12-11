@@ -76,7 +76,156 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "footprint_symbol_field_mismatch|100698859|78312233|10c83ee6-11be-4f23-8cf5-b68f9536143b|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|104347516|144837840|23408c18-a05c-485d-8489-70f1a9415335|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|106581975|147143010|077198db-c997-4dc7-b28d-5e8e298cfdbd|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|112415903|68460300|770dad8a-4758-47fd-a474-7f7c7683a398|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|115400691|67278080|344d6903-3f5e-4261-b71f-8b7613cd9184|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|120167892|154197975|73c3e246-e6b0-4e8b-a13c-52725749b0f4|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|123114413|155472584|a15057c0-db78-4832-b60d-736f61be7551|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|127466000|63040000|ddf123b3-c815-483e-bccd-6bf6c48857eb|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|130676000|63090000|85f3a9f0-4218-40b4-9950-2b80153160bd|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|132510000|86000000|164fad4e-7f4a-4b6a-a5b2-205e5b529be4|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|134500000|124500000|f9ef2128-f4a0-46c3-99d1-692e62e52e07|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|137500000|79500000|d0919153-a1c0-41d8-b046-b13980402880|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|138365982|156791416|b6e3b6ad-95af-4482-b19f-22b9d1b0bdf7|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|139606000|142000000|25b2cb2f-22d5-4db3-a771-82675ad2c7f0|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|141575984|156841416|9532b62a-667e-4297-b417-3b1da0ce958b|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|144579999|132500000|8f325d0b-e29d-4036-99ea-a5f8a95447d7|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|148021646|65154850|ce3cb9dc-e04c-45e1-bdb4-b4e4459ad251|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|151404090|65303441|165929dd-1926-4cbd-955e-9b7718213557|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|156171292|152223336|bc552d13-cba9-44da-ba96-4edd52598669|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|159156079|151041116|4bf138ec-9422-470c-baac-8f02ee655bf8|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|164990008|72358407|4e417924-60ff-4f79-9032-98aca78d3d21|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|167224466|74663575|b4d228b1-c6bf-4af1-8fb7-dfbf882f6c50|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|170873124|141189183|5ceb7681-d1ba-4be5-9174-7f66746fb3f9|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|173178292|138954725|2757dbf9-4af5-43df-9a1e-d2bc678ab953|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|177076399|86380620|0fa0ade7-aea3-487a-ac94-dd53272ce370|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|178258619|89365407|137db33a-3d39-497e-831a-494d94b74279|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|180233259|125368807|63138eed-bfc0-46a6-bb87-20ab965aad32|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|181507866|122422288|c33c8871-2acf-4d2e-a0b1-3e2e60f2bfe6|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|182826000|104240000|a65560ef-2dc7-4259-be69-392c3f43598e|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|182875999|101030000|54d24024-e90c-472d-a9f3-044ea871e2e7|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|88695283|118450001|c0032af4-39f2-432c-9e6c-d83829b998d8|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|88745283|115240000|dd4edd2b-a6be-4e7e-900d-75d84504e5f4|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|90064116|97079129|1c6f9929-777d-45b6-abb8-8979539284ba|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|91338724|94132609|bc9d2162-aa59-4ca6-ab45-b82b6a04bc9c|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|93800460|130047118|71678b5b-cf08-4c00-a198-481cc7c2c785|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|94495584|133120797|2969ae4b-3ec1-40f8-955b-6510f55ed3f5|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ],
+        [
+          "footprint_symbol_field_mismatch|98393690|80546691|499262e0-28d9-4e7e-b750-855be8385661|00000000-0000-0000-0000-000000000000",
+          "Checked: Field 'Datasheet' differs (PCB: '~', Schematic: ''). Why: Datasheet is empty on both sides: the fabricated board stores KiCad's '~' placeholder, which KiCad 10 reads as empty in the schematic. Board file left as fabricated."
+        ]
+      ],
       "meta": {
         "version": 2
       },
