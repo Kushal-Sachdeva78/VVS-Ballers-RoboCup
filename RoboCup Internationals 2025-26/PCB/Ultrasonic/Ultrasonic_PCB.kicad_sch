@@ -4,6 +4,11 @@
 	(generator_version "9.0")
 	(uuid "7ba91ddb-39b9-4c24-878a-0ec146ac8860")
 	(paper "A4")
+	(title_block
+		(title "Ultrasonic PCB")
+		(date "2026-03-22")
+		(company "Kushal Sachdeva")
+	)
 	(lib_symbols
 		(symbol "ABX00028:ABX00028"
 			(pin_names
@@ -1097,6 +1102,107 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:PWR_FLAG"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(junction
 		(at 132.08 46.99)
@@ -1145,6 +1251,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d8bae886-9ed7-4687-a1f0-94ad9c85a8c9")
+	)
+	(junction
+		(at 138.43 25.4)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "20a29214-e0b4-4d8b-ae2a-faed54fd7986")
 	)
 	(no_connect
 		(at 128.27 72.39)
@@ -1730,7 +1842,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0d0b56dc-8a48-4cb1-a900-a3d021aedfdf")
-		(property "Reference" "U1"
+		(property "Reference" "Arduino Nano"
 			(at 107.95 21.59 0)
 			(effects
 				(font
@@ -1977,7 +2089,7 @@
 		(instances
 			(project ""
 				(path "/7ba91ddb-39b9-4c24-878a-0ec146ac8860"
-					(reference "U1")
+					(reference "Arduino Nano")
 					(unit 1)
 				)
 			)
@@ -1993,7 +2105,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "265f9e2f-1dcc-4a2d-a508-8d2fdc0cee4a")
-		(property "Reference" "U4"
+		(property "Reference" "U2"
 			(at 172.72 66.0399 0)
 			(effects
 				(font
@@ -2144,7 +2256,7 @@
 		(instances
 			(project ""
 				(path "/7ba91ddb-39b9-4c24-878a-0ec146ac8860"
-					(reference "U4")
+					(reference "U2")
 					(unit 1)
 				)
 			)
@@ -2327,7 +2439,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8ed2f232-2a08-4333-8ff3-44ea6556e332")
-		(property "Reference" "J2"
+		(property "Reference" "RX"
 			(at 82.55 66.04 0)
 			(effects
 				(font
@@ -2343,7 +2455,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PinHeader_1x02_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 			(at 82.55 74.93 0)
 			(effects
 				(font
@@ -2379,7 +2491,7 @@
 		(instances
 			(project ""
 				(path "/7ba91ddb-39b9-4c24-878a-0ec146ac8860"
-					(reference "J2")
+					(reference "RX")
 					(unit 1)
 				)
 			)
@@ -2395,7 +2507,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a6c8ff62-a816-4b46-83c0-ac0cbe2e96da")
-		(property "Reference" "U5"
+		(property "Reference" "U4"
 			(at 172.72 82.5499 0)
 			(effects
 				(font
@@ -2546,7 +2658,7 @@
 		(instances
 			(project ""
 				(path "/7ba91ddb-39b9-4c24-878a-0ec146ac8860"
-					(reference "U5")
+					(reference "U4")
 					(unit 1)
 				)
 			)
@@ -2562,7 +2674,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b0927d62-8b9b-47d7-a4b4-e5e8b601d4ec")
-		(property "Reference" "U2"
+		(property "Reference" "U1"
 			(at 172.72 33.0199 0)
 			(effects
 				(font
@@ -2713,7 +2825,7 @@
 		(instances
 			(project ""
 				(path "/7ba91ddb-39b9-4c24-878a-0ec146ac8860"
-					(reference "U2")
+					(reference "U1")
 					(unit 1)
 				)
 			)
@@ -2729,7 +2841,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c9ecf922-77f7-42fa-8259-2af6c66c7180")
-		(property "Reference" "J1"
+		(property "Reference" "5V"
 			(at 146.05 22.8599 0)
 			(effects
 				(font
@@ -2747,7 +2859,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PinHeader_1x02_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 			(at 143.51 22.86 0)
 			(effects
 				(font
@@ -2783,7 +2895,137 @@
 		(instances
 			(project ""
 				(path "/7ba91ddb-39b9-4c24-878a-0ec146ac8860"
-					(reference "J1")
+					(reference "5V")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 129.54 22.86 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a2ff219f-4d89-49a2-9bc2-1ea20c2637ae")
+		(property "Reference" "#FLG01"
+			(at 129.54 20.955 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 129.54 19.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 129.54 22.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 129.54 22.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 129.54 22.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0900b00b-09c9-408a-abc7-dd1d4d75de6c")
+		)
+		(instances
+			(project "Ultrasonic_PCB"
+				(path "/7ba91ddb-39b9-4c24-878a-0ec146ac8860"
+					(reference "#FLG01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 138.43 25.4 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "87d15fdd-3182-44b5-8360-eff7bf49a941")
+		(property "Reference" "#FLG02"
+			(at 138.43 27.305 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 138.43 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 138.43 25.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 138.43 25.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 138.43 25.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7d7ea9ca-b2f9-4605-bf28-ac2f0bcbdd3a")
+		)
+		(instances
+			(project "Ultrasonic_PCB"
+				(path "/7ba91ddb-39b9-4c24-878a-0ec146ac8860"
+					(reference "#FLG02")
 					(unit 1)
 				)
 			)

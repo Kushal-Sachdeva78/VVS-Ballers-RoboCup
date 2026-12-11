@@ -24,10 +24,10 @@ actually runs and uses today.
   which uses the line ring as the primary box reference.
 
 ### Sketches that did not run at RoboCup 2026 (moved here in December 2026)
-- **`Firmware/IR_Ball_Sensor/Code2_Refined`** — the IR ring sketch with default,
-  uncalibrated baselines and gains. `Firmware/IR_Ball_Sensor/Code2_Calibrated` is
-  the same code with this board's calibration baked in, and is the one that ran at
-  Incheon.
+- **`Code2_Refined`** (the IR ring sketch with default, uncalibrated baselines and
+  gains) is no longer kept here: it is merged into
+  `Firmware/IR_Ball_Sensor/Code2_Calibrated`, the sketch that ran at Incheon, as the
+  `USE_CALIBRATION 0` setting in its `config.h`. Its last copy is in the git history.
 - **`Firmware/Line_Sensor/Line_PCB_Baseline`** — the alternative line detector: it
   learns each channel's green level for 1 s at boot, then flags white on a drop
   below that baseline. `Firmware/Line_Sensor/Line_PCB_Detect` (fixed per-sensor
@@ -44,6 +44,11 @@ actually runs and uses today.
 ### `CAD/`
 - **`Old_Models/`** and **`Unused/`** — earlier chassis, motor-bracket, and
   support-beam studies that were iterated past.
+- **`Old_Models/Motor_Bracket/`** also holds two models that are not the team's
+  work: `pololu-20d-mm-metal-gearmotor-bracket` and
+  `20d-metal-gearmotor-25-31-with-extended-motor-shaft` (`.step` and `.stl`), CAD
+  models of the Pololu 20D gearmotor bracket and a 20D gearmotor, exported from
+  SolidWorks in 2016 and 2017. They are not covered by this repository's licences.
 
 > These were **archived rather than deleted** so the design history — and the
 > "why we changed it" — stays available.

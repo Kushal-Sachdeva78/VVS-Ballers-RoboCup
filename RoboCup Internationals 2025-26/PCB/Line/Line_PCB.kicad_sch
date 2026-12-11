@@ -4,6 +4,11 @@
 	(generator_version "9.0")
 	(uuid "0cf620af-7336-4af3-8600-17da2c4bc4e0")
 	(paper "A4")
+	(title_block
+		(title "Line ring PCB")
+		(date "2026-03-22")
+		(company "Kushal Sachdeva")
+	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x02"
 			(pin_names
@@ -2004,6 +2009,128 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:+5V"
+			(power)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "+5V"
+				(at 0 3.556 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+5V\""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "+5V_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+5V_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(hide yes)
+					(name "+5V"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:GND"
 			(power)
 			(pin_names
@@ -2097,6 +2224,107 @@
 								(size 1.27 1.27)
 							)
 						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:PWR_FLAG"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
 					)
 				)
 			)
@@ -3715,7 +3943,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2fae664f-6893-41dd-a967-b3a6ec153a49")
-		(property "Reference" "J4"
+		(property "Reference" "Color Sensor 4"
 			(at 189.23 52.07 0)
 			(effects
 				(font
@@ -3731,7 +3959,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PinHeader_1x08_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical"
 			(at 189.23 68.58 0)
 			(effects
 				(font
@@ -3785,7 +4013,7 @@
 		(instances
 			(project "Line_PCB"
 				(path "/0cf620af-7336-4af3-8600-17da2c4bc4e0"
-					(reference "J4")
+					(reference "Color Sensor 4")
 					(unit 1)
 				)
 			)
@@ -3946,7 +4174,7 @@
 				)
 			)
 		)
-		(property "Footprint" "CP_Radial_D4.0mm_P2.00mm"
+		(property "Footprint" "Capacitor_THT:CP_Radial_D4.0mm_P2.00mm"
 			(at 203.5048 40.64 0)
 			(effects
 				(font
@@ -4079,7 +4307,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PinHeader_1x02_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 			(at 189.23 31.75 0)
 			(effects
 				(font
@@ -4213,7 +4441,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PinHeader_1x02_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 			(at 189.23 45.72 0)
 			(effects
 				(font
@@ -4396,7 +4624,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "78e35f34-ae15-4c92-b7d2-f1657ddd0645")
-		(property "Reference" "J3"
+		(property "Reference" "Color Sensor 3"
 			(at 189.23 80.01 0)
 			(effects
 				(font
@@ -4412,7 +4640,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PinHeader_1x08_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical"
 			(at 189.23 96.52 0)
 			(effects
 				(font
@@ -4466,7 +4694,7 @@
 		(instances
 			(project "Line_PCB"
 				(path "/0cf620af-7336-4af3-8600-17da2c4bc4e0"
-					(reference "J3")
+					(reference "Color Sensor 3")
 					(unit 1)
 				)
 			)
@@ -4547,7 +4775,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7cab0221-4055-48eb-b850-f5a75e0994b9")
-		(property "Reference" "IC1"
+		(property "Reference" "Teensy 4.1"
 			(at 135.89 35.56 0)
 			(effects
 				(font
@@ -4921,7 +5149,7 @@
 		(instances
 			(project ""
 				(path "/0cf620af-7336-4af3-8600-17da2c4bc4e0"
-					(reference "IC1")
+					(reference "Teensy 4.1")
 					(unit 1)
 				)
 			)
@@ -4937,7 +5165,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "941828c1-78a2-4d3e-8cb6-067b7739c177")
-		(property "Reference" "J7"
+		(property "Reference" "5V IN"
 			(at 227.33 36.83 0)
 			(effects
 				(font
@@ -4953,7 +5181,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PinHeader_1x02_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 			(at 227.33 45.72 0)
 			(effects
 				(font
@@ -4989,7 +5217,7 @@
 		(instances
 			(project "Line_PCB"
 				(path "/0cf620af-7336-4af3-8600-17da2c4bc4e0"
-					(reference "J7")
+					(reference "5V IN")
 					(unit 1)
 				)
 			)
@@ -5399,7 +5627,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c7b678ad-0b8c-4030-9aad-a09c0a4e9fa0")
-		(property "Reference" "J1"
+		(property "Reference" "Color Sensor 1"
 			(at 227.33 80.01 0)
 			(effects
 				(font
@@ -5415,7 +5643,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PinHeader_1x08_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical"
 			(at 227.33 96.52 0)
 			(effects
 				(font
@@ -5469,7 +5697,7 @@
 		(instances
 			(project "Line_PCB"
 				(path "/0cf620af-7336-4af3-8600-17da2c4bc4e0"
-					(reference "J1")
+					(reference "Color Sensor 1")
 					(unit 1)
 				)
 			)
@@ -5749,7 +5977,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e38a123b-f757-4269-9de7-56d5f5758818")
-		(property "Reference" "J2"
+		(property "Reference" "Color Sensor 2"
 			(at 227.33 52.07 0)
 			(effects
 				(font
@@ -5765,7 +5993,7 @@
 				)
 			)
 		)
-		(property "Footprint" "PinHeader_1x08_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical"
 			(at 227.33 68.58 0)
 			(effects
 				(font
@@ -5819,7 +6047,7 @@
 		(instances
 			(project ""
 				(path "/0cf620af-7336-4af3-8600-17da2c4bc4e0"
-					(reference "J2")
+					(reference "Color Sensor 2")
 					(unit 1)
 				)
 			)
@@ -5885,6 +6113,266 @@
 			(project "Line_PCB"
 				(path "/0cf620af-7336-4af3-8600-17da2c4bc4e0"
 					(reference "#PWR03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 204.47 48.26 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "94079609-e3d9-4b9a-ad6b-560f85dda014")
+		(property "Reference" "#FLG01"
+			(at 204.47 50.165 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 204.47 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 204.47 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 204.47 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 204.47 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "efe1ae05-f51a-456e-ac52-d918c6b9bad7")
+		)
+		(instances
+			(project "Line_PCB"
+				(path "/0cf620af-7336-4af3-8600-17da2c4bc4e0"
+					(reference "#FLG01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 204.47 40.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c31fcfe4-f8cb-4b3d-a8bb-5e5eecaad77d")
+		(property "Reference" "#FLG02"
+			(at 204.47 38.735 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 204.47 36.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 204.47 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 204.47 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 204.47 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6ea647ad-8e40-4b0b-a7b0-5c11f39e18d7")
+		)
+		(instances
+			(project "Line_PCB"
+				(path "/0cf620af-7336-4af3-8600-17da2c4bc4e0"
+					(reference "#FLG02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 246.38 43.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0e344e92-2fb0-4bf1-ba43-bde1bc7ac9b0")
+		(property "Reference" "#PWR047"
+			(at 246.38 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 246.38 39.624 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 246.38 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 246.38 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 246.38 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "78721c51-e955-4652-8d7c-3b2a95ccfbdf")
+		)
+		(instances
+			(project "Line_PCB"
+				(path "/0cf620af-7336-4af3-8600-17da2c4bc4e0"
+					(reference "#PWR047")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 246.38 43.18 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2b6a49fa-de59-4acf-94c2-f986cef696aa")
+		(property "Reference" "#FLG03"
+			(at 246.38 45.085 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 246.38 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 246.38 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 246.38 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 246.38 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3fb840d3-d8da-4f35-94e5-4678395a2961")
+		)
+		(instances
+			(project "Line_PCB"
+				(path "/0cf620af-7336-4af3-8600-17da2c4bc4e0"
+					(reference "#FLG03")
 					(unit 1)
 				)
 			)

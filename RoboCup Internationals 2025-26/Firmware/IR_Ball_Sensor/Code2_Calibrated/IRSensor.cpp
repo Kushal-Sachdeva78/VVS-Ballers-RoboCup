@@ -33,6 +33,7 @@
 //  These are now compile-time CONSTANTS - begin() no longer overwrites them.
 // ============================================================================
 
+#if USE_CALIBRATION
 // ---- no-ball baseline -----------------------------------------------------
 // Idle (ball-absent) ADC level per channel. Recovered from the calibration
 // capture (raw + intensity); uniform ~1006-1007, just under the 1023 rail.
@@ -53,6 +54,11 @@ float IR_gain[NUM_SENSORS] = {
   1.020f, 0.985f, 0.998f, 0.981f, 0.985f, 0.994f, 1.008f, 1.000f,
   0.990f, 1.017f, 0.976f, 0.993f, 0.988f, 1.019f, 1.012f, 1.036f
 };
+#else
+// ---- calibration storage (USE_CALIBRATION 0: begin() fills in the defaults) -
+uint16_t IR_baseline[NUM_SENSORS];
+float    IR_gain[NUM_SENSORS];
+#endif
 
 // ============================================================================
 //  Distance lookup table: IR peak intensity -> approximate cm (interpolated).
@@ -77,6 +83,10 @@ void IRSensor::begin()
     pinMode(IR_PIN[i], INPUT);   // analog input, NO pull-up (would fight the RC)
     // NOTE: IR_baseline[]/IR_gain[] are now CALIBRATED constants initialised at
     // file scope above - deliberately NOT reset here (that would wipe them).
+#if !USE_CALIBRATION
+    IR_baseline[i] = ADC_MAX;    // safe default until calibrated
+    IR_gain[i]     = 1.0f;
+#endif
   }
   analogReadResolution(ADC_BITS);
   analogReadAveraging(ADC_AVERAGING);   // Teensy core hardware oversampling
