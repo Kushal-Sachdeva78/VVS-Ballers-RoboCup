@@ -24,3 +24,9 @@ Older/superseded chassis, motor-bracket and support-beam studies are in
 - The **capture area** is sized to keep the ball within the rules' ≤ 1.5 cm
   ball-capturing-zone limit; the **handle** satisfies the rules' handle/clearance
   requirement.
+
+## Licence
+
+The CAD and print files in this folder are open hardware under the
+[CERN-OHL-S-2.0](../../LICENSE-HARDWARE). Source location:
+<https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup>.

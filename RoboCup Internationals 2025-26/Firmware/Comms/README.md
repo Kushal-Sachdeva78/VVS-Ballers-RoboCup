@@ -10,7 +10,10 @@ So if a robot dies or is removed, its partner drops to goalkeeper within
 base-attacker resumes attacking at the next referee **GO** (kick-off).
 
 - **Module:** [`RobotLink/RobotLink.h`](RobotLink/RobotLink.h) +
-  [`RobotLink/RobotLink.cpp`](RobotLink/RobotLink.cpp)
+  [`RobotLink/RobotLink.cpp`](RobotLink/RobotLink.cpp). This is the master copy.
+  [`../RobotMain`](../RobotMain) carries a copy so it builds on its own;
+  `python tools/sync_robotmain.py` refreshes it, and the firmware build check fails
+  if the two differ.
 - **Scaffold:** [`RoleDispatch_Example/RoleDispatch_Example.ino`](RoleDispatch_Example/RoleDispatch_Example.ino)
 - **Library required:** RF24 (TMRh20) — <https://github.com/nRF24/RF24>
 
@@ -103,7 +106,11 @@ compilable skeleton.
 > **Referee GO hook (recommended):** feeding `setRefereeGo()` the GO/STOP state
 > means a base-attacker that dropped to keeper only **returns to attacking at the
 > next kick-off**, not mid-play. If you never call it, `RobotLink` falls back to a
-> timed resume (`PROMOTE_RESUME_MS`) once the partner is stable again.
+> timed resume (`PROMOTE_RESUME_MS`) once the partner is stable again. Calling it
+> with a value that is always `false` counts as wired and turns the timed resume
+> off: that is the case in `RobotMain` and `RoleDispatch_Example` today, whose
+> `refereeGo()` is a stub (see
+> [`../RobotMain/README.md`](../RobotMain/README.md#referee-go-refereego-is-a-stub)).
 
 ## 5. Arbitration behaviour
 

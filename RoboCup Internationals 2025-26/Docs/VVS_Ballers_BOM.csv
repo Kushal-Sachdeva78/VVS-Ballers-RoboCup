@@ -1,0 +1,28 @@
+Part,Qty per robot,Qty (2 robots),Unit cost (EUR),Line total (EUR),Price source,Where to buy
+"Teensy 4.1 (main, IR-ring & line-ring boards — 3 per robot)",3,6,32.00,192.00,market estimate,https://www.pjrc.com/store/teensy41.html
+Arduino Nano Every (ultrasonic board + motor-current limiter — 2 per robot),2,4,16.00,64.00,market estimate,https://store.arduino.cc/products/arduino-nano-every
+BNO055 9-DOF IMU (heading),1,2,25.00,50.00,market estimate,https://www.adafruit.com/product/2472
+TSSP58038 IR receiver (16-sensor ball ring),16,32,1.20,38.40,market estimate,https://www.pololu.com/product/2579
+"QTR-MD-05A reflectance array (4 per robot, line ring)",4,8,8.00,64.00,market estimate,https://www.pololu.com/product/4351
+HC-SR04 ultrasonic (4 ring + 1 capture mouth = 5 per robot),5,10,2.00,20.00,market estimate,https://www.adafruit.com/product/3942
+DRV8263H brushed motor driver (4 per robot),4,8,5.00,40.00,market estimate,https://www.ti.com/product/DRV8263
+"Pololu 20D mm metal gearmotor 12V (drive, 4 per robot)",4,8,26.00,208.00,market estimate,https://www.pololu.com/category/115/20d-mm-metal-gearmotors
+"Omni wheels — self-designed, 3D-printed PETG + TPU (4 per robot)",4,8,10.00,80.00,market estimate,made at home
+OpenMV H7 R2 camera (goal vision),1,2,80.00,160.00,market estimate,https://openmv.io/products/openmv-cam-h7-r2
+"Solenoid kicker actuator (push-type, 48 V)",1,2,12.00,24.00,market estimate,https://www.aliexpress.com (push-pull solenoid)
+Relay module (kicker drive),1,2,3.00,6.00,market estimate,https://www.aliexpress.com (1-ch relay module)
+"Main PCB — custom, JLCPCB",1,2,3.42,6.84,JLCPCB invoice,https://jlcpcb.com
+"IR PCB — custom, JLCPCB",1,2,3.07,6.14,JLCPCB invoice,https://jlcpcb.com
+"Line PCB — custom, JLCPCB",1,2,3.82,7.64,JLCPCB invoice,https://jlcpcb.com
+"Ultrasonic PCB — custom, JLCPCB",1,2,3.04,6.08,JLCPCB invoice,https://jlcpcb.com
+"Power PCB — custom, JLCPCB",1,2,2.65,5.30,JLCPCB invoice,https://jlcpcb.com
+48 V step-up (boost) converter — solenoid supply,1,2,6.00,12.00,market estimate,https://www.aliexpress.com (XL6019/boost module)
+5 V step-down (buck) converter,1,2,3.00,6.00,market estimate,https://www.aliexpress.com (buck module)
+3.3 V step-down (buck) converter,1,2,3.00,6.00,market estimate,https://www.aliexpress.com (buck module)
+LiPo battery 12 V (3S),1,2,25.00,50.00,market estimate,https://www.aliexpress.com (3S LiPo)
+Battery capacity indicator,1,2,3.00,6.00,market estimate,https://www.aliexpress.com
+Main power switch + fuse holder,1,2,3.00,6.00,market estimate,https://www.aliexpress.com
+3D-printed chassis & mounts — PETG (per robot set),1,2,20.00,40.00,market estimate,made at home
+"Misc: bulk capacitors, connectors, headers, wiring (per robot)",1,2,15.00,30.00,market estimate,https://www.aliexpress.com
+TOTAL (2 robots),,,,1134.40,,
+TOTAL per robot,,,,567.20,,

@@ -1,0 +1,44 @@
+name: Board checks
+
+# Runs KiCad ERC and DRC on the five boards and exports the schematic PDFs,
+# BOMs, Gerbers with drill files, and 3D renders. Any ERC or DRC error fails
+# the check; the outputs are uploaded either way. The same command works on a
+# laptop with KiCad 10:  python tools/kicad_checks.py --export
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kicad:
+    name: ERC, DRC and exports
+    runs-on: ubuntu-24.04
+    container:
+      image: kicad/kicad:10.0.4-full
+      options: --user root
+    steps:
+      - uses: actions/checkout@v7
+
+      # A fresh container has no global library tables, so every library symbol
+      # and footprint would be reported as missing. Install KiCad's defaults, as a
+      # normal KiCad install does on first start.
+      - name: Use KiCad's default library tables
+        run: |
+          mkdir -p "$HOME/.config/kicad/10.0"
+          cp /usr/share/kicad/template/sym-lib-table /usr/share/kicad/template/fp-lib-table "$HOME/.config/kicad/10.0/"
+
+      - name: ERC, DRC and exports
+        run: python3 tools/kicad_checks.py --export --out kicad-out
+
+      - name: Upload outputs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: kicad-outputs
+          path: kicad-out/
+          if-no-files-found: warn

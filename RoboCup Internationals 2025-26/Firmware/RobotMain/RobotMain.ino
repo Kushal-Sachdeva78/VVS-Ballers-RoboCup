@@ -26,8 +26,8 @@
 static Role g_lastRole = ROLE_DEFENDER;
 
 // Feed the referee GO/STOP state so a base-attacker that dropped to keeper only
-// resumes attacking at kick-off. Wire this to your GO reader when available; until
-// then RobotLink falls back to its timed resume.
+// resumes attacking at kick-off. STUB: always false. Calling setRefereeGo() still
+// turns RobotLink's timed resume off - see RobotMain/README.md.
 static bool refereeGo() {
   // return commsRunning();   // <- your GO/STOP reader
   return false;

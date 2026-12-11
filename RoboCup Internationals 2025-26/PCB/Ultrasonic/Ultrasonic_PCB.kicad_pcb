@@ -7,6 +7,11 @@
 		(legacy_teardrops no)
 	)
 	(paper "A4")
+	(title_block
+		(title "Ultrasonic PCB")
+		(date "2026-03-22")
+		(company "Kushal Sachdeva")
+	)
 	(layers
 		(0 "F.Cu" signal)
 		(2 "B.Cu" signal)
