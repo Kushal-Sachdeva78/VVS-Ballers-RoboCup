@@ -5,11 +5,11 @@ wiring and ready-to-order fab packages.
 
 | Folder | Board | Contents | View in the browser |
 |---|---|---|---|
-| `Main/` | Main board (Teensy 4.1 carrier) | KiCad source + Gerbers — drivers, IMU, links, kicker relay (Main_PCB 2.0) | [schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_pcb) |
-| `IR/` | IR ball ring | 16× TSSP58038 + Teensy | [schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/IR/IR_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/IR/IR_PCB.kicad_pcb) |
-| `Line/` | Line ring | 4× QTR-MD-05A + Teensy | [schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Line/Line_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Line/Line_PCB.kicad_pcb) |
-| `Ultrasonic/` | Ultrasonic board | 4× HC-SR04 + Nano Every | [schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Ultrasonic/Ultrasonic_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Ultrasonic/Ultrasonic_PCB.kicad_pcb) |
-| `Power/` | Power board | 12 V / 5 V / 3.3 V rails + 48 V solenoid boost (see the note on `24V_Out1` below) | [schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Power/Power_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Power/Power_PCB.kicad_pcb) |
+| `Main/` | Main board (Teensy 4.1 carrier) | KiCad source + Gerbers — drivers, IMU, links, kicker relay (Main_PCB 2.0) | [schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/Main_PCB_2.0.html) |
+| `IR/` | IR ball ring | 16× TSSP58038 + Teensy | [schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/IR/IR_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/IR/IR_PCB.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/IR_PCB.html) |
+| `Line/` | Line ring | 4× QTR-MD-05A + Teensy | [schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Line/Line_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Line/Line_PCB.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/Line_PCB.html) |
+| `Ultrasonic/` | Ultrasonic board | 4× HC-SR04 + Nano Every | [schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Ultrasonic/Ultrasonic_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Ultrasonic/Ultrasonic_PCB.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/Ultrasonic_PCB.html) |
+| `Power/` | Power board | 12 V / 5 V / 3.3 V rails + 48 V solenoid boost (see the note on `24V_Out1` below) | [schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Power/Power_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Power/Power_PCB.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/Power_PCB.html) |
 | `Wiring/` | — | **wiring PDFs** for the Main, Power, IR and Line boards (the netlist in plain language) | — |
 | `Fabrication/` | — | ready-to-order Gerber **zips** | — |
 | `3d-models/` | — | 3D models of the boards' parts (see [3D models](#3d-models)) | — |
@@ -17,9 +17,12 @@ wiring and ready-to-order fab packages.
 The previous main board revision is archived in
 [`../Legacy/PCB/Main_v1`](../Legacy/PCB/Main_v1) ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/Legacy/PCB/Main_v1/Main_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/Legacy/PCB/Main_v1/Main_PCB.kicad_pcb)).
 
-The view links open the KiCad files from this repository in
+The schematic and board links open the KiCad files from this repository in
 [KiCanvas](https://kicanvas.org), a viewer that runs in the browser (nothing to
-install).
+install). The interactive BOM links open each board's
+[InteractiveHtmlBom](https://github.com/openscopeproject/InteractiveHtmlBom) page on
+the documentation site: the parts list next to a drawing of the board that shows
+where each part sits.
 
 ## Power board: the `24V_Out1` label
 
@@ -40,13 +43,31 @@ zipped packages in [`Fabrication/`](Fabrication). KiCad local-settings files
 The [board checks](../../.github/workflows/boards.yml) run KiCad 10.0.4 on all five
 boards on every push to `main` and every pull request: ERC on each schematic, and
 DRC on each board including the comparison with its schematic. They also export
-each board's schematic PDF, BOM, Gerbers with drill files, and 3D renders, which can
-be downloaded from the run. Any ERC or DRC error fails the check. The same check on a
+each board's schematic PDF, BOM, Gerbers with drill files and 3D renders, and make
+an interactive BOM of each board with InteractiveHtmlBom 2.12.0; all of them can be
+downloaded from the run. Any ERC or DRC error fails the check. The same check on a
 laptop with KiCad 10, from the repository root:
 
 ```
 python tools/kicad_checks.py --export
 ```
+
+To make an interactive BOM on a laptop, run InteractiveHtmlBom's own script with a
+Python that has KiCad's `pcbnew` module: the Python that comes with KiCad (on Linux,
+the system `python3`). For the Power board, from the repository root in a POSIX
+shell (Git Bash on Windows):
+
+```
+python -m pip install --no-deps --target kicad-out/ibom-tool InteractiveHtmlBom==2.12.0
+KICAD_PYTHON="C:/Program Files/KiCad/10.0/bin/python.exe"    # on Linux: python3
+"$KICAD_PYTHON" kicad-out/ibom-tool/InteractiveHtmlBom/generate_interactive_bom.py \
+  --no-browser --dest-dir "$PWD/kicad-out/ibom" --name-format %f \
+  --include-tracks --include-nets "RoboCup Internationals 2025-26/PCB/Power/Power_PCB.kicad_pcb"
+```
+
+`--no-deps` leaves out wxPython and jsonschema, which InteractiveHtmlBom needs only
+for its settings window and for its JSON input, and `--dest-dir` is a full path
+because InteractiveHtmlBom reads a relative one from the board's own folder.
 
 ERC reports no errors on any schematic, and DRC reports no errors on any board.
 Each supply that feeds a power-input pin carries a `PWR_FLAG` where it comes in.
