@@ -46,6 +46,7 @@ BOARDS = [
 
 # InteractiveHtmlBom settings. Tracks and nets make the board view show the
 # copper and let a net be highlighted; everything else is InteractiveHtmlBom's default.
+IBOM_MODULE = "InteractiveHtmlBom.generate_interactive_bom"
 IBOM_OPTIONS = ["--no-browser", "--include-tracks", "--include-nets"]
 
 
@@ -79,8 +80,14 @@ def main() -> int:
     env["INTERACTIVE_HTML_BOM_NO_DISPLAY"] = "1"
     env["INTERACTIVE_HTML_BOM_CLI_MODE"] = "1"
     if args.ibom_path:
-        env["PYTHONPATH"] = os.pathsep.join(
-            p for p in (str(Path(args.ibom_path).resolve()), env.get("PYTHONPATH")) if p)
+        # KiCad's own Python on Windows does not read PYTHONPATH, so the folder is
+        # put on sys.path by a one-line start-up instead.
+        ibom = [args.kicad_python, "-c",
+                "import runpy, sys; sys.path.insert(0, sys.argv.pop(1)); "
+                f"runpy.run_module('{IBOM_MODULE}', run_name='__main__', alter_sys=True)",
+                Path(args.ibom_path).resolve()]
+    else:
+        ibom = [args.kicad_python, "-m", IBOM_MODULE]
 
     failed = []
     for name, folder, base in BOARDS:
@@ -97,8 +104,7 @@ def main() -> int:
 
         html = out / "ibom" / f"{name}.html"
         html.unlink(missing_ok=True)
-        rc = run([args.kicad_python, "-m", "InteractiveHtmlBom.generate_interactive_bom", pcb,
-                  *IBOM_OPTIONS, "--dest-dir", out / "ibom", "--name-format", name], env=env)
+        rc = run([*ibom, pcb, *IBOM_OPTIONS, "--dest-dir", out / "ibom", "--name-format", name], env=env)
         if rc != 0 or not html.is_file():
             failed.append(f"{name}: interactive BOM (exit {rc})")
 
