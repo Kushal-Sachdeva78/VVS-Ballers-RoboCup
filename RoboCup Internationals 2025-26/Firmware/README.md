@@ -162,3 +162,25 @@ python tools/lint_firmware.py format --check --clang-format <path to clang-forma
 The first formats every file and then runs `tools/sync_robotmain.py`, so the
 generated and copied files follow; the second only reports files that are not
 formatted.
+
+### Static analysis
+
+The [static analysis workflow](../../.github/workflows/static-analysis.yml) runs
+cppcheck on every push and pull request over each sketch in this folder and in
+`../Legacy/Firmware`, one sketch at a time since each is its own program, and over
+the RobotLink module, with its warning, performance and portability checks on top
+of the error checks. Teensy 4.1 sources are checked as a 32-bit target and Nano
+Every sources as an 8-bit AVR. Any finding fails the check. A real problem is fixed
+where the fix leaves every `.hex` byte-identical; a finding that is not a real
+problem, or whose fix would change a `.hex`, is silenced on the line above it with
+a comment that gives the reason:
+
+```
+// cppcheck-suppress <id> ; <reason>
+```
+
+On a computer with cppcheck installed, from the repository root:
+
+```
+python tools/lint_firmware.py cppcheck
+```

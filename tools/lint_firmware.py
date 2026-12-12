@@ -19,11 +19,13 @@ differently, so the script warns if it finds another one. Point it at a binary
 with --clang-format or the CLANG_FORMAT environment variable.
 
 cppcheck: the warning, performance and portability checks, with error checks
-always on. Teensy 4.1 sources are checked as a 32-bit target (--platform=unix32)
-and Nano Every sources as an 8-bit AVR (--platform=avr8); the board of each
-sketch comes from tools/build_firmware.py. The tests are not checked. A finding
-that is not a real problem is silenced where it is, with a comment on the line
-above that gives the reason:  // cppcheck-suppress <id> ; <reason>
+always on, run once per sketch (each sketch is its own program) and once for the
+RobotLink module. Teensy 4.1 sources are checked as a 32-bit target
+(--platform=unix32) and Nano Every sources as an 8-bit AVR (--platform=avr8);
+the board of each sketch comes from tools/build_firmware.py. The tests are not
+checked. A finding that is not a real problem is silenced where it is, with a
+comment on the line above that gives the reason:
+  // cppcheck-suppress <id> ; <reason>
 """
 import argparse
 import os
@@ -118,23 +120,28 @@ PLATFORMS = {  # board -> cppcheck platform and C++ standard of its core
 FINDING = re.compile(r":\d+:\d+: (error|warning|style|performance|portability): ")
 
 
-def cppcheck_groups() -> dict:
-    """Sources to check, grouped by (platform, std). A sketch's folder gets its board
-    from build_firmware.SKETCHES; RobotLink (a module, no sketch) is Teensy 4.1."""
+def cppcheck_programs() -> list:
+    """(folder, platform, std, sources) for each program to check: every sketch
+    folder, with the board build_firmware.SKETCHES gives it, and the RobotLink
+    module (Teensy 4.1). Each one is checked on its own: they are separate
+    programs, and two sketches that each define their own UltrasonicData must not
+    be taken for one program with two clashing definitions."""
     board_of = {(SEASON / rel).resolve(): fqbn for rel, fqbn, _, _ in build_firmware.SKETCHES}
     board_of[(FW / "Comms" / "RobotLink").resolve()] = build_firmware.TEENSY41
     skip = generated_files()
-    groups = {}
+    folders = {}
     for base in (FW, LEGACY_FW):
         for path in sorted(base.rglob("*")):
-            if path.suffix not in (".ino", ".cpp") or path.resolve() in skip:
-                continue
-            fqbn = board_of.get(path.parent.resolve())
-            if fqbn is None:
-                sys.exit(f"no board known for {path.relative_to(REPO).as_posix()}: add its sketch to "
-                         "tools/build_firmware.py")
-            groups.setdefault(PLATFORMS[fqbn], []).append(path)
-    return groups
+            if path.suffix in (".ino", ".cpp") and path.resolve() not in skip:
+                folders.setdefault(path.parent, []).append(path)
+    programs = []
+    for folder, files in sorted(folders.items()):
+        fqbn = board_of.get(folder.resolve())
+        if fqbn is None:
+            sys.exit(f"no board known for {folder.relative_to(REPO).as_posix()}: add the sketch to "
+                     "tools/build_firmware.py")
+        programs.append((folder, *PLATFORMS[fqbn], files))
+    return programs
 
 
 def run_cppcheck(args) -> int:
@@ -145,10 +152,10 @@ def run_cppcheck(args) -> int:
         sys.exit(f"cppcheck not found ({args.cppcheck})")
     print(version)
     findings, checked = [], 0
-    for (platform, std), files in cppcheck_groups().items():
+    for folder, platform, std, files in cppcheck_programs():
         cmd = [args.cppcheck, *CPPCHECK_ARGS, f"--platform={platform}", f"--std={std}",
                *[str(f) for f in files]]
-        print(f"\n$ cppcheck --platform={platform} --std={std} ... ({len(files)} files)", flush=True)
+        print(f"{folder.relative_to(SEASON).as_posix()}  ({platform}, {len(files)} file(s))", flush=True)
         proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
         output = (proc.stdout + proc.stderr).strip()
         if output:
