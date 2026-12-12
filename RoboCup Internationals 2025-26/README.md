@@ -188,6 +188,7 @@ RoboCup Internationals 2025-26/
 │  ├─ Main/ IR/ Line/ Ultrasonic/ Power/
 │  ├─ Wiring/        ← human-readable wiring PDFs (Main, Power, IR, Line)
 │  ├─ Fabrication/   ← ready-to-order Gerber zips
+│  ├─ 3d-models/     ← 3D models of the boards' parts
 │  └─ README.md
 ├─ CAD/                       ← Fusion 360 sources + printable STLs
 │  ├─ Fusion/   Printable/{Chassis, Drive, Ball_Capture, Sensor_Mounts}

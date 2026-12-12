@@ -485,7 +485,7 @@
 				(xyz -0 -0 -0)
 			)
 		)
-		(model "${X}/drv8263h-single-brushed-dc-motor-carrier.step"
+		(model "${KIPRJMOD}/../3d-models/drv8263h-single-brushed-dc-motor-carrier.step"
 			(offset
 				(xyz 0 0 7)
 			)
@@ -760,19 +760,7 @@
 				(xyz 0 0 0)
 			)
 		)
-		(model "C:/Users/kusha/Downloads/Relay_Module_1ch v3.step"
-			(hide yes)
-			(offset
-				(xyz -18 -2.5 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz -0 -0 -90)
-			)
-		)
-		(model "${X}/CW-019.stp"
+		(model "${KIPRJMOD}/../3d-models/CW-019.stp"
 			(offset
 				(xyz -31 6 0)
 			)
@@ -1059,18 +1047,7 @@
 				(xyz 0 0 0)
 			)
 		)
-		(model "C:/Users/kusha/Downloads/hub_board.step"
-			(offset
-				(xyz 11.5 -8 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz -0 -0 -0)
-			)
-		)
-		(model "${X}/modul_v3.step"
+		(model "${KIPRJMOD}/../3d-models/modul_v3.step"
 			(offset
 				(xyz 11.5 -8 11)
 			)
@@ -2224,7 +2201,7 @@
 			(uuid "98639d50-0412-46fd-84c4-6a9559101908")
 		)
 		(embedded_fonts no)
-		(model "${X}/Teensy 4.1--3DModel-STEP-269445.STEP"
+		(model "${KIPRJMOD}/../3d-models/Teensy 4.1--3DModel-STEP-269445.STEP"
 			(offset
 				(xyz 24 7.5 5)
 			)
@@ -2547,7 +2524,7 @@
 				(xyz -0 -0 -0)
 			)
 		)
-		(model "${X}/drv8263h-single-brushed-dc-motor-carrier.step"
+		(model "${KIPRJMOD}/../3d-models/drv8263h-single-brushed-dc-motor-carrier.step"
 			(offset
 				(xyz 0 -33 7)
 			)
@@ -3394,7 +3371,7 @@
 			(uuid "d9fcd45e-9c84-4d50-80f9-6f913ec806fa")
 		)
 		(embedded_fonts no)
-		(model "${X}/2472.STEP"
+		(model "${KIPRJMOD}/../3d-models/2472.STEP"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -5072,7 +5049,7 @@
 				(xyz -0 -0 -0)
 			)
 		)
-		(model "${X}/drv8263h-single-brushed-dc-motor-carrier.step"
+		(model "${KIPRJMOD}/../3d-models/drv8263h-single-brushed-dc-motor-carrier.step"
 			(offset
 				(xyz 0 0 7)
 			)
@@ -8839,7 +8816,7 @@
 				(xyz -0 -0 -0)
 			)
 		)
-		(model "${X}/drv8263h-single-brushed-dc-motor-carrier.step"
+		(model "${KIPRJMOD}/../3d-models/drv8263h-single-brushed-dc-motor-carrier.step"
 			(offset
 				(xyz 0 0 7)
 			)
