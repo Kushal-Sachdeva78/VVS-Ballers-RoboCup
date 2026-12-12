@@ -44,7 +44,7 @@ float firstBearing(IRSensor &ir) {
   return ir.angle();
 }
 
-}  // namespace
+}   // namespace
 
 TEST_CASE("ir bearing: the ring layout in config.h") {
   CHECK(NUM_SENSORS == 16);
@@ -58,7 +58,7 @@ TEST_CASE("ir bearing: channel angles, 0 = front, clockwise positive, in (-180, 
                                -157.5f, -135.0f, -112.5f, -90.0f, -67.5f, -45.0f, -22.5f, 0.0f };
   for (uint8_t ch = 0; ch < 16; ch++) {
     CAPTURE(int(ch));
-    CHECK(irChannelAngle(ch) == expected[ch]);  // exact in float
+    CHECK(irChannelAngle(ch) == expected[ch]);   // exact in float
   }
 }
 
@@ -86,7 +86,7 @@ TEST_CASE("ir sensor: a ball on a channel's axis reads that channel's angle") {
   light(14, 100);
   light(15, 200);
   light(0, 100);
-  CHECK(firstBearing(ir) == deg(0.0));  // straight ahead
+  CHECK(firstBearing(ir) == deg(0.0));   // straight ahead
   CHECK(ir.detected());
   CHECK(ir.peakChannel() == 15);
   CHECK(ir.peakIntensity() == 200);
@@ -96,7 +96,7 @@ TEST_CASE("ir sensor: a ball on a channel's axis reads that channel's angle") {
   light(3, 80);
   light(4, 160);
   light(5, 80);
-  CHECK(firstBearing(ir2) == deg(112.5));  // channel 4
+  CHECK(firstBearing(ir2) == deg(112.5));   // channel 4
 }
 
 TEST_CASE("ir sensor: two equal channels read half-way between them") {
@@ -149,7 +149,7 @@ TEST_CASE("ir sensor: the lone-channel guard cuts the pull of a reflection") {
   light(0, 120);
   light(4, 300);
   CHECK(firstBearing(ir) == deg(29.678719));
-  CHECK(ir.intensity(15) == 120);  // channels with a lit neighbour keep their intensity
+  CHECK(ir.intensity(15) == 120);   // channels with a lit neighbour keep their intensity
   CHECK(ir.intensity(0) == 120);
 }
 
@@ -162,7 +162,7 @@ TEST_CASE("ir sensor: readings at or below NOISE_FLOOR count as dark") {
   ir.begin();
   ir.update();
   CHECK(ir.intensity(15) == 0);
-  CHECK(ir.intensity(0) == 3);  // now a lone channel: 13 * 0.25, truncated
+  CHECK(ir.intensity(0) == 3);   // now a lone channel: 13 * 0.25, truncated
 }
 
 TEST_CASE("ir sensor: detection hysteresis, on at 60 and off below 35") {
@@ -175,7 +175,7 @@ TEST_CASE("ir sensor: detection hysteresis, on at 60 and off below 35") {
   light(15, 59);
   light(0, 40);
   ir.update();
-  CHECK_FALSE(ir.detected());  // 59 is not enough to assert
+  CHECK_FALSE(ir.detected());   // 59 is not enough to assert
 
   light(15, 60);
   ir.update();
@@ -184,11 +184,11 @@ TEST_CASE("ir sensor: detection hysteresis, on at 60 and off below 35") {
   light(15, 35);
   light(0, 30);
   ir.update();
-  CHECK(ir.detected());  // still held at 35
+  CHECK(ir.detected());   // still held at 35
 
   light(15, 34);
   ir.update();
-  CHECK_FALSE(ir.detected());  // released below 35
+  CHECK_FALSE(ir.detected());   // released below 35
 }
 
 TEST_CASE("ir sensor: after the first lock the vector is smoothed (alpha 0.45)") {

@@ -29,24 +29,24 @@
     STALL_MS.
     ============================================================ */
 
-const uint8_t NUM_MOTORS = 4;              // your 4 drive motors
+const uint8_t NUM_MOTORS = 4;   // your 4 drive motors
 
-const uint8_t IPROPI_PIN[NUM_MOTORS] = { A0, A1, A2, A3 };  // match your IPROPI wiring
-const uint8_t DRVOFF_PIN[NUM_MOTORS] = {  2,  3,  4,  5 };  // DRVOFF lines (lifted from GND)
+const uint8_t IPROPI_PIN[NUM_MOTORS] = { A0, A1, A2, A3 };   // match your IPROPI wiring
+const uint8_t DRVOFF_PIN[NUM_MOTORS] = { 2, 3, 4, 5 };       // DRVOFF lines (lifted from GND)
 
 // ---- tuning ----
-const float    SENSE_V_PER_A = 0.300f;     // IPROPI sensitivity (volts per amp)
-const float    ADC_VREF      = 5.0f;       // ADC reference (5 V default; see note)
-const uint16_t ADC_MAX       = 1023;       // 10-bit ADC
-const float    I_LIMIT_A     = 1.0f;       // sustained-current ceiling, amps (stall ~1.6 A)
-const uint16_t STALL_MS      = 200;        // time over the limit that counts as a stall
-const uint16_t COOLDOWN_MS   = 400;        // coast time before retrying a stalled motor
-const uint8_t  AVG_SAMPLES   = 8;          // averaging to ride out PWM ripple
+const float    SENSE_V_PER_A = 0.300f;   // IPROPI sensitivity (volts per amp)
+const float    ADC_VREF = 5.0f;          // ADC reference (5 V default; see note)
+const uint16_t ADC_MAX = 1023;           // 10-bit ADC
+const float    I_LIMIT_A = 1.0f;         // sustained-current ceiling, amps (stall ~1.6 A)
+const uint16_t STALL_MS = 200;           // time over the limit that counts as a stall
+const uint16_t COOLDOWN_MS = 400;        // coast time before retrying a stalled motor
+const uint8_t  AVG_SAMPLES = 8;          // averaging to ride out PWM ripple
 
 // ---- state ----
-uint32_t overSince[NUM_MOTORS]  = { 0 };   // when a motor first went over the limit
+uint32_t overSince[NUM_MOTORS] = { 0 };    // when a motor first went over the limit
 uint32_t coastUntil[NUM_MOTORS] = { 0 };   // coast this motor until this time
-float    lastAmps[NUM_MOTORS]   = { 0 };   // most recent reading (for telemetry)
+float    lastAmps[NUM_MOTORS] = { 0 };     // most recent reading (for telemetry)
 
 float readCurrent(uint8_t i) {
   uint32_t acc = 0;
@@ -60,37 +60,37 @@ void setup() {
   // analogReference(INTERNAL2V5);  // then set ADC_VREF = 2.5 and leave AREF unconnected
   for (uint8_t i = 0; i < NUM_MOTORS; i++) {
     pinMode(DRVOFF_PIN[i], OUTPUT);
-    digitalWrite(DRVOFF_PIN[i], LOW);      // LOW = motor allowed to run
+    digitalWrite(DRVOFF_PIN[i], LOW);   // LOW = motor allowed to run
   }
   Serial.begin(115200);
 }
 
 void loop() {
   static uint32_t lastPrint = 0;
-  uint32_t now = millis();
+  uint32_t        now = millis();
 
   for (uint8_t i = 0; i < NUM_MOTORS; i++) {
 
-    if (now < coastUntil[i]) {             // still cooling down -> stay coasted
+    if (now < coastUntil[i]) {   // still cooling down -> stay coasted
       digitalWrite(DRVOFF_PIN[i], HIGH);
       lastAmps[i] = 0.0f;
       continue;
     }
-    digitalWrite(DRVOFF_PIN[i], LOW);      // release coast, allow drive
+    digitalWrite(DRVOFF_PIN[i], LOW);   // release coast, allow drive
 
-    float amps  = readCurrent(i);
+    float amps = readCurrent(i);
     lastAmps[i] = amps;
 
     if (amps > I_LIMIT_A) {
       if (overSince[i] == 0) overSince[i] = now;
-      if (now - overSince[i] >= STALL_MS) {     // pinned -> coast + start cooldown
+      if (now - overSince[i] >= STALL_MS) {   // pinned -> coast + start cooldown
         digitalWrite(DRVOFF_PIN[i], HIGH);
         coastUntil[i] = now + COOLDOWN_MS;
-        overSince[i]  = 0;
-        lastAmps[i]   = 0.0f;
+        overSince[i] = 0;
+        lastAmps[i] = 0.0f;
       }
     } else {
-      overSince[i] = 0;                     // recovered before timeout
+      overSince[i] = 0;   // recovered before timeout
     }
   }
 
@@ -98,8 +98,11 @@ void loop() {
   if (now - lastPrint >= 100) {
     lastPrint = now;
     for (uint8_t i = 0; i < NUM_MOTORS; i++) {
-      Serial.print('M'); Serial.print(i); Serial.print('=');
-      Serial.print(lastAmps[i], 2); Serial.print("A ");
+      Serial.print('M');
+      Serial.print(i);
+      Serial.print('=');
+      Serial.print(lastAmps[i], 2);
+      Serial.print("A ");
     }
     Serial.println();
   }

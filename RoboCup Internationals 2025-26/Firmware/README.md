@@ -140,3 +140,25 @@ make -C tests
 
 `make -C tests DOCTEST_INCLUDE=<folder>` uses a doctest kept elsewhere: the folder
 that holds `doctest/doctest.h`.
+
+### Code style
+
+Every sketch, `.cpp` and `.h` in this folder and in `../Legacy/Firmware`, and the
+tests, are formatted with clang-format 14 to the repository's
+[`.clang-format`](../../.clang-format): 2-space indent, braces on the same line,
+short functions, ifs and case labels kept on one line, and aligned declarations,
+macros and trailing comments, as the code was written by hand.
+`IR_Ball_Sensor/Code2_Calibrated/.clang-format` keeps the IR ring's sensor code
+with its function and class braces on their own lines. Formatting changes only the
+layout (the include order, comments and string literals are left alone), and
+every `.hex` builds byte-identical before and after it. The Arduino IDE 2 ships
+clang-format 14 in `resources/app/lib/backend/resources`; from the repository root:
+
+```
+python tools/lint_firmware.py format --clang-format <path to clang-format>
+python tools/lint_firmware.py format --check --clang-format <path to clang-format>
+```
+
+The first formats every file and then runs `tools/sync_robotmain.py`, so the
+generated and copied files follow; the second only reports files that are not
+formatted.

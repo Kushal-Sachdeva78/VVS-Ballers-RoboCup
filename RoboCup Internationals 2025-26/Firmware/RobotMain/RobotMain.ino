@@ -35,7 +35,7 @@ static bool refereeGo() {
 
 void setup() {
   Serial.begin(115200);
-  RobotLink.begin();        // non-blocking; safe even if the nRF24 module is absent
+  RobotLink.begin();   // non-blocking; safe even if the nRF24 module is absent
 
   // Both roles share one chassis + sensor stack, so initialise both once at boot.
   // Each role unit owns its own copies of the drivers; only the ACTIVE role's
@@ -47,16 +47,16 @@ void setup() {
 }
 
 void loop() {
-  RobotLink.update();                  // receive + heartbeat + arbitrate (non-blocking)
+  RobotLink.update();   // receive + heartbeat + arbitrate (non-blocking)
   RobotLink.setRefereeGo(refereeGo());
 
   Role r = RobotLink.role();
-  if (r != g_lastRole) {               // role just changed -> stop the outgoing behaviour safely
+  if (r != g_lastRole) {   // role just changed -> stop the outgoing behaviour safely
     if (g_lastRole == ROLE_ATTACKER) attackerSafeStop();
-    else                             defenderSafeStop();
+    else defenderSafeStop();
     g_lastRole = r;
   }
 
   if (r == ROLE_ATTACKER) attackerLoop();
-  else                    defenderLoop();   // also the boot + fail-safe role
+  else defenderLoop();   // also the boot + fail-safe role
 }

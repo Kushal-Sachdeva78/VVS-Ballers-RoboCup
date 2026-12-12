@@ -26,21 +26,33 @@ const uint16_t BOUNDARY_MM = 300;
 Sector boundaryEscapeSector() {
   if (ultrasonicStale() || lineStale()) return S_NONE;   // both links must be fresh
 
-  int      fleeFrom = -1;             // US side index we are escaping (closest boundary)
-  uint16_t bestMm   = BOUNDARY_MM;    // also the "< BOUNDARY_MM" gate (strictly less)
+  int      fleeFrom = -1;          // US side index we are escaping (closest boundary)
+  uint16_t bestMm = BOUNDARY_MM;   // also the "< BOUNDARY_MM" gate (strictly less)
 
-  if (us.mm[US_FRONT] < bestMm && lineFront()) { bestMm = us.mm[US_FRONT]; fleeFrom = US_FRONT; }
-  if (us.mm[US_RIGHT] < bestMm && lineRight()) { bestMm = us.mm[US_RIGHT]; fleeFrom = US_RIGHT; }
-  if (us.mm[US_LEFT]  < bestMm && lineLeft())  { bestMm = us.mm[US_LEFT];  fleeFrom = US_LEFT;  }
-  if (us.mm[US_BACK]  < bestMm && lineBack())  { bestMm = us.mm[US_BACK];  fleeFrom = US_BACK;  }
+  if (us.mm[US_FRONT] < bestMm && lineFront()) {
+    bestMm = us.mm[US_FRONT];
+    fleeFrom = US_FRONT;
+  }
+  if (us.mm[US_RIGHT] < bestMm && lineRight()) {
+    bestMm = us.mm[US_RIGHT];
+    fleeFrom = US_RIGHT;
+  }
+  if (us.mm[US_LEFT] < bestMm && lineLeft()) {
+    bestMm = us.mm[US_LEFT];
+    fleeFrom = US_LEFT;
+  }
+  if (us.mm[US_BACK] < bestMm && lineBack()) {
+    bestMm = us.mm[US_BACK];
+    fleeFrom = US_BACK;
+  }
 
   switch (fleeFrom) {
-    case US_FRONT: return S_BACK;     // boundary ahead  -> drive back
-    case US_BACK:  return S_FWD;      // boundary behind -> drive forward
-    case US_RIGHT: return S_LEFT;     // boundary right  -> drive left
-    case US_LEFT:  return S_RIGHT;    // boundary left   -> drive right
-    default:       return S_NONE;     // no side has BOTH US-near AND line
+    case US_FRONT: return S_BACK;   // boundary ahead  -> drive back
+    case US_BACK: return S_FWD;     // boundary behind -> drive forward
+    case US_RIGHT: return S_LEFT;   // boundary right  -> drive left
+    case US_LEFT: return S_RIGHT;   // boundary left   -> drive right
+    default: return S_NONE;         // no side has BOTH US-near AND line
   }
 }
 
-#endif // BOUNDARY_H
+#endif   // BOUNDARY_H

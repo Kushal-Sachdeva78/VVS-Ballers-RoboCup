@@ -40,6 +40,9 @@ static const uint8_t ECHO_PIN[NUM_SENSORS] = { 9, 5, 7, 3 };   // F, R, B, L
 static const uint8_t PING_PHASE[2][2] = { { 0, 2 }, { 1, 3 } };
 
 // ===== Range / field bounds ================================================
+// These #defines' comments run on over several lines, which clang-format 14
+// would turn into backslash continuations of the macro, so it skips them.
+// clang-format off
 #define MIN_RANGE_MM   20      // HC-SR04 floor ~2 cm; readings below clamp to this
 #define MAX_RANGE_MM   2600    // covers the 243 cm field length + margin. Also
                                // bounds the per-ping wait (timeout). Raise only if
@@ -83,10 +86,11 @@ static const uint8_t PING_PHASE[2][2] = { { 0, 2 }, { 1, 3 } };
 #define DEBUG_USB              // human-readable stream on USB Serial. Comment out
                                // to silence. Does NOT touch the Serial1 data link.
 #define DEBUG_USB_BAUD 115200
+// clang-format on
 
 // ---- compile-time sanity ---------------------------------------------------
 #if (MEDIAN_WINDOW != 1) && (MEDIAN_WINDOW != 3) && (MEDIAN_WINDOW != 5)
-#error "MEDIAN_WINDOW must be 1, 3, or 5"
+  #error "MEDIAN_WINDOW must be 1, 3, or 5"
 #endif
 
-#endif // CONFIG_H
+#endif   // CONFIG_H

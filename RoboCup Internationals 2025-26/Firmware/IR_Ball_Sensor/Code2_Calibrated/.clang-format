@@ -1,0 +1,7 @@
+# The IR ring's sensor code puts the opening brace of a function or class on a
+# line of its own; everything else follows the repository's .clang-format.
+BasedOnStyle: InheritParentConfig
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterClass: true
+  AfterFunction: true

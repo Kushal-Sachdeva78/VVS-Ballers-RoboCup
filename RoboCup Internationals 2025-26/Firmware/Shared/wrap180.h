@@ -15,6 +15,10 @@
 #ifndef WRAP180_H
 #define WRAP180_H
 
-float wrap180(float a){ while (a > 180) a -= 360; while (a < -180) a += 360; return a; }
+float wrap180(float a) {
+  while (a > 180) a -= 360;
+  while (a < -180) a += 360;
+  return a;
+}
 
-#endif // WRAP180_H
+#endif   // WRAP180_H

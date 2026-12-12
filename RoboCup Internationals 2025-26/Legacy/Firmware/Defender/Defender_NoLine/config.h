@@ -22,11 +22,11 @@
 #define BACK_STANDOFF_MAX_MM 400   // above this (too far up-field)   -> go BACK
 
 // ---- Side-wall avoidance ----
-#define SIDE_AVOID_MM 200          // right/left sensor <= this (20 cm) -> move away
+#define SIDE_AVOID_MM 200   // right/left sensor <= this (20 cm) -> move away
 
 // ---- Fixed drive speeds (bang-bang, 0..255 PWM units) ----
-#define DEPTH_SPEED   200          // forward/back speed while getting into range
-#define LATERAL_SPEED 220          // left/right speed (ball tracking AND wall escape)
+#define DEPTH_SPEED   200   // forward/back speed while getting into range
+#define LATERAL_SPEED 220   // left/right speed (ball tracking AND wall escape)
 
 // ---- IR ball bearing -> lateral mapping ----
 // On THIS keeper the IR ring's 0 deg faces the OWN goal, so a ball straight
@@ -34,12 +34,12 @@
 //   |dir| >= IR_FRONT_DEG  -> ball is in FRONT (lined up)   -> HOLD (no sideways)
 //   dir < 0                -> ball to the RIGHT             -> go RIGHT
 //   dir > 0                -> ball to the LEFT              -> go LEFT
-#define IR_FRONT_DEG  170          // |bearing| at/above this = "in front" -> hold
-#define IR_DIR_INVERT 0            // set 1 only if RIGHT/LEFT come out swapped on the bench
+#define IR_FRONT_DEG  170   // |bearing| at/above this = "in front" -> hold
+#define IR_DIR_INVERT 0     // set 1 only if RIGHT/LEFT come out swapped on the bench
 
 // ---- Gyro heading hold ----
-#define HEADING_DEADBAND_DEG 2.0f  // ignore heading errors smaller than this (no jitter)
+#define HEADING_DEADBAND_DEG 2.0f   // ignore heading errors smaller than this (no jitter)
 // PID gains (Kp/Ki/Kd), K_SIGN and MAX_CORRECTION are the proven attacker values,
 // kept in the .ino. Flip K_SIGN there if holding heading SPINS the robot up.
 
-#endif // CONFIG_H
+#endif   // CONFIG_H

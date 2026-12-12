@@ -18,4 +18,4 @@ enum { US_BACK = 0, US_LEFT = 1, US_FRONT = 2, US_RIGHT = 3 };
 // QTR board -> robot direction (CONFIRMED). Bit positions MUST match the encoder.
 enum { LN_RIGHT_BIT = 0, LN_FRONT_BIT = 1, LN_LEFT_BIT = 2, LN_BACK_BIT = 3 };
 
-#endif // DIRECTIONS_H
+#endif   // DIRECTIONS_H

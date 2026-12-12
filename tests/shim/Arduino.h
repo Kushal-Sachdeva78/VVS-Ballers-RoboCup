@@ -37,7 +37,7 @@ static const uint8_t A13 = 27;
 static const uint8_t A14 = 38;
 static const uint8_t A15 = 39;
 
-inline uint16_t fakeAdc[64] = {};  // the reading analogRead() returns for each pin
+inline uint16_t fakeAdc[64] = {};   // the reading analogRead() returns for each pin
 inline uint32_t fakeMicros = 0;
 
 inline int      analogRead(uint8_t pin) { return fakeAdc[pin]; }
@@ -46,4 +46,4 @@ inline void     analogReadAveraging(unsigned int) {}
 inline void     pinMode(uint8_t, uint8_t) {}
 inline uint32_t micros() { return fakeMicros += 1000; }
 
-#endif  // TESTS_SHIM_ARDUINO_H
+#endif   // TESTS_SHIM_ARDUINO_H

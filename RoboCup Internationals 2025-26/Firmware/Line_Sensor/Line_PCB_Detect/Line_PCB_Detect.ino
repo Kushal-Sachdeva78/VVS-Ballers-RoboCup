@@ -67,26 +67,22 @@
 #include "crc8.h"   // crc8(): CRC-8 poly 0x07, identical on both ends of the link
 
 // ----------------------------- Hardware ------------------------------------
-const int EMITTER_PIN  = 6;        // CTRL_ODD shared emitter line (HIGH = ON)
-const int NUM_SENSORS  = 18;
-const int ADC_BITS     = 12;       // 12-bit -> 0..4095
-const int ADC_MAX      = (1 << ADC_BITS) - 1;
+const int EMITTER_PIN = 6;   // CTRL_ODD shared emitter line (HIGH = ON)
+const int NUM_SENSORS = 18;
+const int ADC_BITS = 12;   // 12-bit -> 0..4095
+const int ADC_MAX = (1 << ADC_BITS) - 1;
 
 // Analog pins in wiring order (board 1 -> board 4) -- IDENTICAL to the raw reader.
 const int sensorPins[NUM_SENSORS] = {
-  A0,  A1,  A2,  A3,  A4,     // QTR1 OUT0..4   (RIGHT)
-  A5,  A6,  A7,  A8,  A9,     // QTR2 OUT0..4   (FRONT)
-  A10, A11, A12, A13, A14,    // QTR3 OUT0..4   (LEFT)
-  A15, A16, A17               // QTR4 OUT1,2,3  (BACK)   OUT0 & OUT4 = NC
+  A0,  A1,  A2,  A3,  A4,    // QTR1 OUT0..4   (RIGHT)
+  A5,  A6,  A7,  A8,  A9,    // QTR2 OUT0..4   (FRONT)
+  A10, A11, A12, A13, A14,   // QTR3 OUT0..4   (LEFT)
+  A15, A16, A17              // QTR4 OUT1,2,3  (BACK)   OUT0 & OUT4 = NC
 };
 
 // Labels Q<board>.<output>, raw-reader order -- used only for USB debug.
-const char* sensorNames[NUM_SENSORS] = {
-  "Q1.0","Q1.1","Q1.2","Q1.3","Q1.4",
-  "Q2.0","Q2.1","Q2.2","Q2.3","Q2.4",
-  "Q3.0","Q3.1","Q3.2","Q3.3","Q3.4",
-  "Q4.1","Q4.2","Q4.3"
-};
+const char* sensorNames[NUM_SENSORS] = { "Q1.0", "Q1.1", "Q1.2", "Q1.3", "Q1.4", "Q2.0", "Q2.1", "Q2.2", "Q2.3",
+                                         "Q2.4", "Q3.0", "Q3.1", "Q3.2", "Q3.3", "Q3.4", "Q4.1", "Q4.2", "Q4.3" };
 
 // ====================== PER-SENSOR WHITE THRESHOLDS =========================
 // POLARITY CONVENTION (MEASURED on your surface):
@@ -127,10 +123,10 @@ const int HYST = 0;
 const int LINE_MIN_SENSORS = 2;
 
 // ----------------------------- Link / packet -------------------------------
-#define   LINE_PORT   Serial7
-#define   LINE_BAUD   115200
-#define   LINE_SYNC0  0xA5      // A5/5A sync, distinct from the US link's AA/55
-#define   LINE_SYNC1  0x5A
+#define LINE_PORT  Serial7
+#define LINE_BAUD  115200
+#define LINE_SYNC0 0xA5   // A5/5A sync, distinct from the US link's AA/55
+#define LINE_SYNC1 0x5A
 
 // Loop / send pacing (deterministic). 2000 us = 500 Hz. See header timing note.
 const unsigned long SEND_PERIOD_US = 2000;
@@ -139,31 +135,30 @@ const unsigned long SEND_PERIOD_US = 2000;
 enum { LN_RIGHT_BIT = 0, LN_FRONT_BIT = 1, LN_LEFT_BIT = 2, LN_BACK_BIT = 3 };
 
 // ----------------------------- USB debug -----------------------------------
-#define   DEBUG_ENABLE        1      // 1 = print human-readable status on USB Serial
+#define DEBUG_ENABLE 1                       // 1 = print human-readable status on USB Serial
 const unsigned long DEBUG_PERIOD_MS = 200;   // throttle so it never floods/blocks
 
 // ----------------------------- State ---------------------------------------
-int  values[NUM_SENSORS];                    // last raw ADC reads
-bool whiteState[NUM_SENSORS] = { false };     // latched per-channel WHITE flag (hysteresis)
-uint8_t  txSeq = 0;
-elapsedMicros loopTimer;                      // paces the read->decide->send loop
+int           values[NUM_SENSORS];                   // last raw ADC reads
+bool          whiteState[NUM_SENSORS] = { false };   // latched per-channel WHITE flag (hysteresis)
+uint8_t       txSeq = 0;
+elapsedMicros loopTimer;   // paces the read->decide->send loop
 elapsedMillis debugTimer;
-unsigned long lastComputeUs = 0;             // measured read+decide cost (debug only)
+unsigned long lastComputeUs = 0;   // measured read+decide cost (debug only)
 
 // ---------------------------------------------------------------------------
 // Latch one channel WHITE/GREEN with hysteresis, honouring WHITE_ABOVE_THRESHOLD.
 // Returns the new latched state given the raw value and the previous state.
 bool updateSensor(int idx, int v, bool prevWhite) {
 #if WHITE_ABOVE_THRESHOLD
-  const int onLevel  = WHITE_THRESH[idx] + HYST;   // rise ABOVE this -> WHITE
+  const int onLevel = WHITE_THRESH[idx] + HYST;    // rise ABOVE this -> WHITE
   const int offLevel = WHITE_THRESH[idx] - HYST;   // fall BELOW this -> GREEN
-  return prevWhite ? (v >  offLevel)               // stay white until it drops past near edge
+  return prevWhite ? (v > offLevel)                // stay white until it drops past near edge
                    : (v >= onLevel);               // become white only past far edge
 #else
-  const int onLevel  = WHITE_THRESH[idx] - HYST;   // fall BELOW this -> WHITE
+  const int onLevel = WHITE_THRESH[idx] - HYST;    // fall BELOW this -> WHITE
   const int offLevel = WHITE_THRESH[idx] + HYST;   // rise ABOVE this -> GREEN
-  return prevWhite ? (v <  offLevel)
-                   : (v <= onLevel);
+  return prevWhite ? (v < offLevel) : (v <= onLevel);
 #endif
 }
 
@@ -171,49 +166,57 @@ bool updateSensor(int idx, int v, bool prevWhite) {
 void setup() {
 #if DEBUG_ENABLE
   Serial.begin(115200);
-  while (!Serial && millis() < 1500) { /* brief wait for the USB monitor */ }
+  while (!Serial && millis() < 1500) { /* brief wait for the USB monitor */
+  }
 #endif
 
-  LINE_PORT.begin(LINE_BAUD);          // binary link to Main (Serial7, TX7=pin 29)
+  LINE_PORT.begin(LINE_BAUD);   // binary link to Main (Serial7, TX7=pin 29)
 
-  analogReadResolution(ADC_BITS);      // 12-bit, like the raw reader
-  analogReadAveraging(16);             // noise smoothing (baseline). Drop to 4-8
-                                       // if you push the loop well past 500 Hz.
+  analogReadResolution(ADC_BITS);   // 12-bit, like the raw reader
+  analogReadAveraging(16);          // noise smoothing (baseline). Drop to 4-8
+                                    // if you push the loop well past 500 Hz.
 
   pinMode(EMITTER_PIN, OUTPUT);
-  digitalWrite(EMITTER_PIN, HIGH);     // emitters ON
+  digitalWrite(EMITTER_PIN, HIGH);   // emitters ON
 
   loopTimer = 0;
   debugTimer = 0;
 
 #if DEBUG_ENABLE
   Serial.println("line_pcb_detect ready. Per-sensor thresholds + hysteresis, >=2/board.");
-  Serial.print("ADC 0.."); Serial.print(ADC_MAX);
-  Serial.print("  HYST="); Serial.print(HYST);
-  Serial.print("  WHITE_ABOVE_THRESHOLD="); Serial.println(WHITE_ABOVE_THRESHOLD);
+  Serial.print("ADC 0..");
+  Serial.print(ADC_MAX);
+  Serial.print("  HYST=");
+  Serial.print(HYST);
+  Serial.print("  WHITE_ABOVE_THRESHOLD=");
+  Serial.println(WHITE_ABOVE_THRESHOLD);
 #endif
 }
 
 void loop() {
   // ---- deterministic pacing: one read->decide->send per SEND_PERIOD_US ----
   if (loopTimer < SEND_PERIOD_US) return;
-  loopTimer -= SEND_PERIOD_US;         // subtract (not =0) to hold the average rate
+  loopTimer -= SEND_PERIOD_US;   // subtract (not =0) to hold the average rate
 
   elapsedMicros compute;
 
   // ---- 1) read every channel, 2) latch white/green with hysteresis ----
   for (int i = 0; i < NUM_SENSORS; i++) {
-    values[i]     = analogRead(sensorPins[i]);
+    values[i] = analogRead(sensorPins[i]);
     whiteState[i] = updateSensor(i, values[i], whiteState[i]);
   }
 
   // ---- 3) per-board white counts (raw reader's index blocks) ----
   // QTR1 = 0..4, QTR2 = 5..9, QTR3 = 10..14, QTR4 = 15..17 (only 3 channels)
   uint8_t count[4] = { 0, 0, 0, 0 };
-  for (int i = 0;  i <= 4;  i++) if (whiteState[i])  count[0]++;   // QTR1 RIGHT
-  for (int i = 5;  i <= 9;  i++) if (whiteState[i])  count[1]++;   // QTR2 FRONT
-  for (int i = 10; i <= 14; i++) if (whiteState[i])  count[2]++;   // QTR3 LEFT
-  for (int i = 15; i <= 17; i++) if (whiteState[i])  count[3]++;   // QTR4 BACK
+  for (int i = 0; i <= 4; i++)
+    if (whiteState[i]) count[0]++;   // QTR1 RIGHT
+  for (int i = 5; i <= 9; i++)
+    if (whiteState[i]) count[1]++;   // QTR2 FRONT
+  for (int i = 10; i <= 14; i++)
+    if (whiteState[i]) count[2]++;   // QTR3 LEFT
+  for (int i = 15; i <= 17; i++)
+    if (whiteState[i]) count[3]++;   // QTR4 BACK
 
   // ---- per-board "sees line" = >= LINE_MIN_SENSORS white -> bitmask ----
   uint8_t mask = 0;
@@ -232,8 +235,8 @@ void loop() {
   pkt[5] = count[2];
   pkt[6] = count[3];
   pkt[7] = txSeq++;
-  pkt[8] = crc8(&pkt[2], 6);          // CRC over [2..7] = mask + 4 counts + seq
-  LINE_PORT.write(pkt, sizeof(pkt));  // buffered, non-blocking at 500 Hz
+  pkt[8] = crc8(&pkt[2], 6);           // CRC over [2..7] = mask + 4 counts + seq
+  LINE_PORT.write(pkt, sizeof(pkt));   // buffered, non-blocking at 500 Hz
 
   lastComputeUs = compute;
 
@@ -243,26 +246,48 @@ void loop() {
     debugTimer = 0;
     Serial.print("mask=0b");
     for (int b = 3; b >= 0; b--) Serial.print((mask >> b) & 1);
-    Serial.print(" [R="); Serial.print((mask >> LN_RIGHT_BIT) & 1);
-    Serial.print(" F=");  Serial.print((mask >> LN_FRONT_BIT) & 1);
-    Serial.print(" L=");  Serial.print((mask >> LN_LEFT_BIT) & 1);
-    Serial.print(" B=");  Serial.print((mask >> LN_BACK_BIT) & 1);
+    Serial.print(" [R=");
+    Serial.print((mask >> LN_RIGHT_BIT) & 1);
+    Serial.print(" F=");
+    Serial.print((mask >> LN_FRONT_BIT) & 1);
+    Serial.print(" L=");
+    Serial.print((mask >> LN_LEFT_BIT) & 1);
+    Serial.print(" B=");
+    Serial.print((mask >> LN_BACK_BIT) & 1);
     Serial.print("]  cnt R/F/L/B=");
-    Serial.print(count[0]); Serial.print('/');
-    Serial.print(count[1]); Serial.print('/');
-    Serial.print(count[2]); Serial.print('/');
+    Serial.print(count[0]);
+    Serial.print('/');
+    Serial.print(count[1]);
+    Serial.print('/');
+    Serial.print(count[2]);
+    Serial.print('/');
     Serial.print(count[3]);
-    Serial.print("  seq="); Serial.print(pkt[7]);
-    Serial.print("  comp="); Serial.print(lastComputeUs); Serial.print("us");
+    Serial.print("  seq=");
+    Serial.print(pkt[7]);
+    Serial.print("  comp=");
+    Serial.print(lastComputeUs);
+    Serial.print("us");
     // raw values per board, so you can read thresholds straight off the line
     Serial.print("  | Q1:");
-    for (int i = 0;  i <= 4;  i++) { Serial.print(' '); Serial.print(values[i]); }
+    for (int i = 0; i <= 4; i++) {
+      Serial.print(' ');
+      Serial.print(values[i]);
+    }
     Serial.print("  Q2:");
-    for (int i = 5;  i <= 9;  i++) { Serial.print(' '); Serial.print(values[i]); }
+    for (int i = 5; i <= 9; i++) {
+      Serial.print(' ');
+      Serial.print(values[i]);
+    }
     Serial.print("  Q3:");
-    for (int i = 10; i <= 14; i++) { Serial.print(' '); Serial.print(values[i]); }
+    for (int i = 10; i <= 14; i++) {
+      Serial.print(' ');
+      Serial.print(values[i]);
+    }
     Serial.print("  Q4:");
-    for (int i = 15; i <= 17; i++) { Serial.print(' '); Serial.print(values[i]); }
+    for (int i = 15; i <= 17; i++) {
+      Serial.print(' ');
+      Serial.print(values[i]);
+    }
     Serial.println();
   }
 #endif

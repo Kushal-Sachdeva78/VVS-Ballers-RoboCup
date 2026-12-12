@@ -35,7 +35,7 @@ int acceptedAfterOneBitError(const uint8_t *frame, int first, int last, int crcA
   return accepted;
 }
 
-}  // namespace
+}   // namespace
 
 TEST_CASE("crc8: the CRC-8/SMBUS check value") {
   const char *check = "123456789";
@@ -43,9 +43,9 @@ TEST_CASE("crc8: the CRC-8/SMBUS check value") {
 }
 
 TEST_CASE("crc8: short inputs") {
-  CHECK(crcOf({}) == 0x00);  // no bytes: the initial value
+  CHECK(crcOf({}) == 0x00);   // no bytes: the initial value
   CHECK(crcOf({ 0x00 }) == 0x00);
-  CHECK(crcOf({ 0x01 }) == 0x07);  // a single 1 bit gives the polynomial
+  CHECK(crcOf({ 0x01 }) == 0x07);   // a single 1 bit gives the polynomial
   CHECK(crcOf({ 0x80 }) == 0x89);
   CHECK(crcOf({ 0xFF }) == 0xF3);
   CHECK(crcOf({ 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }) == 0xF5);
