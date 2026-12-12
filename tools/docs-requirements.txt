@@ -1,0 +1,5 @@
+# What the documentation site builds with (mkdocs.yml, .github/workflows/docs.yml):
+#   pip install -r tools/docs-requirements.txt
+mkdocs==1.6.1
+mkdocs-material==9.8.2
+pymdown-extensions==13.1.2
