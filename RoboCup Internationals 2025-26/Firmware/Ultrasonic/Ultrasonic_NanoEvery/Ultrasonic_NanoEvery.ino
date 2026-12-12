@@ -28,10 +28,9 @@
 #include "crc8.h"   // crc8(): CRC-8 poly 0x07, identical on both ends of the link
 
 // ---- derived constants -----------------------------------------------------
-static const float MM_PER_US = (331.4f + 0.6f * AMBIENT_TEMP_C) / 1000.0f; // mm/us
+static const float MM_PER_US = (331.4f + 0.6f * AMBIENT_TEMP_C) / 1000.0f;   // mm/us
 // Worst-case wait for one ping = round-trip time at MAX_RANGE + a start margin.
-static const uint32_t ECHO_TIMEOUT_US =
-    (uint32_t)((float)MAX_RANGE_MM * 2.0f / MM_PER_US) + 800UL;
+static const uint32_t ECHO_TIMEOUT_US = (uint32_t)((float)MAX_RANGE_MM * 2.0f / MM_PER_US) + 800UL;
 
 // ---- watchdog availability (4809 WDT; guarded so it never breaks the build) -
 #if ENABLE_WATCHDOG && defined(WDT_PERIOD_1KCLK_gc)
@@ -39,20 +38,20 @@ static const uint32_t ECHO_TIMEOUT_US =
 #endif
 
 // ---- per-sensor state ------------------------------------------------------
-static uint16_t g_dist[NUM_SENSORS];      // last reported distance, mm
-static uint8_t  g_status[NUM_SENSORS];    // ST_OK / ST_OUT_OF_RANGE / ST_HOLD
-static uint16_t g_lastGood[NUM_SENSORS];  // last in-range value (for coasting)
+static uint16_t g_dist[NUM_SENSORS];       // last reported distance, mm
+static uint8_t  g_status[NUM_SENSORS];     // ST_OK / ST_OUT_OF_RANGE / ST_HOLD
+static uint16_t g_lastGood[NUM_SENSORS];   // last in-range value (for coasting)
 static uint8_t  g_holdCnt[NUM_SENSORS];
 static bool     g_haveGood[NUM_SENSORS];
 
-static uint16_t g_hist[NUM_SENSORS][MEDIAN_WINDOW];  // median ring buffer
+static uint16_t g_hist[NUM_SENSORS][MEDIAN_WINDOW];   // median ring buffer
 static uint8_t  g_histIdx[NUM_SENSORS];
 static uint8_t  g_histCnt[NUM_SENSORS];
 
-static float    g_ewma[NUM_SENSORS];
-static bool     g_ewmaInit[NUM_SENSORS];
+static float g_ewma[NUM_SENSORS];
+static bool  g_ewmaInit[NUM_SENSORS];
 
-static uint8_t  g_seq = 0;
+static uint8_t g_seq = 0;
 
 // =============================== watchdog ===================================
 static inline void wdtPet() {
@@ -62,7 +61,7 @@ static inline void wdtPet() {
 }
 static void wdtBegin() {
 #ifdef WDT_ACTIVE
-  while (WDT.STATUS & WDT_SYNCBUSY_bm) { }
+  while (WDT.STATUS & WDT_SYNCBUSY_bm) {}
   _PROTECTED_WRITE(WDT.CTRLA, WDT_PERIOD_1KCLK_gc);   // ~1.0 s timeout
 #endif
 }
@@ -76,36 +75,60 @@ static void pingPair(uint8_t a, uint8_t b, uint32_t &rawA, uint32_t &rawB) {
   digitalWrite(TRIG_PIN[a], LOW);
   digitalWrite(TRIG_PIN[b], LOW);
   delayMicroseconds(3);
-  digitalWrite(TRIG_PIN[a], HIGH);            // 10 us trigger, both ~simultaneously
+  digitalWrite(TRIG_PIN[a], HIGH);   // 10 us trigger, both ~simultaneously
   digitalWrite(TRIG_PIN[b], HIGH);
   delayMicroseconds(10);
   digitalWrite(TRIG_PIN[a], LOW);
   digitalWrite(TRIG_PIN[b], LOW);
 
-  bool roseA = false, roseB = false, doneA = false, doneB = false;
+  bool     roseA = false, roseB = false, doneA = false, doneB = false;
   uint32_t startA = 0, startB = 0;
-  rawA = 0; rawB = 0;
+  rawA = 0;
+  rawB = 0;
 
   const uint32_t t0 = micros();
   while ((!doneA || !doneB) && (uint32_t)(micros() - t0) < ECHO_TIMEOUT_US) {
     const uint32_t now = micros();
     if (!doneA) {
-      if (digitalRead(ea)) { if (!roseA) { roseA = true; startA = now; } }
-      else if (roseA)      { rawA = now - startA; doneA = true; }
+      if (digitalRead(ea)) {
+        if (!roseA) {
+          roseA = true;
+          startA = now;
+        }
+      } else if (roseA) {
+        rawA = now - startA;
+        doneA = true;
+      }
     }
     if (!doneB) {
-      if (digitalRead(eb)) { if (!roseB) { roseB = true; startB = now; } }
-      else if (roseB)      { rawB = now - startB; doneB = true; }
+      if (digitalRead(eb)) {
+        if (!roseB) {
+          roseB = true;
+          startB = now;
+        }
+      } else if (roseB) {
+        rawB = now - startB;
+        doneB = true;
+      }
     }
   }
 }
 
 // echo width (us) -> clamped distance (mm); sets *status.
 static uint16_t rawToMm(uint32_t rawUs, uint8_t *status) {
-  if (rawUs == 0) { *status = ST_OUT_OF_RANGE; return MAX_RANGE_MM; }
+  if (rawUs == 0) {
+    *status = ST_OUT_OF_RANGE;
+    return MAX_RANGE_MM;
+  }
   float mm = (float)rawUs * MM_PER_US * 0.5f;
-  if (mm < (float)MIN_RANGE_MM) { *status = ST_OK; return MIN_RANGE_MM; }
-  if (mm > (float)MAX_RANGE_MM) { *status = ST_OUT_OF_RANGE; return MAX_RANGE_MM; }
+  if (mm < (float)MIN_RANGE_MM) {
+    *status = ST_OK;
+    return MIN_RANGE_MM;
+  }
+  if (mm > (float)MAX_RANGE_MM) {
+    *status = ST_OUT_OF_RANGE;
+    return MAX_RANGE_MM;
+  }
   *status = ST_OK;
   return (uint16_t)(mm + 0.5f);
 }
@@ -113,9 +136,13 @@ static uint16_t rawToMm(uint32_t rawUs, uint8_t *status) {
 static uint16_t medianOf(const uint16_t *buf, uint8_t n) {
   uint16_t t[MEDIAN_WINDOW];
   for (uint8_t i = 0; i < n; i++) t[i] = buf[i];
-  for (uint8_t i = 1; i < n; i++) {              // insertion sort (n <= 5)
-    uint16_t k = t[i]; int8_t j = i - 1;
-    while (j >= 0 && t[j] > k) { t[j + 1] = t[j]; j--; }
+  for (uint8_t i = 1; i < n; i++) {   // insertion sort (n <= 5)
+    uint16_t k = t[i];
+    int8_t   j = i - 1;
+    while (j >= 0 && t[j] > k) {
+      t[j + 1] = t[j];
+      j--;
+    }
     t[j + 1] = k;
   }
   return t[n / 2];
@@ -123,7 +150,7 @@ static uint16_t medianOf(const uint16_t *buf, uint8_t n) {
 
 // Fold one raw echo into sensor i's filtered, coasted output (g_dist/g_status).
 static void updateSensor(uint8_t i, uint32_t rawUs) {
-  uint8_t st;
+  uint8_t  st;
   uint16_t meas = rawToMm(rawUs, &st);
 
   if (st == ST_OK) {
@@ -136,25 +163,27 @@ static void updateSensor(uint8_t i, uint32_t rawUs) {
     if (EWMA_ALPHA >= 0.999f) {
       value = med;
     } else {
-      if (!g_ewmaInit[i]) { g_ewma[i] = med; g_ewmaInit[i] = true; }
-      else g_ewma[i] = EWMA_ALPHA * med + (1.0f - EWMA_ALPHA) * g_ewma[i];
+      if (!g_ewmaInit[i]) {
+        g_ewma[i] = med;
+        g_ewmaInit[i] = true;
+      } else g_ewma[i] = EWMA_ALPHA * med + (1.0f - EWMA_ALPHA) * g_ewma[i];
       value = (uint16_t)(g_ewma[i] + 0.5f);
     }
 
     g_lastGood[i] = value;
     g_haveGood[i] = true;
-    g_holdCnt[i]  = 0;
-    g_status[i]   = ST_OK;
-    g_dist[i]     = value;
+    g_holdCnt[i] = 0;
+    g_status[i] = ST_OK;
+    g_dist[i] = value;
   } else {
     // no echo: coast on the last good value for a few cycles, then report far.
     if (g_haveGood[i] && g_holdCnt[i] < HOLD_CYCLES) {
       g_holdCnt[i]++;
       g_status[i] = ST_HOLD;
-      g_dist[i]   = g_lastGood[i];
+      g_dist[i] = g_lastGood[i];
     } else {
       g_status[i] = ST_OUT_OF_RANGE;
-      g_dist[i]   = MAX_RANGE_MM;
+      g_dist[i] = MAX_RANGE_MM;
     }
   }
 }
@@ -185,16 +214,23 @@ static void debugPrint() {
   static uint16_t frames = 0, hz = 0;
   frames++;
   uint32_t now = millis();
-  if (now - lastT >= 1000) { hz = frames; frames = 0; lastT = now; }
+  if (now - lastT >= 1000) {
+    hz = frames;
+    frames = 0;
+    lastT = now;
+  }
 
   static const char *nm[NUM_SENSORS] = { "F", "R", "B", "L" };
   for (uint8_t i = 0; i < NUM_SENSORS; i++) {
-    Serial.print(nm[i]); Serial.print('=');
+    Serial.print(nm[i]);
+    Serial.print('=');
     Serial.print(g_dist[i]);
     Serial.print(g_status[i] == ST_OK ? ' ' : (g_status[i] == ST_HOLD ? '~' : '*'));
     Serial.print(' ');
   }
-  Serial.print("mm  ~"); Serial.print(hz); Serial.println(" Hz   (* out-of-range, ~ held)");
+  Serial.print("mm  ~");
+  Serial.print(hz);
+  Serial.println(" Hz   (* out-of-range, ~ held)");
 }
 #endif
 
@@ -204,23 +240,23 @@ void setup() {
     pinMode(TRIG_PIN[i], OUTPUT);
     digitalWrite(TRIG_PIN[i], LOW);
     pinMode(ECHO_PIN[i], INPUT);
-    g_dist[i]     = MAX_RANGE_MM;
-    g_status[i]   = ST_OUT_OF_RANGE;
+    g_dist[i] = MAX_RANGE_MM;
+    g_status[i] = ST_OUT_OF_RANGE;
     g_lastGood[i] = MAX_RANGE_MM;
   }
 
-  Serial1.begin(UART_BAUD);          // -> main PCB (D1=TX, D0=RX, connector RX)
+  Serial1.begin(UART_BAUD);   // -> main PCB (D1=TX, D0=RX, connector RX)
 #ifdef DEBUG_USB
-  Serial.begin(DEBUG_USB_BAUD);      // -> USB, debug only
+  Serial.begin(DEBUG_USB_BAUD);   // -> USB, debug only
 #endif
 
-  delay(250);                        // let the HC-SR04 supplies settle
+  delay(250);   // let the HC-SR04 supplies settle
   wdtBegin();
 }
 
 void loop() {
   const uint32_t t = millis();
-  uint32_t raw[NUM_SENSORS] = { 0 };
+  uint32_t       raw[NUM_SENSORS] = { 0 };
 
   // --- phase A: FRONT + BACK ---
   uint32_t ra, rb;
@@ -243,6 +279,6 @@ void loop() {
   debugPrint();
 #endif
 
-  const uint32_t elapsed = millis() - t;     // pace the loop to the period floor
+  const uint32_t elapsed = millis() - t;   // pace the loop to the period floor
   if (elapsed < MEASUREMENT_PERIOD_MS) delay(MEASUREMENT_PERIOD_MS - elapsed);
 }

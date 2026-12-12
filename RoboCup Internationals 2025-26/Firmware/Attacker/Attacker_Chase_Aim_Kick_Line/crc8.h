@@ -22,10 +22,9 @@ static uint8_t crc8(const uint8_t *d, uint8_t n) {
   uint8_t c = 0x00;
   while (n--) {
     c ^= *d++;
-    for (uint8_t b = 0; b < 8; b++)
-      c = (c & 0x80) ? (uint8_t)((c << 1) ^ 0x07) : (uint8_t)(c << 1);
+    for (uint8_t b = 0; b < 8; b++) c = (c & 0x80) ? (uint8_t)((c << 1) ^ 0x07) : (uint8_t)(c << 1);
   }
   return c;
 }
 
-#endif // CRC8_H
+#endif   // CRC8_H

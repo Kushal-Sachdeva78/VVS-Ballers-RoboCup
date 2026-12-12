@@ -1,0 +1,42 @@
+# Code style for the firmware (the Arduino sketches and their .cpp and .h files)
+# and for tests/, written for clang-format 14 (the version the Arduino IDE 2
+# ships). It follows the way the code was written by hand: 2-space indent,
+# braces on the same line, short functions, ifs, loops and case labels kept on
+# one line, aligned declarations, macros and trailing comments, and each file's
+# own pointer style (int *p or int* p).
+#
+#   python tools/lint_firmware.py format           # format every firmware file
+#   python tools/lint_firmware.py format --check   # change nothing; fail on a difference
+#
+# Formatting changes only layout: the include order, the comments and the string
+# literals are left as written (SortIncludes, ReflowComments and
+# BreakStringLiterals are off), and every .hex builds byte-identical before and
+# after. A few blocks of #defines whose comments run on over several lines are
+# fenced with "// clang-format off" and "// clang-format on": clang-format 14
+# would turn those comment lines into backslash continuations of the macro.
+Language: Cpp
+BasedOnStyle: LLVM
+IndentWidth: 2
+ColumnLimit: 120
+BreakBeforeBraces: Attach
+AllowShortFunctionsOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+AllowShortLoopsOnASingleLine: true
+AllowShortBlocksOnASingleLine: Always
+AllowShortCaseLabelsOnASingleLine: true
+AllowShortEnumsOnASingleLine: true
+IndentCaseLabels: true
+IndentPPDirectives: BeforeHash
+AccessModifierOffset: -2
+AlignConsecutiveMacros: Consecutive
+AlignConsecutiveDeclarations: Consecutive
+AlignTrailingComments: true
+SpacesBeforeTrailingComments: 3
+DerivePointerAlignment: true
+PointerAlignment: Right
+Cpp11BracedListStyle: false
+MaxEmptyLinesToKeep: 2
+FixNamespaceComments: false
+SortIncludes: Never
+ReflowComments: false
+BreakStringLiterals: false
