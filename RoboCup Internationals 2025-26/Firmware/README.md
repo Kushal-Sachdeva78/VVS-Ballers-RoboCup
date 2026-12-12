@@ -8,7 +8,7 @@ See [`../Docs/HOW_IT_WORKS.md`](../Docs/HOW_IT_WORKS.md) for the full explanatio
 each subsystem and the inter-board protocols.
 
 **ran at Incheon 2026** marks the sketch a board ran at RoboCup 2026 in Incheon.
-**tool** marks bench and calibration helpers that are not part of a match build.
+**tool** marks bench and calibration helpers, and the two role sketches that `RobotMain` is built from.
 
 | Board | Folder | Status | What it does |
 |---|---|---|---|
@@ -17,14 +17,14 @@ each subsystem and the inter-board protocols.
 | Line ring (Teensy 4.1) | `Line_Sensor/Line_PCB_Detect` | **ran at Incheon 2026** | per-sensor thresholds + hysteresis |
 | Line ring | `Line_Sensor/Line_PCB_Raw_Reader` | tool | raw ADC streamer for calibration |
 | Motor-current limiter (Nano Every) | `Motor_Current/Motor_Current_Limit_1A` | **ran at Incheon 2026** | coasts a motor (DRVOFF high) whenever its current is above ~1 A, per motor |
-| Main (Teensy 4.1) | `Attacker/Attacker_Chase_Aim_Kick_Line` | current attacker | IR chase + fused line/ultrasonic boundary escape + camera aim + kick |
-| Main (Teensy 4.1) | `Defender/Defender_Full` | current keeper | line-primary box keeper + ultrasonic + state machine |
-| Main (Teensy 4.1) + nRF24L01+ | `RobotMain` | combined build | one flash that runs attacker OR defender live via RobotLink ([`RobotMain/README.md`](RobotMain/README.md)) |
+| Main (Teensy 4.1) | `Attacker/Attacker_Chase_Aim_Kick_Line` | tool | source of `RobotMain`'s attacker role, and runs on its own for bench tests: IR chase + fused line/ultrasonic boundary escape + camera aim + kick |
+| Main (Teensy 4.1) | `Defender/Defender_Full` | tool | source of `RobotMain`'s keeper role, and runs on its own for bench tests: line-primary box keeper + ultrasonic + state machine |
+| Main (Teensy 4.1) + nRF24L01+ | `RobotMain` | **ran at Incheon 2026** | one flash that runs attacker OR defender live via RobotLink ([`RobotMain/README.md`](RobotMain/README.md)) |
 | Main (Teensy 4.1) + nRF24L01+ | `Comms/RobotLink` | module | inter-robot 2.4 GHz role switching, used by `RobotMain` ([`Comms/README.md`](Comms/README.md)) |
 | Main (Teensy 4.1) | `Comms/RoleDispatch_Example` | example | scaffold showing where RobotLink hooks into `setup()`/`loop()` |
 | Main (Teensy 4.1) | `Ultrasonic/Ultrasonic_Receiver_MainBoard` | tool | reference parser for the ultrasonic frame |
-| Ultrasonic (Nano Every) | `Ultrasonic/Ultrasonic_NanoEvery` | board firmware | 4× HC-SR04, opposite-pair pinging |
-| Camera (OpenMV H7) | `Camera/Goal_Cam.py` | match build | goal / keeper / open-corner vision |
+| Ultrasonic (Nano Every) | `Ultrasonic/Ultrasonic_NanoEvery` | **ran at Incheon 2026** | 4× HC-SR04, opposite-pair pinging |
+| Camera (OpenMV H7) | `Camera/Goal_Cam.py` | **ran at Incheon 2026** | goal / keeper / open-corner vision |
 | Camera (OpenMV H7) | `Camera/Goal_Cam_Ball.py` | tool | same frame + orange-ball overlay, for tuning |
 
 Earlier and alternative versions live in [`../Legacy/Firmware`](../Legacy/Firmware):
@@ -47,9 +47,8 @@ before calibration, is now the `USE_CALIBRATION 0` setting of `Code2_Calibrated`
 
 Every Teensy 4.1 and Nano Every sketch in this folder and in
 [`../Legacy/Firmware`](../Legacy/Firmware) compiles with these versions and the
-board settings above. They are the versions every sketch was compiled with in
-December 2026, not a record of what was installed on the laptop that flashed the
-robots for Incheon.
+board settings above. The build check below pins them, so every sketch is known to
+build with exactly these versions.
 
 | Tool or library | Version |
 |---|---|
