@@ -6,7 +6,7 @@
 
 <p align="center">
   Our robots for RoboCupJunior Soccer, season by season: from LEGO EV3 robots to the
-  two robots we designed and built around the Teensy 4.1, which placed 9th at
+  two robots we designed and built around the Teensy 4.1, which finished in the top 10 at
   RoboCup 2026 in Incheon.<br>
   Firmware (C++) · multi-board electronics (KiCad) · mechanical design (Fusion 360).<br>
   For RoboCupJunior teams building their own robots.
@@ -32,7 +32,7 @@ git clone https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup
 
 | Season | Competition | Result |
 |---|---|---|
-| 2025-26 | RoboCup 2026, Incheon, South Korea (international), Soccer Infrared league | **9th place** (top 10) |
+| 2025-26 | RoboCup 2026, Incheon, South Korea (international), Soccer Infrared league | **Top 10** (9th place) |
 | 2025-26 | Nationals, India | **1st place** |
 | 2025-26 | Regionals, India | Best Innovation Award |
 | 2024-25 | RoboCup 2025, Salvador, Brazil (international) | Top 20 |
@@ -48,8 +48,12 @@ team of two. The trophy and finals footage from the 2025-26 Nationals are in the
 ## Press and media
 
 - [Two Students, Two Self-Built Robots, And A 9th-Place Finish At The Robot "World Cup"](https://www.republicworld.com/sports/two-students-two-self-built-robots-and-a-ninth-place-finish-at-the-robot-world-cup-2026-07-14-132303) (Republic World, July 2026)
-- The Times of India, Delhi Times, 26 July 2026
+- "Indian students secure a top-10 finish at RoboCup" (The Times of India, Delhi Times, 26 July 2026, page 9)
 - [Team Instagram](https://www.instagram.com/vvs_ballers) - Robot builds, competition footage, and event coverage
+
+<p align="center">
+  <img src="RoboCup%20Internationals%202025-26/Docs/Images/Press/Delhi_Times_2026-07-26.webp" alt="Delhi Times, 26 July 2026, page 9: Indian students secure a top-10 finish at RoboCup" width="480">
+</p>
 
 ---
 
@@ -86,8 +90,11 @@ team of two. The trophy and finals footage from the 2025-26 Nationals are in the
   with our own IR ring board, and still in testing. The defender was an EV3 hybrid:
   the EV3 brick ran DC motors, with a HiTechnic IR seeker and compass, faster colour
   sensors, and an Arduino Nano kicker (a relay-driven solenoid fired by an ultrasonic
-  capture sensor). We kept the defender on the EV3 because of its four motor ports and
-  its line rejection, and because our IR board was still in testing.
+  capture sensor). The EV3 brick has only four motor ports and its own colour sensors
+  were slow to catch the line, hence the Nano kicker and the faster colour sensors; the
+  defender stayed on the EV3 because our IR board was still in testing. The attacker's
+  IR-ring code from Nationals is in
+  [`RoboCup Nationals 2025-26/Code/Nationals_IR_Code`](RoboCup%20Nationals%202025-26/Code/Nationals_IR_Code).
 
 ---
 
@@ -197,9 +204,9 @@ kinds of work in this repository:
 | **Firmware and software:** the Arduino sketches (`.ino`, `.cpp`, `.h`), the OpenMV scripts (`.py`), the EV3 programs and the scripts in `tools/` | MIT | [`LICENSE`](LICENSE) |
 | **Hardware:** the KiCad projects, Gerbers, drill files and fabrication zips, the wiring PDFs, and the Fusion 360, STEP, STL and 3MF files | CERN-OHL-S-2.0 | [`LICENSE-HARDWARE`](LICENSE-HARDWARE) |
 | **Documentation:** the READMEs and other Markdown files, the Team Description Papers, posters, diagrams, slide deck and BOM, and the photos and videos | CC BY 4.0 | [`LICENSE-DOCS`](LICENSE-DOCS) |
-| **Not covered: third-party part models.** The Pololu 20D gearmotor and gearmotor-bracket models in `Legacy/CAD/Old_Models/Motor_Bracket` (`.step` and `.stl`), and the part models inside the board STEP exports and fabrication zips in `PCB/`: Teensy 4.1, BNO055 breakout (`2472`), Pololu DRV8263H carrier, Pololu QTR-MD-05x, `CW-019`, `modul_v3`, `RF1-1A-DC-2-R-1`, HC-SR04 and Arduino Nano Every (`ABX00028`) | Their owners' terms | - |
+| **Not covered: third-party part models.** The Pololu 20D gearmotor and gearmotor-bracket models in `Legacy/CAD/Old_Models/Motor_Bracket` (`.step` and `.stl`), and the part models inside the board STEP exports and fabrication zips in `PCB/`: Teensy 4.1, BNO055 breakout (`2472`), Pololu DRV8263H carrier, Pololu QTR-MD-05x, `CW-019`, `modul_v3`, `RF1-1A-DC-2-R-1`, HC-SR04 and Arduino Nano Every (`ABX00028`). The newspaper clipping in `Docs/Images/Press` is © The Times of India | Their owners' terms | - |
 
 You're welcome to learn from and build on this work. When you share it, credit
-"VVS Ballers (Kushal Sachdeva, Darsh Goel)" and link to this repository. Until
-December 2026 the whole repository was released under the MIT License, and copies
-taken before then keep that licence.
+"VVS Ballers (Kushal Sachdeva, Darsh Goel)" and link to this repository. Earlier
+versions of the repository were released under the MIT License, and copies taken
+from them keep that licence.
