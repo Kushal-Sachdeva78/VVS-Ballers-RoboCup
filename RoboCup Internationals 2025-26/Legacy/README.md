@@ -23,7 +23,7 @@ actually runs and uses today.
   ring and no state machine. A dependable fallback; superseded by `Defender_Full`,
   which uses the line ring as the primary box reference.
 
-### Sketches that did not run at RoboCup 2026 (moved here in December 2026)
+### Sketches that did not run at RoboCup 2026
 - **`Code2_Refined`** (the IR ring sketch with default, uncalibrated baselines and
   gains) is no longer kept here: it is merged into
   `Firmware/IR_Ball_Sensor/Code2_Calibrated`, the sketch that ran at Incheon, as the
