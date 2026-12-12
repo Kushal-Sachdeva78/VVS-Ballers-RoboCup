@@ -73,7 +73,7 @@
 //      count : per-board white-channel count (diagnostics only).
 //      seq   : uint8 packet counter (gaps => dropped packets).
 //      crc8  : poly 0x07, init 0x00, over the 6 payload bytes [2..7] - the SAME
-//              algorithm as the ultrasonic link, so us_crc8() is reused as-is.
+//              algorithm as the ultrasonic link, so crc8() is reused as-is.
 //
 //  The keeper uses the FRONT flag (up-field box line) and RIGHT/LEFT flags (side
 //  lines) as hard edge limits; the back ultrasonic gives the continuous standoff.
