@@ -200,8 +200,8 @@ the error stays near 4-5° across the whole range.
 - **What we changed:** with our mentor's help, a separate Nano Every now cuts any motor above about 1 A, a bulk
   capacitor stopped the ultrasonic resets, and smoothing plus camera fusion fixed the IR ring at short range.
 - **Next version:** wire the referee module's GO signal into `refereeGo()` so role switching resumes cleanly after a
-  stoppage, move the current limiting onto the main board, and correct the Power board's `24V_Out1` label in a
-  Rev B.
+  stoppage, move the current limiting onto the main board, and correct the Power board's `24V_Out1` label in its
+  next revision.
 
 ## Team
 
