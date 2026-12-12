@@ -463,7 +463,7 @@
 				(xyz -0 -180 -0)
 			)
 		)
-		(model "C:/Users/kusha/OneDrive/Documents/KiCad Symbols and Footprints/qtr-qtrx-models/qtr-md-05x.step"
+		(model "${KIPRJMOD}/../3d-models/qtr-md-05x.step"
 			(offset
 				(xyz -1.25 -27.4 -4)
 			)
@@ -793,7 +793,7 @@
 				(xyz -0 180 -0)
 			)
 		)
-		(model "C:/Users/kusha/OneDrive/Documents/KiCad Symbols and Footprints/qtr-qtrx-models/qtr-md-05x.step"
+		(model "${KIPRJMOD}/../3d-models/qtr-md-05x.step"
 			(offset
 				(xyz -1.25 -27.4 -4)
 			)
@@ -2454,7 +2454,7 @@
 			(uuid "1239d4e6-7fc8-4e8c-98a6-0af9e41134c3")
 		)
 		(embedded_fonts no)
-		(model "${X}/Teensy 4.1--3DModel-STEP-269445.STEP"
+		(model "${KIPRJMOD}/../3d-models/Teensy 4.1--3DModel-STEP-269445.STEP"
 			(offset
 				(xyz 24 7.5 1)
 			)
@@ -4483,7 +4483,7 @@
 				(xyz -0 180 -0)
 			)
 		)
-		(model "C:/Users/kusha/OneDrive/Documents/KiCad Symbols and Footprints/qtr-qtrx-models/qtr-md-05x.step"
+		(model "${KIPRJMOD}/../3d-models/qtr-md-05x.step"
 			(offset
 				(xyz -1.25 -27.4 -4)
 			)
@@ -4978,7 +4978,7 @@
 				(xyz -0 -180 -0)
 			)
 		)
-		(model "C:/Users/kusha/OneDrive/Documents/KiCad Symbols and Footprints/qtr-qtrx-models/qtr-md-05x.step"
+		(model "${KIPRJMOD}/../3d-models/qtr-md-05x.step"
 			(offset
 				(xyz -1.25 -27.4 -4)
 			)

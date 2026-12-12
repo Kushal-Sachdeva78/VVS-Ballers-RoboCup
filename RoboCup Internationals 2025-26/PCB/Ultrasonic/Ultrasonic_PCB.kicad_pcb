@@ -552,7 +552,7 @@
 			(uuid "ec4d8f66-6310-465c-869f-c2e4119ca279")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/kusha/OneDrive/Documents/KiCad Symbols and Footprints/HC-SR04/HC-SR04.step"
+		(model "${KIPRJMOD}/../3d-models/HC-SR04.step"
 			(offset
 				(xyz 0 -10 0)
 			)
@@ -1004,7 +1004,7 @@
 			(uuid "84be79c1-a144-4d15-8499-90456a40766b")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/kusha/OneDrive/Documents/KiCad Symbols and Footprints/HC-SR04/HC-SR04.step"
+		(model "${KIPRJMOD}/../3d-models/HC-SR04.step"
 			(offset
 				(xyz 0 -10 0)
 			)
@@ -1456,7 +1456,7 @@
 			(uuid "3a58f5de-cb69-45b0-83c0-250a10b6a98e")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/kusha/OneDrive/Documents/KiCad Symbols and Footprints/HC-SR04/HC-SR04.step"
+		(model "${KIPRJMOD}/../3d-models/HC-SR04.step"
 			(offset
 				(xyz 0 -10 0)
 			)
@@ -2196,7 +2196,7 @@
 			(uuid "8eb95cad-741f-47d0-b84e-bee461f605e4")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/kusha/OneDrive/Documents/KiCad Symbols and Footprints/ABX00028/ABX00028.step"
+		(model "${KIPRJMOD}/../3d-models/ABX00028.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2901,7 +2901,7 @@
 			(uuid "546aff53-0751-4e08-9d0f-906a9467f34c")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/kusha/OneDrive/Documents/KiCad Symbols and Footprints/HC-SR04/HC-SR04.step"
+		(model "${KIPRJMOD}/../3d-models/HC-SR04.step"
 			(offset
 				(xyz 0 -10 0)
 			)
