@@ -8,7 +8,8 @@ static const uint8_t ADDR0[6] = RF_ADDR_0;
 static const uint8_t ADDR1[6] = RF_ADDR_1;
 
 // House CRC-8: poly 0x07, init 0x00, no reflection, no final XOR - byte-identical
-// to the main board's us_crc8() so encoder and decoder stay symmetric.
+// to the main board's crc8() (Firmware/Shared/crc8.h) so encoder and decoder
+// stay symmetric.
 uint8_t RobotLinkClass::crc8(const uint8_t* d, uint8_t n) {
   uint8_t c = 0x00;
   while (n--) {

@@ -1,6 +1,7 @@
 // ============================================================================
 //  AttackerRole.cpp  -  GENERATED for the combined build (Firmware/RobotMain).
-//  CANONICAL SOURCE: Firmware/Attacker/Attacker_Chase_Aim_Kick_Line (unchanged).
+//  CANONICAL SOURCE: Firmware/Attacker/Attacker_Chase_Aim_Kick_Line (unchanged);
+//  the headers in its folder are inlined where the sketch includes them.
 //  The body is wrapped in an anonymous namespace so it links alongside the
 //  defender in one firmware; it exposes attackerSetup()/Loop()/SafeStop().
 //  Edit the canonical sketch and re-generate; do not hand-edit this copy.
@@ -64,6 +65,80 @@ namespace {
   ============================================================================
 */
 
+// ---- inlined from Attacker_Chase_Aim_Kick_Line/directions.h ----
+// ============================================================================
+//  directions.h  -  the attacker's direction conventions: the drive sectors,
+//  the ultrasonic side indices and the line-ring mask bits, in one place so
+//  that the sketch and the host tests (tests/test_boundary.cpp) use the same
+//  values.
+// ============================================================================
+#ifndef DIRECTIONS_H
+#define DIRECTIONS_H
+
+// Drive sectors: the rows of moveSign[sector][motor] in the sketch.
+enum Sector { S_FWD = 0, S_RIGHT = 1, S_LEFT = 2, S_BACK = 3, S_NONE = 4 };
+
+// Ultrasonic side index into us.mm[] and us.status[]: this robot's real
+// orientation B,L,F,R. The ultrasonic board sends its sensors in its own order
+// F,R,B,L and is mounted turned 180 degrees.
+enum { US_BACK = 0, US_LEFT = 1, US_FRONT = 2, US_RIGHT = 3 };
+
+// QTR board -> robot direction (CONFIRMED). Bit positions MUST match the encoder.
+enum { LN_RIGHT_BIT = 0, LN_FRONT_BIT = 1, LN_LEFT_BIT = 2, LN_BACK_BIT = 3 };
+
+#endif // DIRECTIONS_H
+// ---- inlined from Attacker_Chase_Aim_Kick_Line/crc8.h ----
+// ============================================================================
+//  crc8.h  -  the CRC-8 that guards the wired links between the boards.
+//
+//  Polynomial 0x07, initial value 0x00, no reflection, no final XOR: the
+//  parameters catalogued as CRC-8/SMBUS, whose check value (the CRC of the
+//  ASCII bytes "123456789") is 0xF4. The ultrasonic and line boards append it
+//  to every frame they send, Goal_Cam.py does the same in Python for the camera
+//  frame, and the main board recomputes it over the same bytes and drops any
+//  frame whose CRC does not match.
+//
+//  Master copy: Firmware/Shared/crc8.h. A sketch can only include files from
+//  its own folder, so every sketch that sends or checks a frame carries an
+//  identical copy. Edit the master, then run  python tools/sync_robotmain.py ;
+//  its --check (part of the firmware build check) fails if a copy differs.
+//  tests/test_crc8.cpp checks the function against known answers on a PC.
+// ============================================================================
+#ifndef CRC8_H
+#define CRC8_H
+
+static uint8_t crc8(const uint8_t *d, uint8_t n) {
+  uint8_t c = 0x00;
+  while (n--) {
+    c ^= *d++;
+    for (uint8_t b = 0; b < 8; b++)
+      c = (c & 0x80) ? (uint8_t)((c << 1) ^ 0x07) : (uint8_t)(c << 1);
+  }
+  return c;
+}
+
+#endif // CRC8_H
+// ---- inlined from Attacker_Chase_Aim_Kick_Line/wrap180.h ----
+// ============================================================================
+//  wrap180.h  -  fold an angle in degrees into the range -180 .. +180.
+//
+//  The heading PID's error is wrap180(heading - setpoint), so the robot always
+//  turns the short way round; the attacker also uses it to aim at the open
+//  corner and to compare the camera's and the IR ring's ball bearings. Whole
+//  turns of 360 degrees are added or taken away until the angle is in range;
+//  +180 and -180 themselves are left as they are.
+//
+//  wrap180() is an ordinary function, not an inline one, as it was in the
+//  sketches, so a program includes this file in one source file only.
+//  Master copy: Firmware/Shared/wrap180.h; the copies beside the sketches are
+//  kept identical as described in crc8.h. tests/test_wrap180.cpp checks it.
+// ============================================================================
+#ifndef WRAP180_H
+#define WRAP180_H
+
+float wrap180(float a){ while (a > 180) a -= 360; while (a < -180) a += 360; return a; }
+
+#endif // WRAP180_H
 
 // ----------------------------- Motor pins -----------------------------------
 const int SLEEP_PIN = 6;
@@ -79,8 +154,7 @@ const int turnSign[4] = { -1, +1, -1, +1 };
 // Motor command sign for each [sector][motor 1..4], multiplied by drive speed.
 //   FORWARD : all negative   BACK : opposite   LEFT : (-+ + -)   RIGHT : opp LEFT
 //  If left/right spin instead of strafing, swap to the STRAFE_FIX block below.
-enum Sector { S_FWD = 0, S_RIGHT = 1, S_LEFT = 2, S_BACK = 3, S_NONE = 4 };
-
+//  The rows are the drive sectors S_FWD .. S_BACK (enum Sector, directions.h).
 const int moveSign[4][4] = {
   /* S_FWD   */ { -1, -1, -1, -1 },
   /* S_RIGHT */ { +1, -1, -1, +1 },   // opposite of LEFT
@@ -145,9 +219,7 @@ const int   AVOID_SPEED   = 250;   // wheel speed while fleeing a boundary/obsta
 #define     IR_DIR_INVERT 0        // set 1 if a ball on the RIGHT reads NEGATIVE
 
 // ---- FUSED BOUNDARY ESCAPE distance (replaces the old US_AVOID_MM = 200) ----
-// A side counts as the FIELD BOUNDARY only when its ultrasonic is under this AND
-// that board's QTR sees the white line (see boundaryEscapeSector below).
-const uint16_t BOUNDARY_MM = 300;
+// BOUNDARY_MM is in boundary.h, beside boundaryEscapeSector(), which uses it.
 
 float       Kp = 6.0, Ki = 0.0, Kd = 0.5;
 const float MAX_CORRECTION = 200;
@@ -166,10 +238,7 @@ const int CAPTURE_ECHO = 21;
 const int SOLENOID_PIN = 22;
 
 #define   CAPTURE_BALL_MM   45       // ball "captured" when closer than this (4.5 cm)
-#define   KICK_MS           500      // solenoid energised time per kick
-#define   KICK_COOLDOWN_MS  1500     // forced gap AFTER a kick before the next
-#define   CONFIRM_SAMPLES   2        // consecutive in-range pings before firing
-#define   KICK_MAX_ON_MS    600      // HARD safety: coil may NEVER be on longer than this
+// KICK_MS, KICK_COOLDOWN_MS, CONFIRM_SAMPLES and KICK_MAX_ON_MS are in kicker.h.
 
 const unsigned long CAPTURE_PING_MS         = 60;    // re-ping at ~17 Hz (HC-SR04 wants >= 60 ms)
 const unsigned int  CAPTURE_ECHO_TIMEOUT_US = 12000; // matches the working standalone test
@@ -189,8 +258,8 @@ const unsigned int  CAPTURE_ECHO_TIMEOUT_US = 12000; // matches the working stan
 Adafruit_BNO055 bno = Adafruit_BNO055(55, 0x28, &Wire2);
 
 // ============================================================================
-//  ULTRASONIC RECEIVER  -  US_PORT = Serial3; side index enum is this robot's
-//  real orientation B,L,F,R.
+//  ULTRASONIC RECEIVER  -  US_PORT = Serial3; the side index enum (US_BACK ..
+//  US_RIGHT, in directions.h) is this robot's real orientation B,L,F,R.
 // ============================================================================
 #define US_SYNC0 0xAA
 #define US_SYNC1 0x55
@@ -198,7 +267,6 @@ Adafruit_BNO055 bno = Adafruit_BNO055(55, 0x28, &Wire2);
 #define US_BAUD  115200
 #define US_STALE_MS 200
 
-enum { US_BACK = 0, US_LEFT = 1, US_FRONT = 2, US_RIGHT = 3 };
 enum { US_ST_OK = 0, US_ST_OUT_OF_RANGE, US_ST_HOLD };
 
 struct UltrasonicData {
@@ -208,16 +276,6 @@ struct UltrasonicData {
   uint32_t lastUpdateMs;
 };
 UltrasonicData us = {{2600,2600,2600,2600},{1,1,1,1},0,0};
-
-static uint8_t us_crc8(const uint8_t *d, uint8_t n) {
-  uint8_t c = 0x00;
-  while (n--) {
-    c ^= *d++;
-    for (uint8_t b = 0; b < 8; b++)
-      c = (c & 0x80) ? (uint8_t)((c << 1) ^ 0x07) : (uint8_t)(c << 1);
-  }
-  return c;
-}
 
 bool ultrasonicPoll(Stream &port) {
   static uint8_t buf[13];
@@ -232,7 +290,7 @@ bool ultrasonicPoll(Stream &port) {
       buf[idx++] = b;
       if (idx >= 13) {
         idx = 0;
-        if (us_crc8(&buf[2], 10) == buf[12]) {
+        if (crc8(&buf[2], 10) == buf[12]) {
           for (uint8_t i = 0; i < 4; i++)
             us.mm[i] = (uint16_t)buf[2 + 2 * i] | ((uint16_t)buf[3 + 2 * i] << 8);
           for (uint8_t i = 0; i < 4; i++)
@@ -252,7 +310,7 @@ bool ultrasonicStale() { return (millis() - us.lastUpdateMs) > US_STALE_MS; }
 
 // ============================================================================
 //  LINE PCB RECEIVER  -  Line Teensy on Serial8 (RX8 = pin 34 <- Line TX7/pin 29).
-//  Parsed non-blocking like ultrasonicPoll. CRC-8 reuses us_crc8() (poly 0x07,
+//  Parsed non-blocking like ultrasonicPoll. CRC-8 reuses crc8() (poly 0x07,
 //  init 0x00) so the Line encoder and this decoder stay symmetric. Frame layout:
 //    [0]=0xA5 [1]=0x5A [2]=mask [3..6]=count[0..3] [7]=seq [8]=crc8 over [2..7]
 //  mask bits (board order, MUST match the encoder):
@@ -265,9 +323,8 @@ bool ultrasonicStale() { return (millis() - us.lastUpdateMs) > US_STALE_MS; }
 #define LINE_PORT  Serial8
 #define LINE_BAUD  115200
 #define LINE_STALE_MS 200
-
-// QTR board -> robot direction (CONFIRMED). Bit positions MUST match the encoder.
-enum { LN_RIGHT_BIT = 0, LN_FRONT_BIT = 1, LN_LEFT_BIT = 2, LN_BACK_BIT = 3 };
+// The QTR board -> robot direction mask bits (LN_RIGHT_BIT .. LN_BACK_BIT) are
+// in directions.h.
 
 struct LineData {
   uint8_t  mask;        // bitmask of boards currently seeing the line
@@ -290,7 +347,7 @@ bool linePoll(Stream &port) {
       buf[idx++] = b;
       if (idx >= 9) {
         idx = 0;
-        if (us_crc8(&buf[2], 6) == buf[8]) {       // SAME crc8 as the ultrasonic link
+        if (crc8(&buf[2], 6) == buf[8]) {       // SAME crc8 as the ultrasonic link
           line.mask     = buf[2];
           line.count[0] = buf[3];
           line.count[1] = buf[4];
@@ -357,7 +414,7 @@ bool camPoll(Stream &port) {
       buf[idx++] = b;
       if (idx >= 11) {
         idx = 0;
-        if (us_crc8(&buf[2], 8) == buf[10]) {   // CRC-8 (poly 0x07) over the 8 payload bytes
+        if (crc8(&buf[2], 8) == buf[10]) {   // CRC-8 (poly 0x07) over the 8 payload bytes
           cam.attackGoalSeen = (buf[2] & 0x01) != 0;
           cam.ownGoalSeen    = (buf[2] & 0x02) != 0;
           cam.keeperSeen     = (buf[2] & 0x04) != 0;
@@ -450,7 +507,6 @@ void driveSector(Sector s, int speed, float correction) {
   setMotor(M4_EN, M4_DIR, (int)w[3]);
 }
 
-float wrap180(float a){ while (a > 180) a -= 360; while (a < -180) a += 360; return a; }
 float readHeading(){ return bno.getVector(Adafruit_BNO055::VECTOR_EULER).x(); }
 
 // IR parser - UNCHANGED. 'a' ends direction, 'b' ends frame; 500 = no ball.
@@ -482,15 +538,36 @@ Sector classify(float dir) {
 }
 
 // ============================================================================
-//  FUSED FIELD-BOUNDARY ESCAPE  (replaces the old US-only avoidanceSector).
+//  FUSED FIELD-BOUNDARY ESCAPE: boundaryEscapeSector() and BOUNDARY_MM are in
+//  boundary.h, included here because the decision reads the ultrasonic and
+//  line state above.
+// ============================================================================
+// ---- inlined from Attacker_Chase_Aim_Kick_Line/boundary.h ----
+// ============================================================================
+//  boundary.h  -  FUSED FIELD-BOUNDARY ESCAPE  (replaces the old US-only
+//  avoidanceSector).
 //  A side is a BOUNDARY only when BOTH agree on it: that side's ultrasonic is
 //  under BOUNDARY_MM AND that board's QTR sees the white line. Flee AWAY from it.
 //  If more than one side qualifies, flee the CLOSEST (smallest US distance),
-//  reusing the old "worst side" idea but only among line-confirmed sides.
+//  reusing the old "worst side" idea but only among line-confirmed sides; on a
+//  tie the side checked first (front, right, left, back) wins.
 //  Returns S_NONE if EITHER link is stale -- never act on data we cannot trust.
 //  The CALLER debounces this over AVOID_CONFIRM passes.
-//  Side mapping: US enum is B,L,F,R ; line flags are R,F,L,B.
+//  Side mapping: US enum is B,L,F,R ; line flags are R,F,L,B (directions.h).
+//
+//  boundaryEscapeSector() reads the link state the sketch keeps: us.mm[], the
+//  line flags lineFront() .. lineBack(), and the freshness checks
+//  ultrasonicStale() and lineStale(). The sketch includes this file after them;
+//  tests/test_boundary.cpp includes it after stand-ins for them, so the host
+//  tests run this exact code.
 // ============================================================================
+#ifndef BOUNDARY_H
+#define BOUNDARY_H
+
+// A side counts as the FIELD BOUNDARY only when its ultrasonic is under this
+// AND that board's QTR sees the white line (replaces the old US_AVOID_MM = 200).
+const uint16_t BOUNDARY_MM = 300;
+
 Sector boundaryEscapeSector() {
   if (ultrasonicStale() || lineStale()) return S_NONE;   // both links must be fresh
 
@@ -510,6 +587,8 @@ Sector boundaryEscapeSector() {
     default:       return S_NONE;     // no side has BOTH US-near AND line
   }
 }
+
+#endif // BOUNDARY_H
 
 // ---- OPTIONAL robot/obstacle dodge fallback (DEFAULT OFF) -------------------
 // DEFAULT build (flag 0) has no path that flees on ultrasonic alone. Set this to
@@ -575,6 +654,33 @@ bool goalAimReady() {
 #endif
 }
 
+// Non-blocking kicker: updateKicker() and its timing are in kicker.h, included
+// here because it uses the kicker state, solenoidOn()/solenoidOff() and
+// goalAimReady() above.
+// ---- inlined from Attacker_Chase_Aim_Kick_Line/kicker.h ----
+// ============================================================================
+//  kicker.h  -  the attacker's kicker: its timing and its state machine.
+//
+//  After CONFIRM_SAMPLES consecutive in-range pings the ball is CAPTURED;
+//  updateKicker() then fires the solenoid for KICK_MS (gated by the aim, see
+//  REQUIRE_GOAL_TO_KICK and goalAimReady() in the sketch) and rests it for
+//  KICK_COOLDOWN_MS: K_IDLE -> K_KICKING -> K_COOLDOWN. A hard KICK_MAX_ON_MS
+//  guard above the state machine force-releases the coil no matter what.
+//
+//  updateKicker() uses the sketch's kicker state (g_kick, g_kickTs,
+//  g_solenoidOn, g_solenoidOnTs, g_captureHits) and its solenoidOn(),
+//  solenoidOff() and goalAimReady(); the sketch includes this file after them.
+//  tests/test_kicker.cpp includes it after stand-ins for them and checks the
+//  timing on a simulated clock.
+// ============================================================================
+#ifndef ATTACKER_KICKER_H
+#define ATTACKER_KICKER_H
+
+#define   KICK_MS           500      // solenoid energised time per kick
+#define   KICK_COOLDOWN_MS  1500     // forced gap AFTER a kick before the next
+#define   CONFIRM_SAMPLES   2        // consecutive in-range pings before firing
+#define   KICK_MAX_ON_MS    600      // HARD safety: coil may NEVER be on longer than this
+
 // Non-blocking kicker - UNCHANGED except the goalAimReady() gate on the K_IDLE
 // transition. KICK_MAX_ON_MS hard cutoff, pulse, cooldown all as before.
 void updateKicker() {
@@ -612,6 +718,8 @@ void updateKicker() {
       break;
   }
 }
+
+#endif // ATTACKER_KICKER_H
 
 // ---------------------------------------------------------------------------
 void roleSetup() {

@@ -2,7 +2,8 @@
 //  DefenderRole.cpp  -  GENERATED for the combined build (Firmware/RobotMain).
 //  CANONICAL SOURCE: Firmware/Defender/Defender_Full (unchanged); its config.h is
 //  inlined below so this translation unit is self-contained and its #defines
-//  cannot clash with the attacker's. Exposes defenderSetup()/Loop()/SafeStop().
+//  cannot clash with the attacker's, and its other headers are inlined where
+//  the sketch includes them. Exposes defenderSetup()/Loop()/SafeStop().
 //  Edit the canonical sketch and re-generate; do not hand-edit this copy.
 // ============================================================================
 #include <Arduino.h>
@@ -87,7 +88,7 @@
 //      count : per-board white-channel count (diagnostics only).
 //      seq   : uint8 packet counter (gaps => dropped packets).
 //      crc8  : poly 0x07, init 0x00, over the 6 payload bytes [2..7] - the SAME
-//              algorithm as the ultrasonic link, so us_crc8() is reused as-is.
+//              algorithm as the ultrasonic link, so crc8() is reused as-is.
 //
 //  The keeper uses the FRONT flag (up-field box line) and RIGHT/LEFT flags (side
 //  lines) as hard edge limits; the back ultrasonic gives the continuous standoff.
@@ -150,6 +151,58 @@ namespace {
   ============================================================================
 */
 
+// ---- inlined from Defender_Full/crc8.h ----
+// ============================================================================
+//  crc8.h  -  the CRC-8 that guards the wired links between the boards.
+//
+//  Polynomial 0x07, initial value 0x00, no reflection, no final XOR: the
+//  parameters catalogued as CRC-8/SMBUS, whose check value (the CRC of the
+//  ASCII bytes "123456789") is 0xF4. The ultrasonic and line boards append it
+//  to every frame they send, Goal_Cam.py does the same in Python for the camera
+//  frame, and the main board recomputes it over the same bytes and drops any
+//  frame whose CRC does not match.
+//
+//  Master copy: Firmware/Shared/crc8.h. A sketch can only include files from
+//  its own folder, so every sketch that sends or checks a frame carries an
+//  identical copy. Edit the master, then run  python tools/sync_robotmain.py ;
+//  its --check (part of the firmware build check) fails if a copy differs.
+//  tests/test_crc8.cpp checks the function against known answers on a PC.
+// ============================================================================
+#ifndef CRC8_H
+#define CRC8_H
+
+static uint8_t crc8(const uint8_t *d, uint8_t n) {
+  uint8_t c = 0x00;
+  while (n--) {
+    c ^= *d++;
+    for (uint8_t b = 0; b < 8; b++)
+      c = (c & 0x80) ? (uint8_t)((c << 1) ^ 0x07) : (uint8_t)(c << 1);
+  }
+  return c;
+}
+
+#endif // CRC8_H
+// ---- inlined from Defender_Full/wrap180.h ----
+// ============================================================================
+//  wrap180.h  -  fold an angle in degrees into the range -180 .. +180.
+//
+//  The heading PID's error is wrap180(heading - setpoint), so the robot always
+//  turns the short way round; the attacker also uses it to aim at the open
+//  corner and to compare the camera's and the IR ring's ball bearings. Whole
+//  turns of 360 degrees are added or taken away until the angle is in range;
+//  +180 and -180 themselves are left as they are.
+//
+//  wrap180() is an ordinary function, not an inline one, as it was in the
+//  sketches, so a program includes this file in one source file only.
+//  Master copy: Firmware/Shared/wrap180.h; the copies beside the sketches are
+//  kept identical as described in crc8.h. tests/test_wrap180.cpp checks it.
+// ============================================================================
+#ifndef WRAP180_H
+#define WRAP180_H
+
+float wrap180(float a){ while (a > 180) a -= 360; while (a < -180) a += 360; return a; }
+
+#endif // WRAP180_H
 
 #if USE_OLED
 #endif
@@ -171,7 +224,7 @@ enum Sector { S_FWD = 0, S_RIGHT = 1, S_LEFT = 2, S_BACK = 3, S_NONE = 4 };
 
 // Goalkeeper state-machine states. Declared up HERE (not beside the state
 // machine below) so the type precedes the Arduino auto-generated prototypes,
-// which the IDE injects just before the first function definition (us_crc8).
+// which the IDE injects just before the first function definition (ultrasonicPoll).
 // Otherwise stateName(DefState)'s generated prototype names DefState before it
 // exists and the sketch fails to compile.
 enum DefState { ST_GUARD = 0, ST_TRACK, ST_CLEAR, ST_RECOVER, ST_STOPPED };
@@ -206,9 +259,7 @@ const int CAPTURE_ECHO = 21;
 const int SOLENOID_PIN = 22;
 
 #define   CAPTURE_BALL_MM   50
-#define   KICK_DELAY_MS     250
-#define   KICK_MS           100
-#define   KICK_COOLDOWN_MS  2000
+// KICK_DELAY_MS, KICK_MS and KICK_COOLDOWN_MS are in kicker.h.
 
 const unsigned long CAPTURE_PING_MS         = 25;
 const unsigned int  CAPTURE_ECHO_TIMEOUT_US = 1800;
@@ -242,16 +293,6 @@ struct UltrasonicData {
 };
 UltrasonicData us = {{2600,2600,2600,2600},{1,1,1,1},0,0};
 
-static uint8_t us_crc8(const uint8_t *d, uint8_t n) {
-  uint8_t c = 0x00;
-  while (n--) {
-    c ^= *d++;
-    for (uint8_t b = 0; b < 8; b++)
-      c = (c & 0x80) ? (uint8_t)((c << 1) ^ 0x07) : (uint8_t)(c << 1);
-  }
-  return c;
-}
-
 bool ultrasonicPoll(Stream &port) {
   static uint8_t buf[13];
   static uint8_t idx = 0;
@@ -264,7 +305,7 @@ bool ultrasonicPoll(Stream &port) {
       buf[idx++] = b;
       if (idx >= 13) {
         idx = 0;
-        if (us_crc8(&buf[2], 10) == buf[12]) {
+        if (crc8(&buf[2], 10) == buf[12]) {
           for (uint8_t i = 0; i < 4; i++)
             us.mm[i] = (uint16_t)buf[2 + 2 * i] | ((uint16_t)buf[3 + 2 * i] << 8);
           for (uint8_t i = 0; i < 4; i++)
@@ -319,7 +360,6 @@ void driveSector(Sector s, int speed, float correction) {
   setMotor(M4_EN, M4_DIR, moveSign[s][3]*speed + (int)(turnSign[3]*correction));
 }
 
-float wrap180(float a){ while (a > 180) a -= 360; while (a < -180) a += 360; return a; }
 float readHeading(){ return bno.getVector(Adafruit_BNO055::VECTOR_EULER).x(); }
 
 void pollIR() {
@@ -361,6 +401,29 @@ bool ballInCaptureZone() {
   return (g_captureMm > 0 && g_captureMm < CAPTURE_BALL_MM);
 }
 
+// Non-blocking clearing kick: updateKicker() and its timing are in kicker.h,
+// included here because it uses the kicker state, solenoidOn()/solenoidOff()
+// and ballInCaptureZone() above.
+// ---- inlined from Defender_Full/kicker.h ----
+// ============================================================================
+//  kicker.h  -  the defender's clearing kick: its timing and its state machine.
+//
+//  updateKicker() runs K_READY -> K_ARMING -> K_FIRING -> K_COOLDOWN: once the
+//  ball is in the capture zone it waits KICK_DELAY_MS, holds the solenoid on
+//  for KICK_MS, then rests it for KICK_COOLDOWN_MS before it can arm again.
+//
+//  updateKicker() uses the sketch's kicker state (g_kick, g_kickTs) and its
+//  solenoidOn(), solenoidOff() and ballInCaptureZone(); the sketch includes
+//  this file after them. tests/test_kicker_defender.cpp includes it after
+//  stand-ins for them and checks the timing on a simulated clock.
+// ============================================================================
+#ifndef DEFENDER_KICKER_H
+#define DEFENDER_KICKER_H
+
+#define   KICK_DELAY_MS     250      // ball in the capture zone this long -> fire
+#define   KICK_MS           100      // solenoid energised time per kick
+#define   KICK_COOLDOWN_MS  2000     // rest after a kick before the kicker can arm again
+
 void updateKicker() {
   unsigned long now = millis();
   switch (g_kick) {
@@ -383,6 +446,8 @@ void updateKicker() {
   }
 }
 
+#endif // DEFENDER_KICKER_H
+
 // ----------------------------------------------------------------------------
 // Goalkeeper-specific code below.
 // ----------------------------------------------------------------------------
@@ -394,7 +459,7 @@ void updateKicker() {
 //  mask bits (board order, MUST match the encoder in Firmware/Line_Sensor):
 //    bit0 = QTR1/RIGHT  bit1 = QTR2/FRONT  bit2 = QTR3/LEFT  bit3 = QTR4/BACK
 //  The keeper uses FRONT (the up-field box line: don't advance past it) and
-//  RIGHT/LEFT (the side lines: corner limits). CRC-8 reuses us_crc8() so encoder
+//  RIGHT/LEFT (the side lines: corner limits). CRC-8 reuses crc8() so encoder
 //  and decoder stay symmetric. Sync A5/5A is distinct from the US link's AA/55,
 //  so a mis-wire can't false-sync one stream onto the other.
 // ============================================================================
@@ -425,7 +490,7 @@ bool linePoll(Stream &port) {
       buf[idx++] = b;
       if (idx >= 9) {
         idx = 0;
-        if (us_crc8(&buf[2], 6) == buf[8]) {   // SAME crc8 as the ultrasonic link
+        if (crc8(&buf[2], 6) == buf[8]) {   // SAME crc8 as the ultrasonic link
           line.mask     = buf[2];
           line.count[0] = buf[3];
           line.count[1] = buf[4];
@@ -590,7 +655,7 @@ void cameraPoll() {
       buf[idx++] = b;
       if (idx >= 11) {
         idx = 0;
-        if (us_crc8(&buf[2], 8) == buf[10]) {   // CRC-8 (poly 0x07) over the 8 payload bytes
+        if (crc8(&buf[2], 8) == buf[10]) {   // CRC-8 (poly 0x07) over the 8 payload bytes
           cam.attackSeen    = buf[2] & 0x01;
           cam.ownSeen       = buf[2] & 0x02;
           cam.keeperSeen    = buf[2] & 0x04;

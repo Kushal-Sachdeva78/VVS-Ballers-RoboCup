@@ -25,6 +25,7 @@
  *                reject any corrupted/partial frame and detect dropped packets.
  */
 #include "config.h"
+#include "crc8.h"   // crc8(): CRC-8 poly 0x07, identical on both ends of the link
 
 // ---- derived constants -----------------------------------------------------
 static const float MM_PER_US = (331.4f + 0.6f * AMBIENT_TEMP_C) / 1000.0f; // mm/us
@@ -52,17 +53,6 @@ static float    g_ewma[NUM_SENSORS];
 static bool     g_ewmaInit[NUM_SENSORS];
 
 static uint8_t  g_seq = 0;
-
-// =============================== CRC-8 / 0x07 ===============================
-static uint8_t crc8(const uint8_t *data, uint8_t len) {
-  uint8_t crc = 0x00;
-  while (len--) {
-    crc ^= *data++;
-    for (uint8_t b = 0; b < 8; b++)
-      crc = (crc & 0x80) ? (uint8_t)((crc << 1) ^ 0x07) : (uint8_t)(crc << 1);
-  }
-  return crc;
-}
 
 // =============================== watchdog ===================================
 static inline void wdtPet() {

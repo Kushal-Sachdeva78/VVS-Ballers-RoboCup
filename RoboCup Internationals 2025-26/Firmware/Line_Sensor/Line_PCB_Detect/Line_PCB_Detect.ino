@@ -49,7 +49,8 @@
     [6] count[3]      QTR4 white-sensor count (0..3)
     [7] seq           uint8, increments once per packet (wraps 255->0)
     [8] crc8          CRC-8 poly 0x07, init 0x00, over bytes [2..7] (6 bytes)
-  CRC-8 is byte-identical to the ultrasonic link's us_crc8() on the Main board.
+  CRC-8 is crc8() from crc8.h, an identical copy of the file the Main board
+  checks the frame with.
 
   ----------------------------------------------------------------------------
   TIMING: loop paced to SEND_PERIOD_US (default 2000 us = 500 Hz), i.e. 5x the
@@ -62,6 +63,8 @@
   Arduino IDE target: Tools -> Board: Teensy 4.1 ;  USB Type: Serial.
   ============================================================================
 */
+
+#include "crc8.h"   // crc8(): CRC-8 poly 0x07, identical on both ends of the link
 
 // ----------------------------- Hardware ------------------------------------
 const int EMITTER_PIN  = 6;        // CTRL_ODD shared emitter line (HIGH = ON)
@@ -146,21 +149,6 @@ uint8_t  txSeq = 0;
 elapsedMicros loopTimer;                      // paces the read->decide->send loop
 elapsedMillis debugTimer;
 unsigned long lastComputeUs = 0;             // measured read+decide cost (debug only)
-
-// ============================================================================
-//  CRC-8  -  byte-IDENTICAL to the Main board's us_crc8() (poly 0x07, init 0x00,
-//  no reflection, no final XOR). Keeping these in lock-step is what makes the
-//  encoder and decoder provably symmetric.
-// ============================================================================
-static uint8_t crc8(const uint8_t *d, uint8_t n) {
-  uint8_t c = 0x00;
-  while (n--) {
-    c ^= *d++;
-    for (uint8_t b = 0; b < 8; b++)
-      c = (c & 0x80) ? (uint8_t)((c << 1) ^ 0x07) : (uint8_t)(c << 1);
-  }
-  return c;
-}
 
 // ---------------------------------------------------------------------------
 // Latch one channel WHITE/GREEN with hysteresis, honouring WHITE_ABOVE_THRESHOLD.

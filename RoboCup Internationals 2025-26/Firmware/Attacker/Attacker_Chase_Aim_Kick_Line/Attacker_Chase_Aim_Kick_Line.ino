@@ -53,6 +53,9 @@
 #include <Adafruit_Sensor.h>
 #include <Adafruit_BNO055.h>
 #include <utility/imumaths.h>
+#include "directions.h"   // drive sectors, ultrasonic side indices, line-mask bits
+#include "crc8.h"         // crc8(): the CRC-8 on the ultrasonic, line and camera frames
+#include "wrap180.h"      // wrap180(): fold an angle into -180 .. 180
 
 // ----------------------------- Motor pins -----------------------------------
 const int SLEEP_PIN = 6;
@@ -68,8 +71,7 @@ const int turnSign[4] = { -1, +1, -1, +1 };
 // Motor command sign for each [sector][motor 1..4], multiplied by drive speed.
 //   FORWARD : all negative   BACK : opposite   LEFT : (-+ + -)   RIGHT : opp LEFT
 //  If left/right spin instead of strafing, swap to the STRAFE_FIX block below.
-enum Sector { S_FWD = 0, S_RIGHT = 1, S_LEFT = 2, S_BACK = 3, S_NONE = 4 };
-
+//  The rows are the drive sectors S_FWD .. S_BACK (enum Sector, directions.h).
 const int moveSign[4][4] = {
   /* S_FWD   */ { -1, -1, -1, -1 },
   /* S_RIGHT */ { +1, -1, -1, +1 },   // opposite of LEFT
@@ -134,9 +136,7 @@ const int   AVOID_SPEED   = 250;   // wheel speed while fleeing a boundary/obsta
 #define     IR_DIR_INVERT 0        // set 1 if a ball on the RIGHT reads NEGATIVE
 
 // ---- FUSED BOUNDARY ESCAPE distance (replaces the old US_AVOID_MM = 200) ----
-// A side counts as the FIELD BOUNDARY only when its ultrasonic is under this AND
-// that board's QTR sees the white line (see boundaryEscapeSector below).
-const uint16_t BOUNDARY_MM = 300;
+// BOUNDARY_MM is in boundary.h, beside boundaryEscapeSector(), which uses it.
 
 float       Kp = 6.0, Ki = 0.0, Kd = 0.5;
 const float MAX_CORRECTION = 200;
@@ -155,10 +155,7 @@ const int CAPTURE_ECHO = 21;
 const int SOLENOID_PIN = 22;
 
 #define   CAPTURE_BALL_MM   45       // ball "captured" when closer than this (4.5 cm)
-#define   KICK_MS           500      // solenoid energised time per kick
-#define   KICK_COOLDOWN_MS  1500     // forced gap AFTER a kick before the next
-#define   CONFIRM_SAMPLES   2        // consecutive in-range pings before firing
-#define   KICK_MAX_ON_MS    600      // HARD safety: coil may NEVER be on longer than this
+// KICK_MS, KICK_COOLDOWN_MS, CONFIRM_SAMPLES and KICK_MAX_ON_MS are in kicker.h.
 
 const unsigned long CAPTURE_PING_MS         = 60;    // re-ping at ~17 Hz (HC-SR04 wants >= 60 ms)
 const unsigned int  CAPTURE_ECHO_TIMEOUT_US = 12000; // matches the working standalone test
@@ -178,8 +175,8 @@ const unsigned int  CAPTURE_ECHO_TIMEOUT_US = 12000; // matches the working stan
 Adafruit_BNO055 bno = Adafruit_BNO055(55, 0x28, &Wire2);
 
 // ============================================================================
-//  ULTRASONIC RECEIVER  -  US_PORT = Serial3; side index enum is this robot's
-//  real orientation B,L,F,R.
+//  ULTRASONIC RECEIVER  -  US_PORT = Serial3; the side index enum (US_BACK ..
+//  US_RIGHT, in directions.h) is this robot's real orientation B,L,F,R.
 // ============================================================================
 #define US_SYNC0 0xAA
 #define US_SYNC1 0x55
@@ -187,7 +184,6 @@ Adafruit_BNO055 bno = Adafruit_BNO055(55, 0x28, &Wire2);
 #define US_BAUD  115200
 #define US_STALE_MS 200
 
-enum { US_BACK = 0, US_LEFT = 1, US_FRONT = 2, US_RIGHT = 3 };
 enum { US_ST_OK = 0, US_ST_OUT_OF_RANGE, US_ST_HOLD };
 
 struct UltrasonicData {
@@ -197,16 +193,6 @@ struct UltrasonicData {
   uint32_t lastUpdateMs;
 };
 UltrasonicData us = {{2600,2600,2600,2600},{1,1,1,1},0,0};
-
-static uint8_t us_crc8(const uint8_t *d, uint8_t n) {
-  uint8_t c = 0x00;
-  while (n--) {
-    c ^= *d++;
-    for (uint8_t b = 0; b < 8; b++)
-      c = (c & 0x80) ? (uint8_t)((c << 1) ^ 0x07) : (uint8_t)(c << 1);
-  }
-  return c;
-}
 
 bool ultrasonicPoll(Stream &port) {
   static uint8_t buf[13];
@@ -221,7 +207,7 @@ bool ultrasonicPoll(Stream &port) {
       buf[idx++] = b;
       if (idx >= 13) {
         idx = 0;
-        if (us_crc8(&buf[2], 10) == buf[12]) {
+        if (crc8(&buf[2], 10) == buf[12]) {
           for (uint8_t i = 0; i < 4; i++)
             us.mm[i] = (uint16_t)buf[2 + 2 * i] | ((uint16_t)buf[3 + 2 * i] << 8);
           for (uint8_t i = 0; i < 4; i++)
@@ -241,7 +227,7 @@ bool ultrasonicStale() { return (millis() - us.lastUpdateMs) > US_STALE_MS; }
 
 // ============================================================================
 //  LINE PCB RECEIVER  -  Line Teensy on Serial8 (RX8 = pin 34 <- Line TX7/pin 29).
-//  Parsed non-blocking like ultrasonicPoll. CRC-8 reuses us_crc8() (poly 0x07,
+//  Parsed non-blocking like ultrasonicPoll. CRC-8 reuses crc8() (poly 0x07,
 //  init 0x00) so the Line encoder and this decoder stay symmetric. Frame layout:
 //    [0]=0xA5 [1]=0x5A [2]=mask [3..6]=count[0..3] [7]=seq [8]=crc8 over [2..7]
 //  mask bits (board order, MUST match the encoder):
@@ -254,9 +240,8 @@ bool ultrasonicStale() { return (millis() - us.lastUpdateMs) > US_STALE_MS; }
 #define LINE_PORT  Serial8
 #define LINE_BAUD  115200
 #define LINE_STALE_MS 200
-
-// QTR board -> robot direction (CONFIRMED). Bit positions MUST match the encoder.
-enum { LN_RIGHT_BIT = 0, LN_FRONT_BIT = 1, LN_LEFT_BIT = 2, LN_BACK_BIT = 3 };
+// The QTR board -> robot direction mask bits (LN_RIGHT_BIT .. LN_BACK_BIT) are
+// in directions.h.
 
 struct LineData {
   uint8_t  mask;        // bitmask of boards currently seeing the line
@@ -279,7 +264,7 @@ bool linePoll(Stream &port) {
       buf[idx++] = b;
       if (idx >= 9) {
         idx = 0;
-        if (us_crc8(&buf[2], 6) == buf[8]) {       // SAME crc8 as the ultrasonic link
+        if (crc8(&buf[2], 6) == buf[8]) {       // SAME crc8 as the ultrasonic link
           line.mask     = buf[2];
           line.count[0] = buf[3];
           line.count[1] = buf[4];
@@ -346,7 +331,7 @@ bool camPoll(Stream &port) {
       buf[idx++] = b;
       if (idx >= 11) {
         idx = 0;
-        if (us_crc8(&buf[2], 8) == buf[10]) {   // CRC-8 (poly 0x07) over the 8 payload bytes
+        if (crc8(&buf[2], 8) == buf[10]) {   // CRC-8 (poly 0x07) over the 8 payload bytes
           cam.attackGoalSeen = (buf[2] & 0x01) != 0;
           cam.ownGoalSeen    = (buf[2] & 0x02) != 0;
           cam.keeperSeen     = (buf[2] & 0x04) != 0;
@@ -439,7 +424,6 @@ void driveSector(Sector s, int speed, float correction) {
   setMotor(M4_EN, M4_DIR, (int)w[3]);
 }
 
-float wrap180(float a){ while (a > 180) a -= 360; while (a < -180) a += 360; return a; }
 float readHeading(){ return bno.getVector(Adafruit_BNO055::VECTOR_EULER).x(); }
 
 // IR parser - UNCHANGED. 'a' ends direction, 'b' ends frame; 500 = no ball.
@@ -471,34 +455,11 @@ Sector classify(float dir) {
 }
 
 // ============================================================================
-//  FUSED FIELD-BOUNDARY ESCAPE  (replaces the old US-only avoidanceSector).
-//  A side is a BOUNDARY only when BOTH agree on it: that side's ultrasonic is
-//  under BOUNDARY_MM AND that board's QTR sees the white line. Flee AWAY from it.
-//  If more than one side qualifies, flee the CLOSEST (smallest US distance),
-//  reusing the old "worst side" idea but only among line-confirmed sides.
-//  Returns S_NONE if EITHER link is stale -- never act on data we cannot trust.
-//  The CALLER debounces this over AVOID_CONFIRM passes.
-//  Side mapping: US enum is B,L,F,R ; line flags are R,F,L,B.
+//  FUSED FIELD-BOUNDARY ESCAPE: boundaryEscapeSector() and BOUNDARY_MM are in
+//  boundary.h, included here because the decision reads the ultrasonic and
+//  line state above.
 // ============================================================================
-Sector boundaryEscapeSector() {
-  if (ultrasonicStale() || lineStale()) return S_NONE;   // both links must be fresh
-
-  int      fleeFrom = -1;             // US side index we are escaping (closest boundary)
-  uint16_t bestMm   = BOUNDARY_MM;    // also the "< BOUNDARY_MM" gate (strictly less)
-
-  if (us.mm[US_FRONT] < bestMm && lineFront()) { bestMm = us.mm[US_FRONT]; fleeFrom = US_FRONT; }
-  if (us.mm[US_RIGHT] < bestMm && lineRight()) { bestMm = us.mm[US_RIGHT]; fleeFrom = US_RIGHT; }
-  if (us.mm[US_LEFT]  < bestMm && lineLeft())  { bestMm = us.mm[US_LEFT];  fleeFrom = US_LEFT;  }
-  if (us.mm[US_BACK]  < bestMm && lineBack())  { bestMm = us.mm[US_BACK];  fleeFrom = US_BACK;  }
-
-  switch (fleeFrom) {
-    case US_FRONT: return S_BACK;     // boundary ahead  -> drive back
-    case US_BACK:  return S_FWD;      // boundary behind -> drive forward
-    case US_RIGHT: return S_LEFT;     // boundary right  -> drive left
-    case US_LEFT:  return S_RIGHT;    // boundary left   -> drive right
-    default:       return S_NONE;     // no side has BOTH US-near AND line
-  }
-}
+#include "boundary.h"
 
 // ---- OPTIONAL robot/obstacle dodge fallback (DEFAULT OFF) -------------------
 // DEFAULT build (flag 0) has no path that flees on ultrasonic alone. Set this to
@@ -564,43 +525,10 @@ bool goalAimReady() {
 #endif
 }
 
-// Non-blocking kicker - UNCHANGED except the goalAimReady() gate on the K_IDLE
-// transition. KICK_MAX_ON_MS hard cutoff, pulse, cooldown all as before.
-void updateKicker() {
-  unsigned long now = millis();
-
-  if (g_solenoidOn && (now - g_solenoidOnTs) >= KICK_MAX_ON_MS) {
-    solenoidOff();
-    g_kickTs = now;
-    g_kick   = K_COOLDOWN;
-    Serial.println("!! kicker MAX_ON cutoff");
-  }
-
-  switch (g_kick) {
-    case K_IDLE:
-      solenoidOff();
-      if (g_captureHits >= CONFIRM_SAMPLES && goalAimReady()) {
-        solenoidOn();
-        g_kickTs = now;
-        g_kick   = K_KICKING;
-      }
-      break;
-    case K_KICKING:
-      if (now - g_kickTs >= KICK_MS) {
-        solenoidOff();
-        g_kickTs = now;
-        g_kick   = K_COOLDOWN;
-      }
-      break;
-    case K_COOLDOWN:
-      solenoidOff();
-      if (now - g_kickTs >= KICK_COOLDOWN_MS) {
-        g_captureHits = 0;
-        g_kick = K_IDLE;
-      }
-      break;
-  }
-}
+// Non-blocking kicker: updateKicker() and its timing are in kicker.h, included
+// here because it uses the kicker state, solenoidOn()/solenoidOff() and
+// goalAimReady() above.
+#include "kicker.h"
 
 // ---------------------------------------------------------------------------
 void setup() {

@@ -30,6 +30,8 @@
 #include <Adafruit_BNO055.h>
 #include <utility/imumaths.h>
 #include "config.h"
+#include "crc8.h"         // crc8(): the CRC-8 on the ultrasonic, line and camera frames
+#include "wrap180.h"      // wrap180(): fold an angle into -180 .. 180
 
 #if USE_OLED
   #include <Adafruit_GFX.h>
@@ -53,7 +55,7 @@ enum Sector { S_FWD = 0, S_RIGHT = 1, S_LEFT = 2, S_BACK = 3, S_NONE = 4 };
 
 // Goalkeeper state-machine states. Declared up HERE (not beside the state
 // machine below) so the type precedes the Arduino auto-generated prototypes,
-// which the IDE injects just before the first function definition (us_crc8).
+// which the IDE injects just before the first function definition (ultrasonicPoll).
 // Otherwise stateName(DefState)'s generated prototype names DefState before it
 // exists and the sketch fails to compile.
 enum DefState { ST_GUARD = 0, ST_TRACK, ST_CLEAR, ST_RECOVER, ST_STOPPED };
@@ -88,9 +90,7 @@ const int CAPTURE_ECHO = 21;
 const int SOLENOID_PIN = 22;
 
 #define   CAPTURE_BALL_MM   50
-#define   KICK_DELAY_MS     250
-#define   KICK_MS           100
-#define   KICK_COOLDOWN_MS  2000
+// KICK_DELAY_MS, KICK_MS and KICK_COOLDOWN_MS are in kicker.h.
 
 const unsigned long CAPTURE_PING_MS         = 25;
 const unsigned int  CAPTURE_ECHO_TIMEOUT_US = 1800;
@@ -124,16 +124,6 @@ struct UltrasonicData {
 };
 UltrasonicData us = {{2600,2600,2600,2600},{1,1,1,1},0,0};
 
-static uint8_t us_crc8(const uint8_t *d, uint8_t n) {
-  uint8_t c = 0x00;
-  while (n--) {
-    c ^= *d++;
-    for (uint8_t b = 0; b < 8; b++)
-      c = (c & 0x80) ? (uint8_t)((c << 1) ^ 0x07) : (uint8_t)(c << 1);
-  }
-  return c;
-}
-
 bool ultrasonicPoll(Stream &port) {
   static uint8_t buf[13];
   static uint8_t idx = 0;
@@ -146,7 +136,7 @@ bool ultrasonicPoll(Stream &port) {
       buf[idx++] = b;
       if (idx >= 13) {
         idx = 0;
-        if (us_crc8(&buf[2], 10) == buf[12]) {
+        if (crc8(&buf[2], 10) == buf[12]) {
           for (uint8_t i = 0; i < 4; i++)
             us.mm[i] = (uint16_t)buf[2 + 2 * i] | ((uint16_t)buf[3 + 2 * i] << 8);
           for (uint8_t i = 0; i < 4; i++)
@@ -201,7 +191,6 @@ void driveSector(Sector s, int speed, float correction) {
   setMotor(M4_EN, M4_DIR, moveSign[s][3]*speed + (int)(turnSign[3]*correction));
 }
 
-float wrap180(float a){ while (a > 180) a -= 360; while (a < -180) a += 360; return a; }
 float readHeading(){ return bno.getVector(Adafruit_BNO055::VECTOR_EULER).x(); }
 
 void pollIR() {
@@ -243,27 +232,10 @@ bool ballInCaptureZone() {
   return (g_captureMm > 0 && g_captureMm < CAPTURE_BALL_MM);
 }
 
-void updateKicker() {
-  unsigned long now = millis();
-  switch (g_kick) {
-    case K_READY:
-      solenoidOff();
-      if (ballInCaptureZone()) { g_kickTs = now; g_kick = K_ARMING; }
-      break;
-    case K_ARMING:
-      solenoidOff();
-      if (now - g_kickTs >= KICK_DELAY_MS) { solenoidOn(); g_kickTs = now; g_kick = K_FIRING; }
-      break;
-    case K_FIRING:
-      if (now - g_kickTs >= KICK_MS) { solenoidOff(); g_kickTs = now; g_kick = K_COOLDOWN; }
-      else                            solenoidOn();
-      break;
-    case K_COOLDOWN:
-      solenoidOff();
-      if (now - g_kickTs >= KICK_COOLDOWN_MS) g_kick = K_READY;
-      break;
-  }
-}
+// Non-blocking clearing kick: updateKicker() and its timing are in kicker.h,
+// included here because it uses the kicker state, solenoidOn()/solenoidOff()
+// and ballInCaptureZone() above.
+#include "kicker.h"
 
 // ----------------------------------------------------------------------------
 // Goalkeeper-specific code below.
@@ -276,7 +248,7 @@ void updateKicker() {
 //  mask bits (board order, MUST match the encoder in Firmware/Line_Sensor):
 //    bit0 = QTR1/RIGHT  bit1 = QTR2/FRONT  bit2 = QTR3/LEFT  bit3 = QTR4/BACK
 //  The keeper uses FRONT (the up-field box line: don't advance past it) and
-//  RIGHT/LEFT (the side lines: corner limits). CRC-8 reuses us_crc8() so encoder
+//  RIGHT/LEFT (the side lines: corner limits). CRC-8 reuses crc8() so encoder
 //  and decoder stay symmetric. Sync A5/5A is distinct from the US link's AA/55,
 //  so a mis-wire can't false-sync one stream onto the other.
 // ============================================================================
@@ -307,7 +279,7 @@ bool linePoll(Stream &port) {
       buf[idx++] = b;
       if (idx >= 9) {
         idx = 0;
-        if (us_crc8(&buf[2], 6) == buf[8]) {   // SAME crc8 as the ultrasonic link
+        if (crc8(&buf[2], 6) == buf[8]) {   // SAME crc8 as the ultrasonic link
           line.mask     = buf[2];
           line.count[0] = buf[3];
           line.count[1] = buf[4];
@@ -472,7 +444,7 @@ void cameraPoll() {
       buf[idx++] = b;
       if (idx >= 11) {
         idx = 0;
-        if (us_crc8(&buf[2], 8) == buf[10]) {   // CRC-8 (poly 0x07) over the 8 payload bytes
+        if (crc8(&buf[2], 8) == buf[10]) {   // CRC-8 (poly 0x07) over the 8 payload bytes
           cam.attackSeen    = buf[2] & 0x01;
           cam.ownSeen       = buf[2] & 0x02;
           cam.keeperSeen    = buf[2] & 0x04;
