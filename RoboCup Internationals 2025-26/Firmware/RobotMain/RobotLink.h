@@ -26,7 +26,7 @@
 //
 //  House framing (same convention as the wired sensor links): 2-byte sync +
 //  little-endian payload + uint8 rolling seq + CRC-8 (poly 0x07, init 0x00 -
-//  byte-identical to the main board's us_crc8()).
+//  byte-identical to the main board's crc8() in Firmware/Shared/crc8.h).
 //
 //  RCJ COMPLIANCE: peer-to-peer, robot-to-robot 2.4 GHz only. No PC / phone /
 //  access point in the link.
@@ -120,7 +120,7 @@ private:
   uint8_t  _partnerRole  = ROLE_DEFENDER;
   uint8_t  _partnerId    = 0xFF;
 
-  static uint8_t crc8(const uint8_t* d, uint8_t n);   // poly 0x07, init 0x00 (== us_crc8)
+  static uint8_t crc8(const uint8_t* d, uint8_t n);   // poly 0x07, init 0x00 (== Shared/crc8.h)
   void sendHeartbeat();
   void pollReceive();
   void arbitrate();

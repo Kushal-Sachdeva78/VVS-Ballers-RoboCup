@@ -199,7 +199,7 @@ def u8(v):
     return 255 if v > 255 else (0 if v < 0 else v)
 
 def crc8(data):
-    # CRC-8, poly 0x07, init 0x00 - byte-identical to us_crc8() on the main board.
+    # CRC-8, poly 0x07, init 0x00 - byte-identical to crc8() (crc8.h) on the main board.
     c = 0
     for b in data:
         c ^= b

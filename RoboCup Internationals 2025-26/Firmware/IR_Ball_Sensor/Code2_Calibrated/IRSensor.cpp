@@ -1,4 +1,5 @@
 #include "IRSensor.h"
+#include "ir_bearing.h"   // irChannelAngle(), irBearingDeg()
 
 // ============================================================================
 //  IRSensor.cpp  (Code #2)
@@ -108,10 +109,7 @@ void IRSensor::readRing()
 // ---- per-channel board-frame angle (deg), wrapped to (-180, 180] -----------
 float IRSensor::angleOfChannel(uint8_t ch) const
 {
-  float a = (float)((int)ch - FRONT_CHANNEL) * DIRECTION_SIGN * SENSOR_SPACING_DEG;
-  while (a >   180.0f) a -= 360.0f;
-  while (a <= -180.0f) a += 360.0f;
-  return a;
+  return irChannelAngle(ch);                          // see ir_bearing.h
 }
 
 // ---- peak intensity -> distance (cm) via interpolated LUT ------------------
@@ -171,7 +169,7 @@ void IRSensor::update()
       _sSin += VECTOR_EWMA_ALPHA * (sumSin - _sSin);
       _sCos += VECTOR_EWMA_ALPHA * (sumCos - _sCos);
     }
-    _angle = atan2f(_sSin, _sCos) * 180.0f / PI;
+    _angle = irBearingDeg(_sSin, _sCos);
 
     float d = distanceFromIntensity(_peak);
     if (_distance > 900.0f) _distance = d;            // first lock - snap, don't drift

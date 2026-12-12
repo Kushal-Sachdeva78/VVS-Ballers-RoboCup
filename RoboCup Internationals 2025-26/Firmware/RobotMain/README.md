@@ -18,7 +18,7 @@ Flash the **same** sketch to both robots; they differ only by two `#define`s.
 | `RobotLink.h` / `.cpp` | A copy of the radio module. The master copy is `../Comms/RobotLink`. |
 
 The two `*Role.cpp` are **generated copies** — they're wrapped in anonymous
-namespaces so the two sketches' identical globals (`setMotor`, `us_crc8`, …) and
+namespaces so the two sketches' identical globals (`setMotor`, `crc8`, …) and
 clashing `#define`s (`CAPTURE_BALL_MM` 45 vs 50, the two kicker tables) stay
 isolated and link cleanly. Edit the **canonical** Attacker/Defender sketches and
 regenerate these, not the copies.
@@ -29,12 +29,14 @@ To regenerate, run this from the repository root:
 python tools/sync_robotmain.py
 ```
 
-It rewrites `AttackerRole.cpp` and `DefenderRole.cpp` from the canonical sketches
-and copies `RobotLink.h` / `.cpp` from `../Comms/RobotLink`, touching only the files
-that are out of date. The firmware build check runs
-`python tools/sync_robotmain.py --check` and fails if any of the four files does
-not match its source. The script's docstring lists exactly what the generator
-does.
+It rewrites `AttackerRole.cpp` and `DefenderRole.cpp` from the canonical sketches,
+inlining the headers each sketch includes from its own folder (such as `crc8.h`
+and `kicker.h`), and copies `RobotLink.h` / `.cpp` from `../Comms/RobotLink`. It
+also keeps the copies of the shared headers in [`../Shared`](../Shared) beside
+the sketches that use them. It touches only the files that are out of date. The
+firmware build check runs `python tools/sync_robotmain.py --check` and fails if
+any of these files does not match its source. The script's docstring lists
+exactly what the generator does.
 
 ## Set up per robot
 
