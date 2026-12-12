@@ -174,12 +174,14 @@ RoboCup Internationals 2025-26/
 │  ├─ VVS_Ballers_Electronics_Block_Diagram.png
 │  └─ Images/                 ← gallery: Robots · Electronics · Mechanical · Diagrams · Team
 ├─ Firmware/                  ← all microcontroller code
-│  ├─ Attacker/               ← main-board attacker (current: …_Line)
-│  ├─ Defender/               ← main-board goalkeeper (Defender_Full)
+│  ├─ RobotMain/              ← main-board firmware that ran at Incheon (either role, via RobotLink)
+│  ├─ Comms/                  ← RobotLink: 2.4 GHz role switching (master copy)
+│  ├─ Attacker/               ← attacker role source (Attacker_Chase_Aim_Kick_Line)
+│  ├─ Defender/               ← keeper role source (Defender_Full)
 │  ├─ IR_Ball_Sensor/         ← IR ring (Code2_Calibrated ran at Incheon) + calibration tool
 │  ├─ Line_Sensor/            ← QTR line ring (Line_PCB_Detect ran at Incheon) + raw reader
-│  ├─ Ultrasonic/             ← Nano Every HC-SR04 board + main-board parser
-│  ├─ Camera/                 ← OpenMV H7 goal vision (MicroPython)
+│  ├─ Ultrasonic/             ← Nano Every HC-SR04 board (ran at Incheon) + main-board parser
+│  ├─ Camera/                 ← OpenMV H7 goal vision (Goal_Cam.py ran at Incheon)
 │  ├─ Motor_Current/          ← 1 A motor-current limiter (Nano Every, ran at Incheon)
 │  └─ README.md
 ├─ PCB/                       ← KiCad sources, Gerbers, wiring PDFs, fab zips
