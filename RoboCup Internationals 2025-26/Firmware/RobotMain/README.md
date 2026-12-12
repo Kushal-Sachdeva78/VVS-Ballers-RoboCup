@@ -47,11 +47,10 @@ does.
    per `RobotLink.h`, all `>>> BENCH-VERIFY`'d) with a 10 µF cap across its VCC/GND.
 3. Build for **Teensy 4.1** and flash the same sketch to both robots.
 
-> **Compile once in the Arduino IDE before flashing.** This combined build is new —
-> open `RobotMain.ino`, verify it builds, and run the
-> [bench test](../Comms/README.md#7-bench-test-procedure). Your standalone
-> `Attacker_Chase_Aim_Kick_Line` and `Defender_Full` sketches are untouched and
-> remain the per-role builds.
+> **Before a match, compile in the Arduino IDE and run the**
+> [bench test](../Comms/README.md#7-bench-test-procedure). The standalone
+> `Attacker_Chase_Aim_Kick_Line` and `Defender_Full` sketches are the sources of the
+> two role files and still build on their own for bench tests.
 
 ## How dispatch works
 
