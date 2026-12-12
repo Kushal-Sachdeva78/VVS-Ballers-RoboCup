@@ -3,7 +3,9 @@
 
 GitHub shows a .csv file as a table, so the CSV is the readable copy of the
 bill of materials; the .xlsx stays the source. The CSV keeps every row of the
-xlsx "BOM" sheet and adds:
+xlsx "BOM" sheet, with its part number (the xlsx "Part number" column: the
+maker's or seller's number given by the buying link, or the part's own name
+where that is a part number, and an em dash where neither gives one), and adds:
   * the quantity per robot (the xlsx quantities are for the set of two robots),
   * the line total (quantity x unit cost, the same formula as the xlsx),
   * where each price comes from, as the xlsx "Notes & price sources" sheet
@@ -35,6 +37,7 @@ ROBOTS = 2
 INVOICE_ROWS = ("Main PCB", "IR PCB", "Line PCB", "Ultrasonic PCB", "Power PCB")
 EXPECTED_HEADER = ["Name of the part", "How many used", "Link where it can be bought",
                    "Cost of one piece", "Total cost per part"]
+PART_NUMBER = "Part number"
 
 
 def money(x) -> str:
@@ -48,8 +51,9 @@ def build_csv() -> str:
         raise SystemExit("The xlsx notes no longer say EUR and JLCPCB-invoice PCB prices; update this script")
     ws = wb["BOM"]
     header = [c.value for c in ws[1]]
-    if header[:5] != EXPECTED_HEADER:
+    if header[:5] != EXPECTED_HEADER or PART_NUMBER not in header:
         raise SystemExit(f"Unexpected BOM columns: {header}")
+    pn_col = header.index(PART_NUMBER)
 
     rows, total = [], Decimal("0")
     xlsx_total_formula = None
@@ -60,24 +64,27 @@ def build_csv() -> str:
         if str(name).startswith("TOTAL"):
             xlsx_total_formula = r[4]
             continue
+        part_number = str(r[pn_col] or "").strip()
+        if not part_number:
+            raise SystemExit(f"No part number for '{name}' (use an em dash where there is none)")
         qty, unit = int(qty), Decimal(str(unit))
         if qty % ROBOTS:
             raise SystemExit(f"Quantity {qty} for '{name}' is not split evenly over {ROBOTS} robots")
         line_total = unit * qty
         total += line_total
         source = "JLCPCB invoice" if str(name).startswith(INVOICE_ROWS) else "market estimate"
-        rows.append([name, qty // ROBOTS, qty, money(unit), money(line_total), source, link])
+        rows.append([name, part_number, qty // ROBOTS, qty, money(unit), money(line_total), source, link])
 
     if xlsx_total_formula != f"=SUM(E2:E{len(rows) + 1})":
         raise SystemExit(f"Unexpected total formula in the xlsx: {xlsx_total_formula}")
 
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
-    w.writerow(["Part", "Qty per robot", f"Qty ({ROBOTS} robots)", "Unit cost (EUR)",
+    w.writerow(["Part", "Part number", "Qty per robot", f"Qty ({ROBOTS} robots)", "Unit cost (EUR)",
                 "Line total (EUR)", "Price source", "Where to buy"])
     w.writerows(rows)
-    w.writerow([f"TOTAL ({ROBOTS} robots)", "", "", "", money(total), "", ""])
-    w.writerow(["TOTAL per robot", "", "", "", money(total / ROBOTS), "", ""])
+    w.writerow([f"TOTAL ({ROBOTS} robots)", "", "", "", "", money(total), "", ""])
+    w.writerow(["TOTAL per robot", "", "", "", "", money(total / ROBOTS), "", ""])
     return buf.getvalue()
 
 
