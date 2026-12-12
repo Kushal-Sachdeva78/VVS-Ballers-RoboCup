@@ -35,7 +35,7 @@ void at(unsigned long t) {
   updateKicker();
 }
 
-}  // namespace
+}   // namespace
 
 TEST_CASE("defender kicker: the timing constants") {
   CHECK(KICK_DELAY_MS == 250);
@@ -46,7 +46,7 @@ TEST_CASE("defender kicker: the timing constants") {
 TEST_CASE("defender kicker: arms when the ball arrives and fires KICK_DELAY_MS later") {
   reset();
   at(1000);
-  CHECK(g_kick == K_READY);  // no ball yet
+  CHECK(g_kick == K_READY);   // no ball yet
 
   ballInZone = true;
   at(1000);
@@ -55,7 +55,7 @@ TEST_CASE("defender kicker: arms when the ball arrives and fires KICK_DELAY_MS l
   at(1249);
   CHECK(g_kick == K_ARMING);
   CHECK_FALSE(coilOn);
-  at(1250);  // 250 ms after the ball arrived
+  at(1250);   // 250 ms after the ball arrived
   CHECK(g_kick == K_FIRING);
   CHECK(coilOn);
 }
@@ -71,19 +71,19 @@ TEST_CASE("defender kicker: the coil is on for KICK_MS, then rests for KICK_COOL
   CHECK(coilOn);
   at(349);
   CHECK(coilOn);
-  at(350);  // 100 ms on
+  at(350);   // 100 ms on
   CHECK_FALSE(coilOn);
   CHECK(g_kick == K_COOLDOWN);
 
-  at(2349);  // the ball is still there: no new kick while resting
+  at(2349);   // the ball is still there: no new kick while resting
   CHECK(g_kick == K_COOLDOWN);
   CHECK_FALSE(coilOn);
-  at(2350);  // 2000 ms rest
+  at(2350);   // 2000 ms rest
   CHECK(g_kick == K_READY);
   at(2351);
   CHECK(g_kick == K_ARMING);
   at(2601);
-  CHECK(coilOn);  // the next kick, 250 ms after arming again
+  CHECK(coilOn);   // the next kick, 250 ms after arming again
 }
 
 TEST_CASE("defender kicker: once armed, it fires even if the ball has gone") {

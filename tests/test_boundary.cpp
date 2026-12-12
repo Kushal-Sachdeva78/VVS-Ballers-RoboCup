@@ -43,7 +43,7 @@ void clearField() {
   lnStale = false;
 }
 
-}  // namespace
+}   // namespace
 
 TEST_CASE("boundary: the side indices and mask bits match the wire layout") {
   CHECK(US_BACK == MM_BACK);
@@ -80,15 +80,15 @@ TEST_CASE("boundary: wall and line on the same side -> drive away from it") {
 
 TEST_CASE("boundary: one sensor alone is not enough") {
   clearField();
-  us.mm[MM_FRONT] = 100;  // wall close in front, but no line
+  us.mm[MM_FRONT] = 100;   // wall close in front, but no line
   CHECK(boundaryEscapeSector() == S_NONE);
 
   clearField();
-  lineMask = QTR2_FRONT;  // line in front, but the wall is far away
+  lineMask = QTR2_FRONT;   // line in front, but the wall is far away
   CHECK(boundaryEscapeSector() == S_NONE);
 
   clearField();
-  us.mm[MM_FRONT] = 100;  // wall in front, line on the right: different sides
+  us.mm[MM_FRONT] = 100;   // wall in front, line on the right: different sides
   lineMask = QTR1_RIGHT;
   CHECK(boundaryEscapeSector() == S_NONE);
 }
@@ -99,7 +99,7 @@ TEST_CASE("boundary: the wall must be closer than BOUNDARY_MM (300 mm)") {
   lineMask = QTR2_FRONT;
   us.mm[MM_FRONT] = 299;
   CHECK(boundaryEscapeSector() == S_BACK);
-  us.mm[MM_FRONT] = 300;  // strictly less than: 300 mm is not a boundary
+  us.mm[MM_FRONT] = 300;   // strictly less than: 300 mm is not a boundary
   CHECK(boundaryEscapeSector() == S_NONE);
   us.mm[MM_FRONT] = 0;
   CHECK(boundaryEscapeSector() == S_BACK);
@@ -110,12 +110,12 @@ TEST_CASE("boundary: of several confirmed sides, flee the closest") {
   us.mm[MM_FRONT] = 250;
   us.mm[MM_RIGHT] = 120;
   lineMask = QTR2_FRONT | QTR1_RIGHT;
-  CHECK(boundaryEscapeSector() == S_LEFT);  // the right-hand wall is closer
+  CHECK(boundaryEscapeSector() == S_LEFT);   // the right-hand wall is closer
 
   clearField();
   us.mm[MM_BACK] = 90;
   us.mm[MM_LEFT] = 60;
-  us.mm[MM_FRONT] = 40;  // closest of all, but the front board sees no line
+  us.mm[MM_FRONT] = 40;   // closest of all, but the front board sees no line
   lineMask = QTR4_BACK | QTR3_LEFT;
   CHECK(boundaryEscapeSector() == S_RIGHT);
 }

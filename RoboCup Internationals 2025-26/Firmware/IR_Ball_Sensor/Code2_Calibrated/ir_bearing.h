@@ -21,15 +21,12 @@
 static inline float irChannelAngle(uint8_t ch)
 {
   float a = (float)((int)ch - FRONT_CHANNEL) * DIRECTION_SIGN * SENSOR_SPACING_DEG;
-  while (a >   180.0f) a -= 360.0f;
+  while (a > 180.0f) a -= 360.0f;
   while (a <= -180.0f) a += 360.0f;
   return a;
 }
 
 // Direction of the vector (sumSin, sumCos) in degrees: 0 = front, -180 .. 180.
-static inline float irBearingDeg(float sumSin, float sumCos)
-{
-  return atan2f(sumSin, sumCos) * 180.0f / PI;
-}
+static inline float irBearingDeg(float sumSin, float sumCos) { return atan2f(sumSin, sumCos) * 180.0f / PI; }
 
-#endif // IR_BEARING_H
+#endif   // IR_BEARING_H

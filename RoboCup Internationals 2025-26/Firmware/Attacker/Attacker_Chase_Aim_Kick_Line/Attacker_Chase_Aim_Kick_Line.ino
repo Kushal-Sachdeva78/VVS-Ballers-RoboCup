@@ -59,8 +59,8 @@
 
 // ----------------------------- Motor pins -----------------------------------
 const int SLEEP_PIN = 6;
-const int M1_EN = 2,  M1_DIR = 3;
-const int M2_EN = 4,  M2_DIR = 5;
+const int M1_EN = 2, M1_DIR = 3;
+const int M2_EN = 4, M2_DIR = 5;
 const int M3_EN = 10, M3_DIR = 9;
 const int M4_EN = 12, M4_DIR = 11;
 
@@ -94,9 +94,9 @@ enum TopState { ST_IDLE = 0, ST_CHASE = 1, ST_AVOID = 2, ST_AIM = 3 };
 //  Camera aim + kicker tunables.
 // ============================================================================
 // ---- Goal camera (OpenMV H7 on Serial2) ----
-#define   CAM_BAUD      115200
+#define CAM_BAUD 115200
 const unsigned long CAM_STALE_MS = 200;     // no valid cam frame this long -> "goal not seen"
-const int KICK_AIM_TOL_DEG = 5;             // fire only when |openCornerBear| <= this (deg)
+const int           KICK_AIM_TOL_DEG = 5;   // fire only when |openCornerBear| <= this (deg)
 
 // ---- Camera + IR ball fusion (the IR ring stays PRIMARY) ----
 // The camera also reports the orange ball (flags bit3 + ballBearing + ballDist). The
@@ -104,8 +104,8 @@ const int KICK_AIM_TOL_DEG = 5;             // fire only when |openCornerBear| <
 // a fallback when the IR ring drops the ball. The camera bearing is "+right, 0=front";
 // the IR `dir` uses this robot's reversed convention (a ball AHEAD reads near +/-180),
 // so the camera ball is mapped into that convention before it is compared/used.
-#define   USE_CAM_BALL_FUSION    1          // 0 = ignore the camera ball (IR-only chase)
-const uint8_t CAM_BALL_NEAR_CM      = 25;   // camera ball "short range" gate (cm)
+#define USE_CAM_BALL_FUSION 1               // 0 = ignore the camera ball (IR-only chase)
+const uint8_t CAM_BALL_NEAR_CM = 25;        // camera ball "short range" gate (cm)
 const int     CAM_BALL_DISAGREE_DEG = 35;   // |camBall - IR| over this at short range -> trust camera
 
 // ---- Aim behaviour ----
@@ -122,18 +122,18 @@ const int AIM_FORWARD_BIAS = 0;
 //     (this is "the turn thing").
 // 0 = bench/kicker-test mode: kick on ball capture alone (no camera needed),
 //     to test the kicker in isolation.
-#define   REQUIRE_GOAL_TO_KICK  1
+#define REQUIRE_GOAL_TO_KICK 1
 
 // ---- Avoidance debounce: reject single spurious frames ----
-const int AVOID_CONFIRM = 3;                // offending side must persist this many
-                                            // control passes before the robot flees
+const int AVOID_CONFIRM = 3;   // offending side must persist this many
+                               // control passes before the robot flees
 
 // ------------------------------- Tuning (original) --------------------------
-const int   DRIVE_SPEED   = 250;   // base wheel speed while chasing the ball
-const int   AVOID_SPEED   = 250;   // wheel speed while fleeing a boundary/obstacle
+const int DRIVE_SPEED = 250;   // base wheel speed while chasing the ball
+const int AVOID_SPEED = 250;   // wheel speed while fleeing a boundary/obstacle
 
-#define     HOLD_HEADING  1        // 1 = stay facing the setpoint, 0 = off
-#define     IR_DIR_INVERT 0        // set 1 if a ball on the RIGHT reads NEGATIVE
+#define HOLD_HEADING  1   // 1 = stay facing the setpoint, 0 = off
+#define IR_DIR_INVERT 0   // set 1 if a ball on the RIGHT reads NEGATIVE
 
 // ---- FUSED BOUNDARY ESCAPE distance (replaces the old US_AVOID_MM = 200) ----
 // BOUNDARY_MM is in boundary.h, beside boundaryEscapeSector(), which uses it.
@@ -142,7 +142,7 @@ float       Kp = 6.0, Ki = 0.0, Kd = 0.5;
 const float MAX_CORRECTION = 200;
 float       K_SIGN = -1.0;
 
-const unsigned long LOOP_MS       = 10;    // 100 Hz control update
+const unsigned long LOOP_MS = 10;          // 100 Hz control update
 const unsigned long IR_TIMEOUT_MS = 250;   // no IR frame this long -> no ball
 
 // ----------------- Capture sensor + solenoid kicker -------------------------
@@ -154,15 +154,15 @@ const int CAPTURE_TRIG = 20;
 const int CAPTURE_ECHO = 21;
 const int SOLENOID_PIN = 22;
 
-#define   CAPTURE_BALL_MM   45       // ball "captured" when closer than this (4.5 cm)
+#define CAPTURE_BALL_MM 45   // ball "captured" when closer than this (4.5 cm)
 // KICK_MS, KICK_COOLDOWN_MS, CONFIRM_SAMPLES and KICK_MAX_ON_MS are in kicker.h.
 
-const unsigned long CAPTURE_PING_MS         = 60;    // re-ping at ~17 Hz (HC-SR04 wants >= 60 ms)
-const unsigned int  CAPTURE_ECHO_TIMEOUT_US = 12000; // matches the working standalone test
+const unsigned long CAPTURE_PING_MS = 60;              // re-ping at ~17 Hz (HC-SR04 wants >= 60 ms)
+const unsigned int  CAPTURE_ECHO_TIMEOUT_US = 12000;   // matches the working standalone test
 
 // Relay polarity. ACTIVE-HIGH on this board (confirmed: active-LOW left the coil
 // energised from power-up). Keep 0 unless a relay swap behaves inverted.
-#define   RELAY_ACTIVE_LOW  0
+#define RELAY_ACTIVE_LOW 0
 #if RELAY_ACTIVE_LOW
   #define RELAY_ON_LEVEL  LOW
   #define RELAY_OFF_LEVEL HIGH
@@ -178,10 +178,10 @@ Adafruit_BNO055 bno = Adafruit_BNO055(55, 0x28, &Wire2);
 //  ULTRASONIC RECEIVER  -  US_PORT = Serial3; the side index enum (US_BACK ..
 //  US_RIGHT, in directions.h) is this robot's real orientation B,L,F,R.
 // ============================================================================
-#define US_SYNC0 0xAA
-#define US_SYNC1 0x55
-#define US_PORT  Serial3
-#define US_BAUD  115200
+#define US_SYNC0    0xAA
+#define US_SYNC1    0x55
+#define US_PORT     Serial3
+#define US_BAUD     115200
 #define US_STALE_MS 200
 
 enum { US_ST_OK = 0, US_ST_OUT_OF_RANGE, US_ST_HOLD };
@@ -192,26 +192,27 @@ struct UltrasonicData {
   uint8_t  seq;
   uint32_t lastUpdateMs;
 };
-UltrasonicData us = {{2600,2600,2600,2600},{1,1,1,1},0,0};
+UltrasonicData us = { { 2600, 2600, 2600, 2600 }, { 1, 1, 1, 1 }, 0, 0 };
 
 bool ultrasonicPoll(Stream &port) {
   static uint8_t buf[13];
   static uint8_t idx = 0;
-  bool got = false;
+  bool           got = false;
 
   while (port.available()) {
     uint8_t b = (uint8_t)port.read();
-    if (idx == 0)      { if (b == US_SYNC0) buf[idx++] = b; }
-    else if (idx == 1) { if (b == US_SYNC1) buf[idx++] = b; else idx = 0; }
-    else {
+    if (idx == 0) {
+      if (b == US_SYNC0) buf[idx++] = b;
+    } else if (idx == 1) {
+      if (b == US_SYNC1) buf[idx++] = b;
+      else idx = 0;
+    } else {
       buf[idx++] = b;
       if (idx >= 13) {
         idx = 0;
         if (crc8(&buf[2], 10) == buf[12]) {
-          for (uint8_t i = 0; i < 4; i++)
-            us.mm[i] = (uint16_t)buf[2 + 2 * i] | ((uint16_t)buf[3 + 2 * i] << 8);
-          for (uint8_t i = 0; i < 4; i++)
-            us.status[i] = (buf[10] >> (2 * i)) & 0x03;
+          for (uint8_t i = 0; i < 4; i++) us.mm[i] = (uint16_t)buf[2 + 2 * i] | ((uint16_t)buf[3 + 2 * i] << 8);
+          for (uint8_t i = 0; i < 4; i++) us.status[i] = (buf[10] >> (2 * i)) & 0x03;
           us.seq = buf[11];
           us.lastUpdateMs = millis();
           got = true;
@@ -235,42 +236,45 @@ bool ultrasonicStale() { return (millis() - us.lastUpdateMs) > US_STALE_MS; }
 //  Sync 0xA5/0x5A is deliberately distinct from the ultrasonic link's 0xAA/0x55
 //  so a mis-wire can't false-sync one stream onto the other.
 // ============================================================================
-#define LINE_SYNC0 0xA5
-#define LINE_SYNC1 0x5A
-#define LINE_PORT  Serial8
-#define LINE_BAUD  115200
+#define LINE_SYNC0    0xA5
+#define LINE_SYNC1    0x5A
+#define LINE_PORT     Serial8
+#define LINE_BAUD     115200
 #define LINE_STALE_MS 200
 // The QTR board -> robot direction mask bits (LN_RIGHT_BIT .. LN_BACK_BIT) are
 // in directions.h.
 
 struct LineData {
-  uint8_t  mask;        // bitmask of boards currently seeing the line
-  uint8_t  count[4];    // white-sensor count per board (R,F,L,B) -- diagnostics only
+  uint8_t  mask;       // bitmask of boards currently seeing the line
+  uint8_t  count[4];   // white-sensor count per board (R,F,L,B) -- diagnostics only
   uint8_t  seq;
   uint32_t lastUpdateMs;
 };
-LineData line = {0, {0, 0, 0, 0}, 0, 0};
+LineData line = { 0, { 0, 0, 0, 0 }, 0, 0 };
 
 bool linePoll(Stream &port) {
   static uint8_t buf[9];
   static uint8_t idx = 0;
-  bool got = false;
+  bool           got = false;
 
   while (port.available()) {
     uint8_t b = (uint8_t)port.read();
-    if (idx == 0)      { if (b == LINE_SYNC0) buf[idx++] = b; }
-    else if (idx == 1) { if (b == LINE_SYNC1) buf[idx++] = b; else idx = 0; }
-    else {
+    if (idx == 0) {
+      if (b == LINE_SYNC0) buf[idx++] = b;
+    } else if (idx == 1) {
+      if (b == LINE_SYNC1) buf[idx++] = b;
+      else idx = 0;
+    } else {
       buf[idx++] = b;
       if (idx >= 9) {
         idx = 0;
-        if (crc8(&buf[2], 6) == buf[8]) {       // SAME crc8 as the ultrasonic link
-          line.mask     = buf[2];
+        if (crc8(&buf[2], 6) == buf[8]) {   // SAME crc8 as the ultrasonic link
+          line.mask = buf[2];
           line.count[0] = buf[3];
           line.count[1] = buf[4];
           line.count[2] = buf[5];
           line.count[3] = buf[6];
-          line.seq      = buf[7];
+          line.seq = buf[7];
           line.lastUpdateMs = millis();
           got = true;
         }
@@ -283,8 +287,8 @@ bool linePoll(Stream &port) {
 bool lineStale() { return (millis() - line.lastUpdateMs) > LINE_STALE_MS; }
 bool lineRight() { return (line.mask & (1 << LN_RIGHT_BIT)) != 0; }
 bool lineFront() { return (line.mask & (1 << LN_FRONT_BIT)) != 0; }
-bool lineLeft()  { return (line.mask & (1 << LN_LEFT_BIT))  != 0; }
-bool lineBack()  { return (line.mask & (1 << LN_BACK_BIT))  != 0; }
+bool lineLeft() { return (line.mask & (1 << LN_LEFT_BIT)) != 0; }
+bool lineBack() { return (line.mask & (1 << LN_BACK_BIT)) != 0; }
 // ============================ end line receiver ==============================
 
 // ============================================================================
@@ -306,44 +310,47 @@ struct CameraData {
   bool     attackGoalSeen;
   bool     ownGoalSeen;
   bool     keeperSeen;
-  bool     ballSeen;         // camera sees the orange ball (fusion cross-check)
+  bool     ballSeen;   // camera sees the orange ball (fusion cross-check)
   int8_t   attackBearing;
   uint8_t  attackDist;
   int8_t   openCornerBear;   // THE aim angle
   int8_t   keeperBearing;
   int8_t   ownGoalBearing;
-  int8_t   ballBearing;      // + = ball to the robot's right (camera convention)
-  uint8_t  ballDist;         // coarse cm, 255 = far/unknown
+  int8_t   ballBearing;   // + = ball to the robot's right (camera convention)
+  uint8_t  ballDist;      // coarse cm, 255 = far/unknown
   uint32_t lastUpdateMs;
 };
-CameraData cam = {false, false, false, false, 0, 255, 0, 0, 0, 0, 255, 0};
+CameraData cam = { false, false, false, false, 0, 255, 0, 0, 0, 0, 255, 0 };
 
 bool camPoll(Stream &port) {
   static uint8_t buf[11];
   static uint8_t idx = 0;
-  bool got = false;
+  bool           got = false;
 
   while (port.available()) {
     uint8_t b = (uint8_t)port.read();
-    if (idx == 0)      { if (b == CAM_SYNC0) buf[idx++] = b; }
-    else if (idx == 1) { if (b == CAM_SYNC1) buf[idx++] = b; else idx = 0; }
-    else {
+    if (idx == 0) {
+      if (b == CAM_SYNC0) buf[idx++] = b;
+    } else if (idx == 1) {
+      if (b == CAM_SYNC1) buf[idx++] = b;
+      else idx = 0;
+    } else {
       buf[idx++] = b;
       if (idx >= 11) {
         idx = 0;
         if (crc8(&buf[2], 8) == buf[10]) {   // CRC-8 (poly 0x07) over the 8 payload bytes
           cam.attackGoalSeen = (buf[2] & 0x01) != 0;
-          cam.ownGoalSeen    = (buf[2] & 0x02) != 0;
-          cam.keeperSeen     = (buf[2] & 0x04) != 0;
-          cam.ballSeen       = (buf[2] & 0x08) != 0;
-          cam.attackBearing  = (int8_t)buf[3];
-          cam.attackDist     = buf[4];
+          cam.ownGoalSeen = (buf[2] & 0x02) != 0;
+          cam.keeperSeen = (buf[2] & 0x04) != 0;
+          cam.ballSeen = (buf[2] & 0x08) != 0;
+          cam.attackBearing = (int8_t)buf[3];
+          cam.attackDist = buf[4];
           cam.openCornerBear = (int8_t)buf[5];
-          cam.keeperBearing  = (int8_t)buf[6];
+          cam.keeperBearing = (int8_t)buf[6];
           cam.ownGoalBearing = (int8_t)buf[7];
-          cam.ballBearing    = (int8_t)buf[8];
-          cam.ballDist       = buf[9];
-          cam.lastUpdateMs   = millis();
+          cam.ballBearing = (int8_t)buf[8];
+          cam.ballDist = buf[9];
+          cam.lastUpdateMs = millis();
           got = true;
         }
       }
@@ -362,45 +369,52 @@ bool camStale() { return (millis() - cam.lastUpdateMs) > CAM_STALE_MS; }
 String        irBuf = "";
 float         g_ballDir = 500.0;
 bool          g_ballSeen = false;
-unsigned long g_lastIR   = 0;
+unsigned long g_lastIR = 0;
 
 // ------------------------------ PID state -----------------------------------
-float setpoint = 0, integral = 0, lastError = 0;
-float forwardHeading = 0;            // boot "forward" heading held in AVOID/CHASE/IDLE
-float aimHeading     = 0;            // setpoint while aiming the open corner (state 1)
-bool  g_hadBall      = false;        // rising-edge detector for entering possession
-bool  g_camNewFrame  = false;        // a fresh cam frame arrived since the last control pass
-int   g_avoidStreak  = 0;            // consecutive offending passes (boundary debounce)
+float         setpoint = 0, integral = 0, lastError = 0;
+float         forwardHeading = 0;      // boot "forward" heading held in AVOID/CHASE/IDLE
+float         aimHeading = 0;          // setpoint while aiming the open corner (state 1)
+bool          g_hadBall = false;       // rising-edge detector for entering possession
+bool          g_camNewFrame = false;   // a fresh cam frame arrived since the last control pass
+int           g_avoidStreak = 0;       // consecutive offending passes (boundary debounce)
 unsigned long lastLoop = 0;
 
 // ---------------------- Capture / kicker state ------------------------------
-uint16_t      g_captureMm       = 9999;
+uint16_t      g_captureMm = 9999;
 unsigned long g_lastCapturePing = 0;
-uint8_t       g_captureHits     = 0;
+uint8_t       g_captureHits = 0;
 
 enum KickState { K_IDLE = 0, K_KICKING, K_COOLDOWN };
-KickState     g_kick   = K_IDLE;
+KickState     g_kick = K_IDLE;
 unsigned long g_kickTs = 0;
 
-bool          g_solenoidOn   = false;
+bool          g_solenoidOn = false;
 unsigned long g_solenoidOnTs = 0;
 
 // ---- forward declarations --------------------------------------------------
-bool    ballInCaptureZone();
-bool    goalAimReady();
-Sector  classify(float dir);
-Sector  boundaryEscapeSector();
+bool   ballInCaptureZone();
+bool   goalAimReady();
+Sector classify(float dir);
+Sector boundaryEscapeSector();
 
 // ---------------------------------------------------------------------------
 void setMotor(int enPin, int dirPin, int speed) {
   speed = constrain(speed, -255, 255);
-  if (speed >= 0) { digitalWrite(dirPin, HIGH); analogWrite(enPin, speed); }
-  else            { digitalWrite(dirPin, LOW);  analogWrite(enPin, -speed); }
+  if (speed >= 0) {
+    digitalWrite(dirPin, HIGH);
+    analogWrite(enPin, speed);
+  } else {
+    digitalWrite(dirPin, LOW);
+    analogWrite(enPin, -speed);
+  }
 }
 
 void stopMotors() {
-  setMotor(M1_EN, M1_DIR, 0); setMotor(M2_EN, M2_DIR, 0);
-  setMotor(M3_EN, M3_DIR, 0); setMotor(M4_EN, M4_DIR, 0);
+  setMotor(M1_EN, M1_DIR, 0);
+  setMotor(M2_EN, M2_DIR, 0);
+  setMotor(M3_EN, M3_DIR, 0);
+  setMotor(M4_EN, M4_DIR, 0);
 }
 
 // Drive one sector pattern at `speed`, heading-hold correction layered on top.
@@ -411,12 +425,15 @@ void stopMotors() {
 // full tilt instead of being distorted by clamping each wheel independently.
 void driveSector(Sector s, int speed, float correction) {
   long w[4];
-  for (int i = 0; i < 4; i++)
-    w[i] = (long)moveSign[s][i] * speed + (long)(turnSign[i] * correction);
+  for (int i = 0; i < 4; i++) w[i] = (long)moveSign[s][i] * speed + (long)(turnSign[i] * correction);
 
   long m = 0;
-  for (int i = 0; i < 4; i++) { long a = (w[i] < 0) ? -w[i] : w[i]; if (a > m) m = a; }
-  if (m > 255) for (int i = 0; i < 4; i++) w[i] = (w[i] * 255) / m;
+  for (int i = 0; i < 4; i++) {
+    long a = (w[i] < 0) ? -w[i] : w[i];
+    if (a > m) m = a;
+  }
+  if (m > 255)
+    for (int i = 0; i < 4; i++) w[i] = (w[i] * 255) / m;
 
   setMotor(M1_EN, M1_DIR, (int)w[0]);
   setMotor(M2_EN, M2_DIR, (int)w[1]);
@@ -424,7 +441,7 @@ void driveSector(Sector s, int speed, float correction) {
   setMotor(M4_EN, M4_DIR, (int)w[3]);
 }
 
-float readHeading(){ return bno.getVector(Adafruit_BNO055::VECTOR_EULER).x(); }
+float readHeading() { return bno.getVector(Adafruit_BNO055::VECTOR_EULER).x(); }
 
 // IR parser - UNCHANGED. 'a' ends direction, 'b' ends frame; 500 = no ball.
 void pollIR() {
@@ -448,9 +465,9 @@ void pollIR() {
 //   forward : |dir| >= 150     right : -150..-80     left : 80..150
 //   back    : -80..80
 Sector classify(float dir) {
-  if (dir >= 150 || dir <= -150)  return S_FWD;
-  if (dir <= -80)                 return S_RIGHT;
-  if (dir >=  80)                 return S_LEFT;
+  if (dir >= 150 || dir <= -150) return S_FWD;
+  if (dir <= -80) return S_RIGHT;
+  if (dir >= 80) return S_LEFT;
   return S_BACK;
 }
 
@@ -468,31 +485,40 @@ Sector classify(float dir) {
 // qualifies and the US link is fresh.
 #define KEEP_OBSTACLE_FALLBACK 0
 #if KEEP_OBSTACLE_FALLBACK
-const uint16_t OBSTACLE_MM = 180;         // US-only dodge distance (< BOUNDARY_MM, no line needed)
-Sector obstacleDodgeSector() {
-  if (ultrasonicStale()) return S_NONE;
+const uint16_t OBSTACLE_MM = 180;   // US-only dodge distance (< BOUNDARY_MM, no line needed)
+Sector         obstacleDodgeSector() {
+          if (ultrasonicStale()) return S_NONE;
   int      worstSide = -1;
-  uint16_t worstMm   = OBSTACLE_MM;
-  for (int i = 0; i < 4; i++)
-    if (us.mm[i] < worstMm) { worstMm = us.mm[i]; worstSide = i; }
+          uint16_t worstMm = OBSTACLE_MM;
+          for (int i = 0; i < 4; i++)
+    if (us.mm[i] < worstMm) {
+              worstMm = us.mm[i];
+              worstSide = i;
+    }
   switch (worstSide) {
-    case US_FRONT: return S_BACK;
-    case US_BACK:  return S_FWD;
-    case US_RIGHT: return S_LEFT;
-    case US_LEFT:  return S_RIGHT;
-    default:       return S_NONE;
+            case US_FRONT: return S_BACK;
+            case US_BACK: return S_FWD;
+            case US_RIGHT: return S_LEFT;
+            case US_LEFT: return S_RIGHT;
+            default: return S_NONE;
   }
 }
 #endif
 
 // ----------------------- capture sensor + kicker ----------------------------
-void solenoidOn()  { digitalWrite(SOLENOID_PIN, RELAY_ON_LEVEL);
-                     if (!g_solenoidOn) { g_solenoidOn = true; g_solenoidOnTs = millis(); } }
-void solenoidOff() { digitalWrite(SOLENOID_PIN, RELAY_OFF_LEVEL); g_solenoidOn = false; }
-
-bool ballInCaptureZone() {
-  return (g_captureMm > 0 && g_captureMm < CAPTURE_BALL_MM);
+void solenoidOn() {
+  digitalWrite(SOLENOID_PIN, RELAY_ON_LEVEL);
+  if (!g_solenoidOn) {
+    g_solenoidOn = true;
+    g_solenoidOnTs = millis();
+  }
 }
+void solenoidOff() {
+  digitalWrite(SOLENOID_PIN, RELAY_OFF_LEVEL);
+  g_solenoidOn = false;
+}
+
+bool ballInCaptureZone() { return (g_captureMm > 0 && g_captureMm < CAPTURE_BALL_MM); }
 
 // Capture-mouth ping (self-throttled HC-SR04).
 void pollCapture() {
@@ -507,10 +533,13 @@ void pollCapture() {
   digitalWrite(CAPTURE_TRIG, LOW);
 
   unsigned long echo = pulseIn(CAPTURE_ECHO, HIGH, CAPTURE_ECHO_TIMEOUT_US);
-  g_captureMm = (echo == 0) ? 9999 : (uint16_t)(echo * 0.1715f);  // mm = us*(343/2)/1000
+  g_captureMm = (echo == 0) ? 9999 : (uint16_t)(echo * 0.1715f);   // mm = us*(343/2)/1000
 
-  if (ballInCaptureZone()) { if (g_captureHits < 255) g_captureHits++; }
-  else                     { g_captureHits = 0; }
+  if (ballInCaptureZone()) {
+    if (g_captureHits < 255) g_captureHits++;
+  } else {
+    g_captureHits = 0;
+  }
 }
 
 // Kick gate. REQUIRE_GOAL_TO_KICK 0 -> kick on capture alone (standalone-test
@@ -540,37 +569,50 @@ void setup() {
 
   Serial.begin(115200);
   IR_SERIAL.begin(IR_BAUD);
-  US_PORT.begin(US_BAUD);          // ultrasonic board on Serial3
-  LINE_PORT.begin(LINE_BAUD);      // line board on Serial8 (RX8 = pin 34)
-  CAM_PORT.begin(CAM_BAUD);        // OpenMV goal camera on Serial2 (RX2 = pin 7)
+  US_PORT.begin(US_BAUD);       // ultrasonic board on Serial3
+  LINE_PORT.begin(LINE_BAUD);   // line board on Serial8 (RX8 = pin 34)
+  CAM_PORT.begin(CAM_BAUD);     // OpenMV goal camera on Serial2 (RX2 = pin 7)
 
   pinMode(CAPTURE_TRIG, OUTPUT);
   digitalWrite(CAPTURE_TRIG, LOW);
   pinMode(CAPTURE_ECHO, INPUT);
 
   pinMode(SLEEP_PIN, OUTPUT);
-  pinMode(M1_EN, OUTPUT); pinMode(M1_DIR, OUTPUT);
-  pinMode(M2_EN, OUTPUT); pinMode(M2_DIR, OUTPUT);
-  pinMode(M3_EN, OUTPUT); pinMode(M3_DIR, OUTPUT);
-  pinMode(M4_EN, OUTPUT); pinMode(M4_DIR, OUTPUT);
+  pinMode(M1_EN, OUTPUT);
+  pinMode(M1_DIR, OUTPUT);
+  pinMode(M2_EN, OUTPUT);
+  pinMode(M2_DIR, OUTPUT);
+  pinMode(M3_EN, OUTPUT);
+  pinMode(M3_DIR, OUTPUT);
+  pinMode(M4_EN, OUTPUT);
+  pinMode(M4_DIR, OUTPUT);
   digitalWrite(SLEEP_PIN, HIGH);
   stopMotors();
 
   if (!bno.begin(OPERATION_MODE_IMUPLUS)) {
     Serial.println("BNO055 not found - check Wire2 wiring or try address 0x29.");
-    while (true) { stopMotors(); delay(100); }
+    while (true) {
+      stopMotors();
+      delay(100);
+    }
   }
   bno.setExtCrystalUse(true);
 
   delay(1000);
   float sum = 0;
-  for (int i = 0; i < 20; i++) { sum += readHeading(); delay(10); }
+  for (int i = 0; i < 20; i++) {
+    sum += readHeading();
+    delay(10);
+  }
   forwardHeading = sum / 20.0;
-  setpoint   = forwardHeading;
+  setpoint = forwardHeading;
   aimHeading = forwardHeading;
-  lastError = 0; integral = 0; lastLoop = millis();
+  lastError = 0;
+  integral = 0;
+  lastLoop = millis();
 
-  Serial.print("Center (forward) heading = "); Serial.println(forwardHeading, 1);
+  Serial.print("Center (forward) heading = ");
+  Serial.println(forwardHeading, 1);
 }
 
 void loop() {
@@ -579,10 +621,10 @@ void loop() {
   linePoll(LINE_PORT);                           // line board on Serial8
   if (camPoll(CAM_PORT)) g_camNewFrame = true;   // latch fresh cam frame for the aim outer loop
   pollCapture();
-  updateKicker();                                // fires when captured (+ aligned, if REQUIRE_GOAL_TO_KICK)
+  updateKicker();   // fires when captured (+ aligned, if REQUIRE_GOAL_TO_KICK)
 
   unsigned long now = millis();
-  if (now - lastLoop < LOOP_MS) return;          // 100 Hz control gate
+  if (now - lastLoop < LOOP_MS) return;   // 100 Hz control gate
   float dt = (now - lastLoop) / 1000.0;
   lastLoop = now;
 
@@ -596,48 +638,53 @@ void loop() {
 #if USE_CAM_BALL_FUSION
   if (cam.ballSeen && !camStale()) {
     // map the camera ball ("+right, 0=front") into the IR `dir` convention (ahead ~ +/-180)
-    float camDir  = wrap180(180.0f - (float)cam.ballBearing);
-    bool  camNear = (cam.ballDist <= CAM_BALL_NEAR_CM);     // 255 = far/unknown -> not near
+    float camDir = wrap180(180.0f - (float)cam.ballBearing);
+    bool  camNear = (cam.ballDist <= CAM_BALL_NEAR_CM);   // 255 = far/unknown -> not near
     if (!g_ballSeen) {
-      dir = camDir; ballSeen = true;                        // IR blind -> chase the camera ball
+      dir = camDir;
+      ballSeen = true;   // IR blind -> chase the camera ball
     } else if (camNear && fabs(wrap180(camDir - dir)) > (float)CAM_BALL_DISAGREE_DEG) {
-      dir = camDir;                                         // close range + IR disagrees -> trust camera
+      dir = camDir;   // close range + IR disagrees -> trust camera
     }
   }
 #endif
 
   imu::Vector<3> euler = bno.getVector(Adafruit_BNO055::VECTOR_EULER);
-  float heading = euler.x();
+  float          heading = euler.x();
 
   // ---- fused boundary escape (+ optional US-only dodge), then debounce ----
-  Sector avoidRaw = boundaryEscapeSector();      // line + US must agree on a side
+  Sector avoidRaw = boundaryEscapeSector();   // line + US must agree on a side
 #if KEEP_OBSTACLE_FALLBACK
   if (avoidRaw == S_NONE) avoidRaw = obstacleDodgeSector();   // lower-priority robot dodge
 #endif
-  if (avoidRaw != S_NONE) { if (g_avoidStreak < 1000) g_avoidStreak++; }
-  else                    { g_avoidStreak = 0; }
-  bool   avoidActive = (g_avoidStreak >= AVOID_CONFIRM);
+  if (avoidRaw != S_NONE) {
+    if (g_avoidStreak < 1000) g_avoidStreak++;
+  } else {
+    g_avoidStreak = 0;
+  }
+  bool avoidActive = (g_avoidStreak >= AVOID_CONFIRM);
 
   // ---- high-level state: AIM > AVOID > CHASE > IDLE ----
   bool haveBall = (g_captureHits >= CONFIRM_SAMPLES);
 
   TopState top;
-  if (haveBall)             top = ST_AIM;
-  else if (avoidActive)     top = ST_AVOID;
-  else if (ballSeen)        top = ST_CHASE;   // ballSeen = IR ring OR camera fallback (fusion)
-  else                      top = ST_IDLE;
+  if (haveBall) top = ST_AIM;
+  else if (avoidActive) top = ST_AVOID;
+  else if (ballSeen) top = ST_CHASE;   // ballSeen = IR ring OR camera fallback (fusion)
+  else top = ST_IDLE;
 
   // ---- setpoint selection: only AIM overrides the forward heading ----
   if (top == ST_AIM) {
-    if (!g_hadBall) {                            // rising edge into possession
-      aimHeading = heading;                      // hold here until the goal is seen
-      integral = 0; lastError = 0;               // drop chase windup; setpoint just jumped
+    if (!g_hadBall) {         // rising edge into possession
+      aimHeading = heading;   // hold here until the goal is seen
+      integral = 0;
+      lastError = 0;   // drop chase windup; setpoint just jumped
     }
     if (g_camNewFrame && !camStale() && cam.attackGoalSeen) {
       // outer loop: aim the open corner dead ahead. SIGN = AIM_TURN_SIGN (bench-verify).
       aimHeading = wrap180(heading + AIM_TURN_SIGN * (float)cam.openCornerBear);
     }
-    setpoint = aimHeading;                        // goal lost -> aimHeading untouched -> holds last good heading
+    setpoint = aimHeading;   // goal lost -> aimHeading untouched -> holds last good heading
   } else {
     setpoint = forwardHeading;
   }
@@ -647,9 +694,9 @@ void loop() {
   // ---- heading-hold PID (UNCHANGED maths) ----
   float correction = 0;
   if (HOLD_HEADING) {
-    float error   = wrap180(heading - setpoint);
+    float error = wrap180(heading - setpoint);
     integral += error * dt;
-    integral  = constrain(integral, -200, 200);
+    integral = constrain(integral, -200, 200);
     float deriv = (error - lastError) / dt;
     lastError = error;
     correction = K_SIGN * (Kp * error + Ki * integral + Kd * deriv);
@@ -661,16 +708,13 @@ void loop() {
     case ST_AIM:
       driveSector(S_FWD, AIM_FORWARD_BIAS, correction);   // spin in place to face the open corner
       break;
-    case ST_AVOID:
-      driveSector(avoidRaw, AVOID_SPEED, correction);
-      break;
-    case ST_CHASE:
-      driveSector(classify(dir), DRIVE_SPEED, correction);
-      break;
+    case ST_AVOID: driveSector(avoidRaw, AVOID_SPEED, correction); break;
+    case ST_CHASE: driveSector(classify(dir), DRIVE_SPEED, correction); break;
     case ST_IDLE:
     default:
       stopMotors();
-      integral = 0; lastError = 0;
+      integral = 0;
+      lastError = 0;
       break;
   }
 
@@ -678,41 +722,63 @@ void loop() {
   static unsigned long lastPrint = 0;
   if (now - lastPrint > 150) {
     lastPrint = now;
-    const char* topNm[] = { "IDLE", "CHASE", "AVOID", "AIM" };
-    const char* ks[]    = { "IDLE", "KICKING", "COOLDOWN" };
+    const char *topNm[] = { "IDLE", "CHASE", "AVOID", "AIM" };
+    const char *ks[] = { "IDLE", "KICKING", "COOLDOWN" };
 
-    Serial.print("[");   Serial.print(topNm[top]); Serial.print("] ");
-    Serial.print("dir="); Serial.print(dir, 1);
-    Serial.print(" US F="); Serial.print(us.mm[US_FRONT]);
-    Serial.print(" R=");    Serial.print(us.mm[US_RIGHT]);
-    Serial.print(" B=");    Serial.print(us.mm[US_BACK]);
-    Serial.print(" L=");    Serial.print(us.mm[US_LEFT]);
+    Serial.print("[");
+    Serial.print(topNm[top]);
+    Serial.print("] ");
+    Serial.print("dir=");
+    Serial.print(dir, 1);
+    Serial.print(" US F=");
+    Serial.print(us.mm[US_FRONT]);
+    Serial.print(" R=");
+    Serial.print(us.mm[US_RIGHT]);
+    Serial.print(" B=");
+    Serial.print(us.mm[US_BACK]);
+    Serial.print(" L=");
+    Serial.print(us.mm[US_LEFT]);
     Serial.print(ultrasonicStale() ? "(STALE)" : "");
     // ---- line PCB flags (fused escape needs line + US to agree) ----
     Serial.print(" | LN[");
     Serial.print(lineRight() ? "R" : "-");
     Serial.print(lineFront() ? "F" : "-");
-    Serial.print(lineLeft()  ? "L" : "-");
-    Serial.print(lineBack()  ? "B" : "-");
+    Serial.print(lineLeft() ? "L" : "-");
+    Serial.print(lineBack() ? "B" : "-");
     Serial.print("]");
     Serial.print(lineStale() ? "(STALE)" : "");
-    Serial.print(" lseq="); Serial.print(line.seq);
-    Serial.print(" avS=");  Serial.print(g_avoidStreak);
+    Serial.print(" lseq=");
+    Serial.print(line.seq);
+    Serial.print(" avS=");
+    Serial.print(g_avoidStreak);
     // ---- kicker diagnostics: relay vs capture at a glance ----
-    Serial.print(" | cap="); Serial.print(g_captureMm);
-    Serial.print("mm hits="); Serial.print(g_captureHits);
-    Serial.print(" relay=");  Serial.print(g_solenoidOn ? "ON" : "off");
-    Serial.print("/");        Serial.print(ks[g_kick]);
+    Serial.print(" | cap=");
+    Serial.print(g_captureMm);
+    Serial.print("mm hits=");
+    Serial.print(g_captureHits);
+    Serial.print(" relay=");
+    Serial.print(g_solenoidOn ? "ON" : "off");
+    Serial.print("/");
+    Serial.print(ks[g_kick]);
     // ---- camera + aim ----
-    Serial.print(" | CAM g="); Serial.print(cam.attackGoalSeen ? 1 : 0);
-    Serial.print(" open=");    Serial.print(cam.openCornerBear);
-    Serial.print(" ball=");    Serial.print(cam.ballSeen ? 1 : 0);
-    Serial.print("@");         Serial.print(cam.ballBearing);
-    Serial.print("/");         Serial.print(cam.ballDist);
+    Serial.print(" | CAM g=");
+    Serial.print(cam.attackGoalSeen ? 1 : 0);
+    Serial.print(" open=");
+    Serial.print(cam.openCornerBear);
+    Serial.print(" ball=");
+    Serial.print(cam.ballSeen ? 1 : 0);
+    Serial.print("@");
+    Serial.print(cam.ballBearing);
+    Serial.print("/");
+    Serial.print(cam.ballDist);
     Serial.print(camStale() ? "(STALE)" : "");
-    Serial.print(" KICKGATE="); Serial.print(goalAimReady() ? 1 : 0);
-    Serial.print(" aim=");      Serial.print(setpoint, 1);
-    Serial.print(" hdg=");      Serial.print(heading, 1);
-    Serial.print(" corr=");     Serial.println(correction, 1);
+    Serial.print(" KICKGATE=");
+    Serial.print(goalAimReady() ? 1 : 0);
+    Serial.print(" aim=");
+    Serial.print(setpoint, 1);
+    Serial.print(" hdg=");
+    Serial.print(heading, 1);
+    Serial.print(" corr=");
+    Serial.println(correction, 1);
   }
 }

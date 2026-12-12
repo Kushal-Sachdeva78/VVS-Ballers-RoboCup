@@ -51,11 +51,11 @@
 
 // ----------------------------- Motor pins -----------------------------------
 const int SLEEP_PIN = 6;
-const int M1_EN = 2,  M1_DIR = 3;
-const int M2_EN = 4,  M2_DIR = 5;
+const int M1_EN = 2, M1_DIR = 3;
+const int M2_EN = 4, M2_DIR = 5;
 const int M3_EN = 10, M3_DIR = 9;
 const int M4_EN = 12, M4_DIR = 11;
-const int SOLENOID_PIN = 22;        // kicker relay - forced OFF (no kicking here)
+const int SOLENOID_PIN = 22;   // kicker relay - forced OFF (no kicking here)
 
 // ------------------------ Movement sign patterns ----------------------------
 const int turnSign[4] = { -1, +1, -1, +1 };
@@ -77,19 +77,19 @@ const int moveSign[4][4] = {
 // ------------------------------- Gyro (heading PID) -------------------------
 // Verbatim attacker gains. Flip K_SIGN to +1.0 if holding heading SPINS the bot.
 Adafruit_BNO055 bno = Adafruit_BNO055(55, 0x28, &Wire2);
-float       Kp = 6.0, Ki = 0.0, Kd = 0.5;
-const float MAX_CORRECTION = 200;
-float       K_SIGN = 1.0;
-float       setpoint = 0, integral = 0, lastError = 0;
+float           Kp = 6.0, Ki = 0.0, Kd = 0.5;
+const float     MAX_CORRECTION = 200;
+float           K_SIGN = 1.0;
+float           setpoint = 0, integral = 0, lastError = 0;
 
 // ============================================================================
 //  ULTRASONIC RECEIVER (Serial3) - parser copied UNCHANGED from the attacker.
 //  US enum is the robot's REAL orientation; >>> fix it here if the board moves.
 // ============================================================================
-#define US_SYNC0 0xAA
-#define US_SYNC1 0x55
-#define US_PORT  Serial3
-#define US_BAUD  115200
+#define US_SYNC0    0xAA
+#define US_SYNC1    0x55
+#define US_PORT     Serial3
+#define US_BAUD     115200
 #define US_STALE_MS 200
 
 enum { US_BACK = 0, US_LEFT = 1, US_FRONT = 2, US_RIGHT = 3 };
@@ -101,14 +101,13 @@ struct UltrasonicData {
   uint8_t  seq;
   uint32_t lastUpdateMs;
 };
-UltrasonicData us = {{2600,2600,2600,2600},{1,1,1,1},0,0};
+UltrasonicData us = { { 2600, 2600, 2600, 2600 }, { 1, 1, 1, 1 }, 0, 0 };
 
 static uint8_t us_crc8(const uint8_t *d, uint8_t n) {
   uint8_t c = 0x00;
   while (n--) {
     c ^= *d++;
-    for (uint8_t b = 0; b < 8; b++)
-      c = (c & 0x80) ? (uint8_t)((c << 1) ^ 0x07) : (uint8_t)(c << 1);
+    for (uint8_t b = 0; b < 8; b++) c = (c & 0x80) ? (uint8_t)((c << 1) ^ 0x07) : (uint8_t)(c << 1);
   }
   return c;
 }
@@ -116,20 +115,21 @@ static uint8_t us_crc8(const uint8_t *d, uint8_t n) {
 bool ultrasonicPoll(Stream &port) {
   static uint8_t buf[13];
   static uint8_t idx = 0;
-  bool got = false;
+  bool           got = false;
   while (port.available()) {
     uint8_t b = (uint8_t)port.read();
-    if (idx == 0)      { if (b == US_SYNC0) buf[idx++] = b; }
-    else if (idx == 1) { if (b == US_SYNC1) buf[idx++] = b; else idx = 0; }
-    else {
+    if (idx == 0) {
+      if (b == US_SYNC0) buf[idx++] = b;
+    } else if (idx == 1) {
+      if (b == US_SYNC1) buf[idx++] = b;
+      else idx = 0;
+    } else {
       buf[idx++] = b;
       if (idx >= 13) {
         idx = 0;
         if (us_crc8(&buf[2], 10) == buf[12]) {
-          for (uint8_t i = 0; i < 4; i++)
-            us.mm[i] = (uint16_t)buf[2 + 2 * i] | ((uint16_t)buf[3 + 2 * i] << 8);
-          for (uint8_t i = 0; i < 4; i++)
-            us.status[i] = (buf[10] >> (2 * i)) & 0x03;
+          for (uint8_t i = 0; i < 4; i++) us.mm[i] = (uint16_t)buf[2 + 2 * i] | ((uint16_t)buf[3 + 2 * i] << 8);
+          for (uint8_t i = 0; i < 4; i++) us.status[i] = (buf[10] >> (2 * i)) & 0x03;
           us.seq = buf[11];
           us.lastUpdateMs = millis();
           got = true;
@@ -150,9 +150,9 @@ bool usValid(uint8_t i) { return !ultrasonicStale() && us.status[i] == US_ST_OK;
 const unsigned long IR_TIMEOUT_MS = 250;
 
 String        irBuf = "";
-float         g_ballDir  = 500.0;   // 500 = no-ball sentinel
+float         g_ballDir = 500.0;   // 500 = no-ball sentinel
 bool          g_ballSeen = false;
-unsigned long g_lastIR   = 0;
+unsigned long g_lastIR = 0;
 
 void pollIR() {
   while (IR_SERIAL.available()) {
@@ -174,35 +174,46 @@ void pollIR() {
 // ------------------------------ motor helpers -------------------------------
 void setMotor(int enPin, int dirPin, int speed) {
   speed = constrain(speed, -255, 255);
-  if (speed >= 0) { digitalWrite(dirPin, HIGH); analogWrite(enPin, speed); }
-  else            { digitalWrite(dirPin, LOW);  analogWrite(enPin, -speed); }
+  if (speed >= 0) {
+    digitalWrite(dirPin, HIGH);
+    analogWrite(enPin, speed);
+  } else {
+    digitalWrite(dirPin, LOW);
+    analogWrite(enPin, -speed);
+  }
 }
 
 void stopMotors() {
-  setMotor(M1_EN, M1_DIR, 0); setMotor(M2_EN, M2_DIR, 0);
-  setMotor(M3_EN, M3_DIR, 0); setMotor(M4_EN, M4_DIR, 0);
+  setMotor(M1_EN, M1_DIR, 0);
+  setMotor(M2_EN, M2_DIR, 0);
+  setMotor(M3_EN, M3_DIR, 0);
+  setMotor(M4_EN, M4_DIR, 0);
 }
 
 // Sector translation at `speed`, with the heading-hold correction layered on
 // top. driveSector(S_FWD, 0, correction) => pure heading hold (no translation).
 void driveSector(Sector s, int speed, float correction) {
-  setMotor(M1_EN, M1_DIR, moveSign[s][0]*speed + (int)(turnSign[0]*correction));
-  setMotor(M2_EN, M2_DIR, moveSign[s][1]*speed + (int)(turnSign[1]*correction));
-  setMotor(M3_EN, M3_DIR, moveSign[s][2]*speed + (int)(turnSign[2]*correction));
-  setMotor(M4_EN, M4_DIR, moveSign[s][3]*speed + (int)(turnSign[3]*correction));
+  setMotor(M1_EN, M1_DIR, moveSign[s][0] * speed + (int)(turnSign[0] * correction));
+  setMotor(M2_EN, M2_DIR, moveSign[s][1] * speed + (int)(turnSign[1] * correction));
+  setMotor(M3_EN, M3_DIR, moveSign[s][2] * speed + (int)(turnSign[2] * correction));
+  setMotor(M4_EN, M4_DIR, moveSign[s][3] * speed + (int)(turnSign[3] * correction));
 }
 
 // ------------------------------ heading PID ---------------------------------
-float wrap180(float a){ while (a > 180) a -= 360; while (a < -180) a += 360; return a; }
-float readHeading(){ return bno.getVector(Adafruit_BNO055::VECTOR_EULER).x(); }
+float wrap180(float a) {
+  while (a > 180) a -= 360;
+  while (a < -180) a += 360;
+  return a;
+}
+float readHeading() { return bno.getVector(Adafruit_BNO055::VECTOR_EULER).x(); }
 
 // Yaw correction to hold the boot heading. Deadbanded so gyro noise won't jitter.
 float headingCorrection(float dt) {
   float heading = readHeading();
-  float error   = wrap180(heading - setpoint);
+  float error = wrap180(heading - setpoint);
   if (fabs(error) < HEADING_DEADBAND_DEG) error = 0;
   integral += error * dt;
-  integral  = constrain(integral, -200, 200);
+  integral = constrain(integral, -200, 200);
   float deriv = (dt > 0) ? (error - lastError) / dt : 0;
   lastError = error;
   float corr = K_SIGN * (Kp * error + Ki * integral + Kd * deriv);
@@ -210,8 +221,8 @@ float headingCorrection(float dt) {
 }
 
 // ----------------------------- loop timing ----------------------------------
-const unsigned long LOOP_MS = 10;          // 100 Hz
-unsigned long lastLoop = 0;
+const unsigned long LOOP_MS = 10;   // 100 Hz
+unsigned long       lastLoop = 0;
 
 // ---------------------------------------------------------------------------
 void setup() {
@@ -223,30 +234,43 @@ void setup() {
   US_PORT.begin(US_BAUD);
 
   pinMode(SOLENOID_PIN, OUTPUT);
-  digitalWrite(SOLENOID_PIN, LOW);         // kicker relay OFF (boot-safe; unused)
+  digitalWrite(SOLENOID_PIN, LOW);   // kicker relay OFF (boot-safe; unused)
 
   pinMode(SLEEP_PIN, OUTPUT);
-  pinMode(M1_EN, OUTPUT); pinMode(M1_DIR, OUTPUT);
-  pinMode(M2_EN, OUTPUT); pinMode(M2_DIR, OUTPUT);
-  pinMode(M3_EN, OUTPUT); pinMode(M3_DIR, OUTPUT);
-  pinMode(M4_EN, OUTPUT); pinMode(M4_DIR, OUTPUT);
+  pinMode(M1_EN, OUTPUT);
+  pinMode(M1_DIR, OUTPUT);
+  pinMode(M2_EN, OUTPUT);
+  pinMode(M2_DIR, OUTPUT);
+  pinMode(M3_EN, OUTPUT);
+  pinMode(M3_DIR, OUTPUT);
+  pinMode(M4_EN, OUTPUT);
+  pinMode(M4_DIR, OUTPUT);
   digitalWrite(SLEEP_PIN, HIGH);
   stopMotors();
 
   // IMU fusion: relative heading from gyro+accel, magnetometer ignored.
   if (!bno.begin(OPERATION_MODE_IMUPLUS)) {
     Serial.println("BNO055 not found - check Wire2 wiring or try address 0x29.");
-    while (true) { stopMotors(); delay(100); }
+    while (true) {
+      stopMotors();
+      delay(100);
+    }
   }
   bno.setExtCrystalUse(true);
 
-  delay(1000);                             // let fusion settle
+  delay(1000);   // let fusion settle
   float sum = 0;
-  for (int i = 0; i < 20; i++) { sum += readHeading(); delay(10); }
-  setpoint = sum / 20.0;                    // the "forward" heading it will hold
-  lastError = 0; integral = 0; lastLoop = millis();
+  for (int i = 0; i < 20; i++) {
+    sum += readHeading();
+    delay(10);
+  }
+  setpoint = sum / 20.0;   // the "forward" heading it will hold
+  lastError = 0;
+  integral = 0;
+  lastLoop = millis();
 
-  Serial.print("Defender_NoLine ready. Forward heading = "); Serial.println(setpoint, 1);
+  Serial.print("Defender_NoLine ready. Forward heading = ");
+  Serial.println(setpoint, 1);
 }
 
 // ---------------------------------------------------------------------------
@@ -269,31 +293,57 @@ void loop() {
 
   // ---- pick ONE translation by priority (wall escape > range > ball L/R) ----
   bool rNear = usValid(US_RIGHT) && (int)us.mm[US_RIGHT] <= SIDE_AVOID_MM;
-  bool lNear = usValid(US_LEFT)  && (int)us.mm[US_LEFT]  <= SIDE_AVOID_MM;
+  bool lNear = usValid(US_LEFT) && (int)us.mm[US_LEFT] <= SIDE_AVOID_MM;
 
-  Sector cmd = S_FWD;          // default = hold position (speed 0) but keep facing forward
-  int    speed = 0;
-  const char* why = "hold (face fwd)";
+  Sector      cmd = S_FWD;   // default = hold position (speed 0) but keep facing forward
+  int         speed = 0;
+  const char *why = "hold (face fwd)";
 
   if (rNear || lNear) {
     // PRIORITY 1: too close to a side wall -> slide AWAY from the closer one.
     bool awayLeft = (rNear && lNear) ? ((int)us.mm[US_RIGHT] <= (int)us.mm[US_LEFT]) : rNear;
-    if (awayLeft) { cmd = S_LEFT;  speed = LATERAL_SPEED; why = "wall RIGHT<=20cm -> LEFT"; }
-    else          { cmd = S_RIGHT; speed = LATERAL_SPEED; why = "wall LEFT<=20cm -> RIGHT"; }
+    if (awayLeft) {
+      cmd = S_LEFT;
+      speed = LATERAL_SPEED;
+      why = "wall RIGHT<=20cm -> LEFT";
+    } else {
+      cmd = S_RIGHT;
+      speed = LATERAL_SPEED;
+      why = "wall LEFT<=20cm -> RIGHT";
+    }
   } else if (!usValid(US_BACK)) {
-    cmd = S_FWD; speed = 0; why = "back US invalid -> hold";          // fail-safe
+    cmd = S_FWD;
+    speed = 0;
+    why = "back US invalid -> hold";   // fail-safe
   } else if ((int)us.mm[US_BACK] > BACK_STANDOFF_MAX_MM) {
-    cmd = S_BACK; speed = DEPTH_SPEED; why = "above range -> BACK";
+    cmd = S_BACK;
+    speed = DEPTH_SPEED;
+    why = "above range -> BACK";
   } else if ((int)us.mm[US_BACK] < BACK_STANDOFF_MIN_MM) {
-    cmd = S_FWD;  speed = DEPTH_SPEED; why = "below range -> FORWARD";
+    cmd = S_FWD;
+    speed = DEPTH_SPEED;
+    why = "below range -> FORWARD";
   } else {
     // in range -> track the ball by the SIGN of the IR bearing. On this keeper the
     // IR 0 deg faces the own goal, so a ball straight ahead reads near +/-180:
     //   |dir| >= IR_FRONT_DEG -> FRONT (lined up) -> hold;  dir<0 -> RIGHT;  dir>0 -> LEFT.
-    if      (!g_ballSeen)                    { cmd = S_FWD;   speed = 0;             why = "in range, no ball -> hold"; }
-    else if (fabs(dir) >= IR_FRONT_DEG)      { cmd = S_FWD;   speed = 0;             why = "in range, ball FRONT -> hold"; }
-    else if (dir < 0)                        { cmd = S_RIGHT; speed = LATERAL_SPEED; why = "in range, ball (-) -> RIGHT"; }
-    else                                     { cmd = S_LEFT;  speed = LATERAL_SPEED; why = "in range, ball (+) -> LEFT"; }
+    if (!g_ballSeen) {
+      cmd = S_FWD;
+      speed = 0;
+      why = "in range, no ball -> hold";
+    } else if (fabs(dir) >= IR_FRONT_DEG) {
+      cmd = S_FWD;
+      speed = 0;
+      why = "in range, ball FRONT -> hold";
+    } else if (dir < 0) {
+      cmd = S_RIGHT;
+      speed = LATERAL_SPEED;
+      why = "in range, ball (-) -> RIGHT";
+    } else {
+      cmd = S_LEFT;
+      speed = LATERAL_SPEED;
+      why = "in range, ball (+) -> LEFT";
+    }
   }
 
   // speed 0 => moveSign term is 0, so only the heading correction is applied.
@@ -303,13 +353,20 @@ void loop() {
   static unsigned long lastPrint = 0;
   if (now - lastPrint > 150) {
     lastPrint = now;
-    Serial.print("B=");  Serial.print(us.mm[US_BACK]);
-    Serial.print(" L="); Serial.print(us.mm[US_LEFT]);
-    Serial.print(" R="); Serial.print(us.mm[US_RIGHT]);
+    Serial.print("B=");
+    Serial.print(us.mm[US_BACK]);
+    Serial.print(" L=");
+    Serial.print(us.mm[US_LEFT]);
+    Serial.print(" R=");
+    Serial.print(us.mm[US_RIGHT]);
     Serial.print(ultrasonicStale() ? "(stale)" : "");
-    Serial.print("  ball="); Serial.print(g_ballSeen ? "Y" : "n");
-    Serial.print(" dir=");   Serial.print(dir, 1);
-    Serial.print(" corr=");  Serial.print(correction, 1);
-    Serial.print("   -> ");  Serial.println(why);
+    Serial.print("  ball=");
+    Serial.print(g_ballSeen ? "Y" : "n");
+    Serial.print(" dir=");
+    Serial.print(dir, 1);
+    Serial.print(" corr=");
+    Serial.print(correction, 1);
+    Serial.print("   -> ");
+    Serial.println(why);
   }
 }

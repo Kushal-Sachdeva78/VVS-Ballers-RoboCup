@@ -8,6 +8,10 @@
 //  Only the ACTIVE role's *Loop() runs each pass; *SafeStop() stops that role's
 //  motors and releases the solenoid when the arbitrated role changes.
 // ============================================================================
-void attackerSetup();   void attackerLoop();   void attackerSafeStop();
-void defenderSetup();   void defenderLoop();   void defenderSafeStop();
-#endif // ROLES_H
+void attackerSetup();
+void attackerLoop();
+void attackerSafeStop();
+void defenderSetup();
+void defenderLoop();
+void defenderSafeStop();
+#endif   // ROLES_H
