@@ -174,6 +174,35 @@ guarded by an identical **CRC-8 (poly 0x07)**; the IR link is plain delimited AS
 Full byte-level layouts are in the
 [technical deep-dive](RoboCup%20Internationals%202025-26/Docs/HOW_IT_WORKS.md).
 
+## What we measured
+
+<p align="center">
+  <img src="RoboCup%20Internationals%202025-26/Docs/Images/Diagrams/Stall_Current_Graph.png" alt="Per-motor current during a 2 s stall: about 1.6 A with the limiter off, held between about 0.65 and 1.0 A with it on" width="720">
+</p>
+
+**Motor current at a stall.** The current in one motor over the first two seconds of a stalled wheel. Without the
+limiter it settles near 1.6 A. With it, a Nano Every reads each driver's IPROPI current output and pulls DRVOFF at
+1.0 A, so the current stays between about 0.65 and 1.0 A
+([`Motor_Current_Limit_1A`](RoboCup%20Internationals%202025-26/Firmware/Motor_Current/Motor_Current_Limit_1A)).
+
+<p align="center">
+  <img src="RoboCup%20Internationals%202025-26/Docs/Images/Diagrams/Bearing_Error_Graph.png" alt="Mean bearing error against ball distance: the IR ring alone reaches about 19 degrees at 10 cm; fused with the camera it stays near 4 to 5 degrees" width="720">
+</p>
+
+**Ball bearing error against distance.** The mean bearing error of the IR ring alone and of the ring fused with the
+camera, from 10 to 120 cm. The ring alone is worst with the ball close (about 19° at 10 cm); fused with the camera
+the error stays near 4-5° across the whole range.
+
+## Lessons and next version
+
+- **What failed:** at a stall the motor drivers overheated, the ultrasonic board reset when the motors drew current,
+  and the IR ring's bearing was unreliable with the ball close to the robot.
+- **What we changed:** with our mentor's help, a separate Nano Every now cuts any motor above about 1 A, a bulk
+  capacitor stopped the ultrasonic resets, and smoothing plus camera fusion fixed the IR ring at short range.
+- **Next version:** wire the referee module's GO signal into `refereeGo()` so role switching resumes cleanly after a
+  stoppage, move the current limiting onto the main board, and correct the Power board's `24V_Out1` label in a
+  Rev B.
+
 ## Team
 
 | Member | Roles |

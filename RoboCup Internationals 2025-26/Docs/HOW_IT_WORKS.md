@@ -478,12 +478,11 @@ The constants most worth knowing, by file:
 3. **Level-shift the ultrasonic TX** into the 3.3 V Teensy RX (§4.2).
 4. **The ultrasonic side enum is robot-specific** (board mounted 180°); fix it in one
    place if the board is re-seated.
-6. **Roles: flash-time by default, with optional radio switching** — the attacker and
-   defender are the same robot with different main-board firmware. An optional
-   nRF24L01+ link (`Firmware/Comms/RobotLink`) adds partner-aware role-switching: a
-   robot that loses its partner's heartbeat covers the goal as keeper and resumes its
-   base role at the next referee GO. Without the radio fitted, each robot plays its
-   static flash-time role.
+5. **Roles: one build, switched by radio.** Both robots run `Firmware/RobotMain`, which holds
+   the attacker and the keeper. Its nRF24L01+ link (`Firmware/Comms/RobotLink`) makes role
+   switching partner-aware: a robot that loses its partner's heartbeat covers the goal as
+   keeper. Without the radio fitted, each robot plays its base role, set at flash time.
+   `refereeGo()` is still a stub (see `Firmware/RobotMain/README.md`).
 
 ---
 
