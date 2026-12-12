@@ -2,6 +2,11 @@
 firmware-hex/
 kicad-out/
 
+# Documentation site: the built site, and the schematic PDFs and interactive BOMs
+# made by tools/docs_kicad.py
+site/
+kicad-docs/
+
 # Python
 __pycache__/
 *.pyc
