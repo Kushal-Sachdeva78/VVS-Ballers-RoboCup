@@ -44,7 +44,7 @@ WhatsApp group. Half the funding came from sponsors and half from parents.
   ([Test results](test-results.md)).
 - **Next version:** wire the referee module's GO signal into `refereeGo()` so role
   switching resumes cleanly after a stoppage, move the current limiting onto the
-  main board, and correct the Power board's `24V_Out1` label in a Rev B.
+  main board, and correct the Power board's `24V_Out1` label in its next revision.
 
 ## 2025-26: Nationals (India), 1st place
 
