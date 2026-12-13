@@ -145,6 +145,7 @@ static uint16_t medianOf(const uint16_t *buf, uint8_t n) {
     }
     t[j + 1] = k;
   }
+  // cppcheck-suppress uninitvar ; n >= 1 at every call (histCnt is incremented first), so t[n / 2] was written above
   return t[n / 2];
 }
 
