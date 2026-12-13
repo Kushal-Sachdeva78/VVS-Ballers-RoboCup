@@ -2,7 +2,7 @@
 """Write the simplified 3D model of the Power board's DC-DC converter modules.
 
 The Power board carries three converter modules: the step-up (boost) module for
-the solenoid supply (an XL6019 module in the BOM) and the 5 V and 3.3 V
+the solenoid supply and the 5 V and 3.3 V
 step-down (buck) modules. Each is a small module board soldered onto four single
 pins (IN, IN GND, OUT, OUT GND), and the Power board's silkscreen marks its
 outline. This script writes the one STEP model that stands in for all three in
@@ -12,7 +12,7 @@ KiCad's 3D viewer and renders. It is a plain model, not a measured one:
                 the edges: the outline on the Power board's silkscreen and its
                 pin pads. It rests on the 2.54 mm plastic of the board's pin
                 headers, as on the built board.
-  regulator     a TO-263-5 package, the XL6019's package: body 10.0 x 9.25 mm
+  regulator     a TO-263-5 package, the regulator package in the photos: body 10.0 x 9.25 mm
                 and 4.4 mm high, a 1.0 mm tab and five 0.8 mm leads on a 1.7 mm
                 pitch reaching 4.7 mm out (the TO-263-5 outline of KiCad's
                 TO-263-5 footprint and model). The buck modules' regulators are
