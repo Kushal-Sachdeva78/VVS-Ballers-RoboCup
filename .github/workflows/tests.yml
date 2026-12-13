@@ -1,0 +1,31 @@
+name: Unit tests
+
+# Builds and runs the host-side unit tests in tests/ with g++ and doctest: known
+# answers for the link CRC-8, wrap180(), the attacker's boundary decision, the
+# kicker timing of both roles and the IR ring's bearing. The same command works
+# on a laptop with g++ and doctest installed: make -C tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Unit tests (doctest, g++)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install doctest
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends doctest-dev
+
+      - name: Build and run the tests
+        run: |
+          g++ --version
+          make -C tests

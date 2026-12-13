@@ -26,12 +26,36 @@ each subsystem and the inter-board protocols.
 | Ultrasonic (Nano Every) | `Ultrasonic/Ultrasonic_NanoEvery` | **ran at Incheon 2026** | 4× HC-SR04, opposite-pair pinging |
 | Camera (OpenMV H7) | `Camera/Goal_Cam.py` | **ran at Incheon 2026** | goal / keeper / open-corner vision |
 | Camera (OpenMV H7) | `Camera/Goal_Cam_Ball.py` | tool | same frame + orange-ball overlay, for tuning |
+| Main, Line ring, Ultrasonic | `Shared` | module | master copies of `crc8.h` (the CRC-8 of the wired links) and `wrap180.h`, copied beside each sketch that uses them (see below) |
 
 Earlier and alternative versions live in [`../Legacy/Firmware`](../Legacy/Firmware):
 the no-line attacker and keeper, and two sketches that did not run at Incheon
 (`Line_PCB_Baseline`, the auto-learning line detector; `Motor_Current_Supervisor`,
 the stall-timer version of the current limiter). `Code2_Refined`, the IR sketch
 before calibration, is now the `USE_CALIBRATION 0` setting of `Code2_Calibrated`.
+
+## Headers beside the sketches
+
+The logic that the [unit tests](#unit-tests) check sits in small headers next to
+the sketch that uses it, so the tests compile exactly the code the boards run:
+
+| Header | What it holds |
+|---|---|
+| `Shared/crc8.h` | `crc8()`, the CRC-8 (poly 0x07, init 0x00) on the ultrasonic, line and camera frames |
+| `Shared/wrap180.h` | `wrap180()`, which folds an angle into -180 .. 180 for the heading PID and the aim |
+| `Attacker/Attacker_Chase_Aim_Kick_Line/directions.h` | the attacker's drive sectors, ultrasonic side indices and line-mask bits |
+| `Attacker/Attacker_Chase_Aim_Kick_Line/boundary.h` | `boundaryEscapeSector()` and `BOUNDARY_MM`: the fused line + ultrasonic boundary decision |
+| `Attacker/Attacker_Chase_Aim_Kick_Line/kicker.h` | the attacker's kicker timing and state machine, `updateKicker()` |
+| `Defender/Defender_Full/kicker.h` | the keeper's clearing-kick timing and state machine, `updateKicker()` |
+| `IR_Ball_Sensor/Code2_Calibrated/ir_bearing.h` | the IR ring's channel angles and the bearing of its intensity-weighted vector sum |
+
+An Arduino sketch can only include files from its own folder, so `Shared/` holds
+the master copy of each header that several sketches use, and
+`python tools/sync_robotmain.py` copies it beside each of them (`crc8.h` beside the
+five sketches that send or check a frame, `wrap180.h` beside the attacker and the
+defender). Edit the master, never a copy. `boundary.h` and the two `kicker.h` use
+the sketch's own state (the link data, the solenoid functions), so each sketch
+includes them at the point where that state has been declared.
 
 ## Build quick-reference
 
@@ -80,4 +104,83 @@ python tools/build_firmware.py --hex-dir firmware-hex
 ```
 
 The same check also runs `python tools/sync_robotmain.py --check`, which fails if
-`RobotMain`'s generated role files or its copy of RobotLink are out of date.
+`RobotMain`'s generated role files, its copy of RobotLink or a copy of a `Shared`
+header is out of date.
+
+### Unit tests
+
+[`tests/`](../../tests) holds host-side unit tests, written with
+[doctest](https://github.com/doctest/doctest) and built with g++, with known
+answers for the logic in the headers above:
+
+- **CRC-8:** the CRC-8/SMBUS check value (0xF4 for `"123456789"`), short inputs,
+  and a line, an ultrasonic and a camera frame, in each of which every single-bit
+  error is caught.
+- **`wrap180()`:** angles in range, whole turns removed, the heading error taking
+  the short way round, and a sweep from -1080 to 1080 degrees.
+- **Boundary decision:** each side, one sensor alone not being enough, the
+  300 mm threshold, the closest side winning, ties, and stale links, written with
+  the raw indices and mask bits used on the wires.
+- **Kicker timing:** both roles' state machines on a simulated millisecond clock:
+  the attacker's 2-ping capture, aim gate, 500 ms pulse, 1500 ms rest and 600 ms
+  hard cutoff, and the keeper's 250 ms delay, 100 ms pulse and 2000 ms rest.
+- **IR bearing:** the channel angles, the bearing of a vector, and
+  `IRSensor::update()` itself, built for the PC with a stand-in ADC
+  (`tests/shim/Arduino.h`) and this board's calibration: balls on and between
+  channels, across the +/-180 wrap, the lone-channel guard, the noise floor, the
+  detection hysteresis and the smoothing.
+
+The [unit test workflow](../../.github/workflows/tests.yml) builds and runs them on
+every push and pull request. On a computer with g++, make and doctest (on Debian or
+Ubuntu, `sudo apt install doctest-dev`), from the repository root:
+
+```
+make -C tests
+```
+
+`make -C tests DOCTEST_INCLUDE=<folder>` uses a doctest kept elsewhere: the folder
+that holds `doctest/doctest.h`.
+
+### Code style
+
+Every sketch, `.cpp` and `.h` in this folder and in `../Legacy/Firmware`, and the
+tests, are formatted with clang-format 14 to the repository's
+[`.clang-format`](../../.clang-format): 2-space indent, braces on the same line,
+short functions, ifs and case labels kept on one line, and aligned declarations,
+macros and trailing comments, as the code was written by hand.
+`IR_Ball_Sensor/Code2_Calibrated/.clang-format` keeps the IR ring's sensor code
+with its function and class braces on their own lines. Formatting changes only the
+layout (the include order, comments and string literals are left alone), and
+every `.hex` builds byte-identical before and after it. The Arduino IDE 2 ships
+clang-format 14 in `resources/app/lib/backend/resources`; from the repository root:
+
+```
+python tools/lint_firmware.py format --clang-format <path to clang-format>
+python tools/lint_firmware.py format --check --clang-format <path to clang-format>
+```
+
+The first formats every file and then runs `tools/sync_robotmain.py`, so the
+generated and copied files follow; the second only reports files that are not
+formatted.
+
+### Static analysis
+
+The [static analysis workflow](../../.github/workflows/static-analysis.yml) runs
+cppcheck on every push and pull request over each sketch in this folder and in
+`../Legacy/Firmware`, one sketch at a time since each is its own program, and over
+the RobotLink module, with its warning, performance and portability checks on top
+of the error checks. Teensy 4.1 sources are checked as a 32-bit target and Nano
+Every sources as an 8-bit AVR. Any finding fails the check. A real problem is fixed
+where the fix leaves every `.hex` byte-identical; a finding that is not a real
+problem, or whose fix would change a `.hex`, is silenced on the line above it with
+a comment that gives the reason:
+
+```
+// cppcheck-suppress <id> ; <reason>
+```
+
+On a computer with cppcheck installed, from the repository root:
+
+```
+python tools/lint_firmware.py cppcheck
+```

@@ -63,8 +63,9 @@ bench-flagged in the header.
 ## 3. Wire protocol (house framing)
 
 8-byte payload, same convention as the wired links — 2-byte sync, little-endian
-body, rolling seq, CRC-8 (poly 0x07, init 0x00 = `us_crc8`). The nRF's own
-hardware CRC runs underneath as a second integrity layer.
+body, rolling seq, CRC-8 (poly 0x07, init 0x00, the same as `crc8()` in
+[`Shared/crc8.h`](../Shared/crc8.h)). The nRF's own hardware CRC runs underneath
+as a second integrity layer.
 
 ```
 [0]=0xC3 [1]=0x3C [2]=robotId [3]=baseRole [4]=currentRole [5]=state [6]=seq [7]=crc8(over [2..6])

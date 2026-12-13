@@ -7,6 +7,10 @@ kicad-out/
 site/
 kicad-docs/
 
+# The host-side test program (make -C tests)
+tests/firmware_tests
+tests/firmware_tests.exe
+
 # Python
 __pycache__/
 *.pyc

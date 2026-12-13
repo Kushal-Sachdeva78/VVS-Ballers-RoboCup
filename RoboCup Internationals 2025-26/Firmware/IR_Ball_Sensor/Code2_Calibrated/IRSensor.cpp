@@ -1,4 +1,5 @@
 #include "IRSensor.h"
+#include "ir_bearing.h"   // irChannelAngle(), irBearingDeg()
 
 // ============================================================================
 //  IRSensor.cpp  (Code #2)
@@ -38,10 +39,8 @@
 // Idle (ball-absent) ADC level per channel. Recovered from the calibration
 // capture (raw + intensity); uniform ~1006-1007, just under the 1023 rail.
 // SOLID - this part of the calibration is trustworthy.
-uint16_t IR_baseline[NUM_SENSORS] = {
-  1006, 1006, 1007, 1007, 1006, 1006, 1006, 1006,
-  1006, 1007, 1007, 1007, 1006, 1006, 1007, 1007
-};
+uint16_t IR_baseline[NUM_SENSORS] = { 1006, 1006, 1007, 1007, 1006, 1006, 1006, 1006,
+                                      1006, 1007, 1007, 1007, 1006, 1006, 1007, 1007 };
 
 // ---- per-channel gain (best-effort) ---------------------------------------
 // gain[i] = (mean intensity over all channels) / (channel i's mean intensity,
@@ -50,10 +49,8 @@ uint16_t IR_baseline[NUM_SENSORS] = {
 // NOTE: the ring was measured as well-matched (per-channel sensitivity spread
 // was only ~6%), so every gain lands within +/-4% of 1.0 - gain is NOT what
 // limits this board.
-float IR_gain[NUM_SENSORS] = {
-  1.020f, 0.985f, 0.998f, 0.981f, 0.985f, 0.994f, 1.008f, 1.000f,
-  0.990f, 1.017f, 0.976f, 0.993f, 0.988f, 1.019f, 1.012f, 1.036f
-};
+float IR_gain[NUM_SENSORS] = { 1.020f, 0.985f, 0.998f, 0.981f, 0.985f, 0.994f, 1.008f, 1.000f,
+                               0.990f, 1.017f, 0.976f, 0.993f, 0.988f, 1.019f, 1.012f, 1.036f };
 #else
 // ---- calibration storage (USE_CALIBRATION 0: begin() fills in the defaults) -
 uint16_t IR_baseline[NUM_SENSORS];
@@ -65,14 +62,8 @@ float    IR_gain[NUM_SENSORS];
 //  The main board tracks the ball by ANGLE + detected(); distance is supplementary.
 // ============================================================================
 const DistPoint IR_distLUT[] = {
-  { 900.0f,  5.0f },
-  { 600.0f, 10.0f },
-  { 380.0f, 15.0f },
-  { 240.0f, 20.0f },
-  { 150.0f, 25.0f },
-  {  95.0f, 30.0f },
-  {  60.0f, 40.0f },
-  {  35.0f, 50.0f },
+  { 900.0f, 5.0f },  { 600.0f, 10.0f }, { 380.0f, 15.0f }, { 240.0f, 20.0f },
+  { 150.0f, 25.0f }, { 95.0f, 30.0f },  { 60.0f, 40.0f },  { 35.0f, 50.0f },
 };
 const uint8_t IR_distLUT_len = sizeof(IR_distLUT) / sizeof(IR_distLUT[0]);
 
@@ -81,11 +72,11 @@ void IRSensor::begin()
 {
   for (uint8_t i = 0; i < NUM_SENSORS; i++) {
     pinMode(IR_PIN[i], INPUT);   // analog input, NO pull-up (would fight the RC)
-    // NOTE: IR_baseline[]/IR_gain[] are now CALIBRATED constants initialised at
-    // file scope above - deliberately NOT reset here (that would wipe them).
+                                 // NOTE: IR_baseline[]/IR_gain[] are now CALIBRATED constants initialised at
+                                 // file scope above - deliberately NOT reset here (that would wipe them).
 #if !USE_CALIBRATION
-    IR_baseline[i] = ADC_MAX;    // safe default until calibrated
-    IR_gain[i]     = 1.0f;
+    IR_baseline[i] = ADC_MAX;   // safe default until calibrated
+    IR_gain[i] = 1.0f;
 #endif
   }
   analogReadResolution(ADC_BITS);
@@ -99,8 +90,8 @@ void IRSensor::readRing()
   for (uint8_t i = 0; i < NUM_SENSORS; i++) {
     _raw[i] = (uint16_t)analogRead(IR_PIN[i]);
     int v = (int)IR_baseline[i] - (int)_raw[i];   // inverted polarity -> intensity
-    v = (int)(v * IR_gain[i]);                     // per-sensor normalisation
-    if (v <= NOISE_FLOOR) v = 0;                   // ambient / noise-floor rejection
+    v = (int)(v * IR_gain[i]);                    // per-sensor normalisation
+    if (v <= NOISE_FLOOR) v = 0;                  // ambient / noise-floor rejection
     _intensity[i] = (v < 0) ? 0 : (uint16_t)v;
   }
 }
@@ -108,22 +99,19 @@ void IRSensor::readRing()
 // ---- per-channel board-frame angle (deg), wrapped to (-180, 180] -----------
 float IRSensor::angleOfChannel(uint8_t ch) const
 {
-  float a = (float)((int)ch - FRONT_CHANNEL) * DIRECTION_SIGN * SENSOR_SPACING_DEG;
-  while (a >   180.0f) a -= 360.0f;
-  while (a <= -180.0f) a += 360.0f;
-  return a;
+  return irChannelAngle(ch);   // see ir_bearing.h
 }
 
 // ---- peak intensity -> distance (cm) via interpolated LUT ------------------
 float IRSensor::distanceFromIntensity(uint16_t peak) const
 {
-  if (peak >= IR_distLUT[0].intensity)               return IR_distLUT[0].cm;
+  if (peak >= IR_distLUT[0].intensity) return IR_distLUT[0].cm;
   if (peak <= IR_distLUT[IR_distLUT_len - 1].intensity) return IR_distLUT[IR_distLUT_len - 1].cm;
   for (uint8_t i = 0; i < IR_distLUT_len - 1; i++) {
     float hi = IR_distLUT[i].intensity;
     float lo = IR_distLUT[i + 1].intensity;
     if (peak <= hi && peak >= lo) {
-      float t = (hi - peak) / (hi - lo);             // 0..1 from hi->lo
+      float t = (hi - peak) / (hi - lo);   // 0..1 from hi->lo
       return IR_distLUT[i].cm + t * (IR_distLUT[i + 1].cm - IR_distLUT[i].cm);
     }
   }
@@ -146,59 +134,64 @@ void IRSensor::update()
   }
 
   // ---- peak + intensity-weighted vector sum over ALL lit sensors ----------
-  _peak = 0; _peakCh = 0;
-  float sumSin = 0.0f, sumCos = 0.0f;
+  _peak = 0;
+  _peakCh = 0;
+  float    sumSin = 0.0f, sumCos = 0.0f;
   uint32_t total = 0;
   for (uint8_t i = 0; i < NUM_SENSORS; i++) {
     uint16_t w = _intensity[i];
     if (w == 0) continue;
-    if (w > _peak) { _peak = w; _peakCh = i; }
+    if (w > _peak) {
+      _peak = w;
+      _peakCh = i;
+    }
     float a = radians(angleOfChannel(i));
     sumSin += (float)w * sinf(a);
     sumCos += (float)w * cosf(a);
-    total  += w;
+    total += w;
   }
 
   // ---- detection with hysteresis ------------------------------------------
   // Uses a real boolean instead of a shared "500" angle sentinel.
-  if (!_detected && _peak >= DETECT_ON_INTENSITY)       _detected = true;
-  else if (_detected && _peak < DETECT_OFF_INTENSITY)   _detected = false;
+  if (!_detected && _peak >= DETECT_ON_INTENSITY) _detected = true;
+  else if (_detected && _peak < DETECT_OFF_INTENSITY) _detected = false;
 
   if (_detected && total > 0) {
     // EWMA-smooth the vector COMPONENTS (naturally continuous across 0/360 wrap).
-    if (!_haveVec) { _sSin = sumSin; _sCos = sumCos; _haveVec = true; }
-    else {
+    if (!_haveVec) {
+      _sSin = sumSin;
+      _sCos = sumCos;
+      _haveVec = true;
+    } else {
       _sSin += VECTOR_EWMA_ALPHA * (sumSin - _sSin);
       _sCos += VECTOR_EWMA_ALPHA * (sumCos - _sCos);
     }
-    _angle = atan2f(_sSin, _sCos) * 180.0f / PI;
+    _angle = irBearingDeg(_sSin, _sCos);
 
     float d = distanceFromIntensity(_peak);
-    if (_distance > 900.0f) _distance = d;            // first lock - snap, don't drift
+    if (_distance > 900.0f) _distance = d;   // first lock - snap, don't drift
     else _distance += DIST_EWMA_ALPHA * (d - _distance);
   } else {
-    _haveVec  = false;
+    _haveVec = false;
     _distance = 999.0f;
     // keep last _angle; consumers should gate on detected().
   }
 
   // ---- achieved update-rate measurement -----------------------------------
   uint32_t now = micros();
-  uint32_t dt  = now - _lastMicros;
-  _lastMicros  = now;
+  uint32_t dt = now - _lastMicros;
+  _lastMicros = now;
   if (dt > 0) {
     float inst = 1e6f / (float)dt;
-    _rateHz += 0.1f * (inst - _rateHz);               // light smoothing of readout
+    _rateHz += 0.1f * (inst - _rateHz);   // light smoothing of readout
   }
 }
 
 // ---- capture a fresh no-ball baseline into IR_baseline[] -------------------
 void IRSensor::captureBaseline(uint16_t samples)
 {
-  uint32_t acc[NUM_SENSORS] = {0};
+  uint32_t acc[NUM_SENSORS] = { 0 };
   for (uint16_t s = 0; s < samples; s++)
-    for (uint8_t i = 0; i < NUM_SENSORS; i++)
-      acc[i] += analogRead(IR_PIN[i]);
-  for (uint8_t i = 0; i < NUM_SENSORS; i++)
-    IR_baseline[i] = (uint16_t)(acc[i] / samples);
+    for (uint8_t i = 0; i < NUM_SENSORS; i++) acc[i] += analogRead(IR_PIN[i]);
+  for (uint8_t i = 0; i < NUM_SENSORS; i++) IR_baseline[i] = (uint16_t)(acc[i] / samples);
 }
