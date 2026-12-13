@@ -12,6 +12,7 @@ a stalled wheel. Without the limiter it settles near 1.6 A. With it, a Nano Ever
 reads each driver's IPROPI current output and pulls DRVOFF at 1.0 A, so the current
 stays between about 0.65 and 1.0 A
 ([`Motor_Current_Limit_1A`](https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/tree/main/RoboCup%20Internationals%202025-26/Firmware/Motor_Current/Motor_Current_Limit_1A)).
+Logged at 5 readings a second with an earlier version of the limiter.
 
 The limiter is described on the [Main board](boards/main.md#motor-current-limiter)
 page.
@@ -24,6 +25,7 @@ page.
 and of the ring fused with the camera, from 10 to 120 cm. The ring alone is worst
 with the ball close (about 19° at 10 cm); fused with the camera the error stays near
 4-5° across the whole range.
+Logged at 5 readings a second with an earlier version of the code.
 
 How the ring computes the bearing and how the camera cross-checks it are on the
 [IR ring](boards/ir.md#how-it-finds-the-ball) and [Firmware](firmware.md#camera)
