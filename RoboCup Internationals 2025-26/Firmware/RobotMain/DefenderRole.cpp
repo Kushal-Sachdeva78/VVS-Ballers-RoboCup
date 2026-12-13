@@ -433,7 +433,7 @@ bool ballInCaptureZone() { return (g_captureMm > 0 && g_captureMm < CAPTURE_BALL
 #ifndef DEFENDER_KICKER_H
 #define DEFENDER_KICKER_H
 
-#define KICK_DELAY_MS    250    // ball in the capture zone this long -> fire
+#define KICK_DELAY_MS    250    // from the ball reaching the capture zone to firing
 #define KICK_MS          100    // solenoid energised time per kick
 #define KICK_COOLDOWN_MS 2000   // rest after a kick before the kicker can arm again
 
