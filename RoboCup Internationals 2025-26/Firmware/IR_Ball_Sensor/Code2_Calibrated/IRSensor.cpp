@@ -72,8 +72,9 @@ void IRSensor::begin()
 {
   for (uint8_t i = 0; i < NUM_SENSORS; i++) {
     pinMode(IR_PIN[i], INPUT);   // analog input, NO pull-up (would fight the RC)
-                                 // NOTE: IR_baseline[]/IR_gain[] are now CALIBRATED constants initialised at
-                                 // file scope above - deliberately NOT reset here (that would wipe them).
+
+    // NOTE: IR_baseline[]/IR_gain[] are now CALIBRATED constants initialised at
+    // file scope above - deliberately NOT reset here (that would wipe them).
 #if !USE_CALIBRATION
     IR_baseline[i] = ADC_MAX;   // safe default until calibrated
     IR_gain[i] = 1.0f;

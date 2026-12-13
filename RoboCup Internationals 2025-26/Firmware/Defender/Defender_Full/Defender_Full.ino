@@ -337,9 +337,10 @@ void driveXY(int vx, int vy, float corr) {
 // ------------------------ lateral / depth PIDs ------------------------------
 float lat_integral = 0, lat_last = 0;
 float dep_integral = 0, dep_last = 0;
-void  resetLat() {
-   lat_integral = 0;
-   lat_last = 0;
+
+void resetLat() {
+  lat_integral = 0;
+  lat_last = 0;
 }
 void resetDepth() {
   dep_integral = 0;
@@ -439,18 +440,19 @@ float         trk_prevBearing = 0;
 unsigned long trk_prevMs = 0;
 bool          trk_have = false;
 void          resetBearingRate() { trk_have = false; }
-float         bearingRate(float bearing, unsigned long now) {
-          if (!trk_have) {
-            trk_prevBearing = bearing;
-            trk_prevMs = now;
-            trk_have = true;
-            return 0;
+
+float bearingRate(float bearing, unsigned long now) {
+  if (!trk_have) {
+    trk_prevBearing = bearing;
+    trk_prevMs = now;
+    trk_have = true;
+    return 0;
   }
-          float dt = (now - trk_prevMs) / 1000.0f;
-          float r = (dt > 0) ? wrap180(bearing - trk_prevBearing) / dt : 0;
-          trk_prevBearing = bearing;
-          trk_prevMs = now;
-          return r;
+  float dt = (now - trk_prevMs) / 1000.0f;
+  float r = (dt > 0) ? wrap180(bearing - trk_prevBearing) / dt : 0;
+  trk_prevBearing = bearing;
+  trk_prevMs = now;
+  return r;
 }
 
 // --------------------------------- camera -----------------------------------
@@ -526,10 +528,11 @@ bool commsRunning() {
 // --------------------------------- OLED -------------------------------------
 #if USE_OLED
 Adafruit_SSD1306 oled(128, 64, &Wire, -1);
-void             oledBegin() {
-              oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);
-              oled.clearDisplay();
-              oled.display();
+
+void oledBegin() {
+  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);
+  oled.clearDisplay();
+  oled.display();
 }
 void oledShow(const char* st, float dir, int vx, int vy, float corr, char dsrc) {
   oled.clearDisplay();

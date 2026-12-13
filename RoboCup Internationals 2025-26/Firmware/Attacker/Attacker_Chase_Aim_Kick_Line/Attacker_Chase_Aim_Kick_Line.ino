@@ -486,21 +486,22 @@ Sector classify(float dir) {
 #define KEEP_OBSTACLE_FALLBACK 0
 #if KEEP_OBSTACLE_FALLBACK
 const uint16_t OBSTACLE_MM = 180;   // US-only dodge distance (< BOUNDARY_MM, no line needed)
-Sector         obstacleDodgeSector() {
-          if (ultrasonicStale()) return S_NONE;
+
+Sector obstacleDodgeSector() {
+  if (ultrasonicStale()) return S_NONE;
   int      worstSide = -1;
-          uint16_t worstMm = OBSTACLE_MM;
-          for (int i = 0; i < 4; i++)
+  uint16_t worstMm = OBSTACLE_MM;
+  for (int i = 0; i < 4; i++)
     if (us.mm[i] < worstMm) {
-              worstMm = us.mm[i];
-              worstSide = i;
+      worstMm = us.mm[i];
+      worstSide = i;
     }
   switch (worstSide) {
-            case US_FRONT: return S_BACK;
-            case US_BACK: return S_FWD;
-            case US_RIGHT: return S_LEFT;
-            case US_LEFT: return S_RIGHT;
-            default: return S_NONE;
+    case US_FRONT: return S_BACK;
+    case US_BACK: return S_FWD;
+    case US_RIGHT: return S_LEFT;
+    case US_LEFT: return S_RIGHT;
+    default: return S_NONE;
   }
 }
 #endif
