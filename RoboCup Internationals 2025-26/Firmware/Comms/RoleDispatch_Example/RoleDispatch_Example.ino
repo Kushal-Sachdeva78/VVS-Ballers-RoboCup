@@ -23,11 +23,16 @@
 //  share (motor pins, BNO055, IR/US/line/camera links) should be initialised
 //  ONCE in setup() - see the README note on de-duplicating shared init.
 // ---------------------------------------------------------------------------
-void setupShared()   { /* motors, BNO055, IR/US/line/camera links, kicker pins */ }
-void setupAttacker() { /* attacker-only init (if any) */ }
-void setupDefender() { /* defender-only init (if any) */ }
-void runAttacker()   { /* <- paste Attacker_Chase_Aim_Kick_Line.ino loop() body here */ }
-void runDefender()   { /* <- paste Defender_Full.ino loop() body here */ }
+void setupShared() { /* motors, BNO055, IR/US/line/camera links, kicker pins */
+}
+void setupAttacker() { /* attacker-only init (if any) */
+}
+void setupDefender() { /* defender-only init (if any) */
+}
+void runAttacker() { /* <- paste Attacker_Chase_Aim_Kick_Line.ino loop() body here */
+}
+void runDefender() { /* <- paste Defender_Full.ino loop() body here */
+}
 
 // Optional: feed the referee GO/STOP so a base-attacker only resumes attacking at
 // kick-off. Return your real comms state here (e.g. the USE_COMMS reader). Only if
@@ -39,18 +44,18 @@ static bool refereeGo() {
 
 void setup() {
   Serial.begin(115200);
-  RobotLink.begin();      // non-blocking; safe even if the nRF24 module is absent
+  RobotLink.begin();   // non-blocking; safe even if the nRF24 module is absent
   setupShared();
   setupAttacker();
   setupDefender();
 }
 
 void loop() {
-  RobotLink.update();                 // non-blocking: receive, heartbeat, arbitrate
+  RobotLink.update();   // non-blocking: receive, heartbeat, arbitrate
   RobotLink.setRefereeGo(refereeGo());
 
   if (RobotLink.role() == ROLE_ATTACKER) runAttacker();
-  else                                   runDefender();   // also the boot/fail-safe role
+  else runDefender();   // also the boot/fail-safe role
 
   // (optional) heartbeat-light debug at a slow cadence:
   // static uint32_t t; if (millis() - t > 500) { t = millis();

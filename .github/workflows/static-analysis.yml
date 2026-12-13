@@ -1,0 +1,34 @@
+name: Static analysis
+
+# Runs cppcheck over the firmware (every sketch and .cpp under the season's
+# Firmware/ and Legacy/Firmware/) and fails on any finding. A finding that is not
+# a real problem is silenced where it is, with a comment that gives the reason.
+# The same command works on a laptop with cppcheck installed:
+#   python tools/lint_firmware.py cppcheck
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cppcheck:
+    name: cppcheck (firmware)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install cppcheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cppcheck
+
+      - name: Check the firmware
+        run: python tools/lint_firmware.py cppcheck

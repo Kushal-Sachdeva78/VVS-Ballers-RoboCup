@@ -47,42 +47,42 @@
 
 // ============================ TUNE ME ========================================
 const uint32_t BASELINE_MS = 1000;   // learn the per-sensor GREEN level this long at boot
-const int      WHITE_DROP  = 5;      // WHITE when raw <= baseline - WHITE_DROP  ("drops by 5")
+const int      WHITE_DROP = 5;       // WHITE when raw <= baseline - WHITE_DROP  ("drops by 5")
 // Optional anti-flicker release: a white channel clears back to GREEN when its raw
 // climbs to within RELEASE_DROP of baseline. RELEASE_DROP == WHITE_DROP => no
 // hysteresis (a single hard cutoff at baseline-5, like your HYST=0 choice). Set
 // RELEASE_DROP < WHITE_DROP (e.g. 3) to add a dead-band if an edge sensor chatters.
-const int      RELEASE_DROP = WHITE_DROP;
+const int RELEASE_DROP = WHITE_DROP;
 
 // A board "sees the line" at >= this many WHITE channels (QTR4 has 3 -> 2 works).
 // Set to 1 if you want ANY single white sensor on a board to flag that direction.
-const int      LINE_MIN_SENSORS = 2;
+const int LINE_MIN_SENSORS = 2;
 // =============================================================================
 
 // ----------------------------- Hardware ------------------------------------
-const int EMITTER_PIN = 6;         // CTRL_ODD shared emitter line (HIGH = ON)
+const int EMITTER_PIN = 6;   // CTRL_ODD shared emitter line (HIGH = ON)
 const int NUM_SENSORS = 18;
-const int ADC_BITS    = 12;        // 12-bit -> 0..4095
-const int ADC_MAX     = (1 << ADC_BITS) - 1;
+const int ADC_BITS = 12;   // 12-bit -> 0..4095
+const int ADC_MAX = (1 << ADC_BITS) - 1;
 
 // Analog pins in wiring order (board 1 -> board 4) -- IDENTICAL to the raw reader.
 const int sensorPins[NUM_SENSORS] = {
-  A0,  A1,  A2,  A3,  A4,     // QTR1 OUT0..4   (RIGHT)
-  A5,  A6,  A7,  A8,  A9,     // QTR2 OUT0..4   (FRONT)
-  A10, A11, A12, A13, A14,    // QTR3 OUT0..4   (LEFT)
-  A15, A16, A17               // QTR4 OUT1,2,3  (BACK)   OUT0 & OUT4 = NC
+  A0,  A1,  A2,  A3,  A4,    // QTR1 OUT0..4   (RIGHT)
+  A5,  A6,  A7,  A8,  A9,    // QTR2 OUT0..4   (FRONT)
+  A10, A11, A12, A13, A14,   // QTR3 OUT0..4   (LEFT)
+  A15, A16, A17              // QTR4 OUT1,2,3  (BACK)   OUT0 & OUT4 = NC
 };
 
 // Per-board index blocks + labels (raw reader order).
-const int     boardStart[4] = { 0, 5, 10, 15 };
-const int     boardLen[4]   = { 5, 5, 5,  3  };
-const char*   boardDir[4]   = { "RIGHT", "FRONT", "LEFT", "BACK" };
+const int   boardStart[4] = { 0, 5, 10, 15 };
+const int   boardLen[4] = { 5, 5, 5, 3 };
+const char* boardDir[4] = { "RIGHT", "FRONT", "LEFT", "BACK" };
 
 // ----------------------------- Link / packet -------------------------------
-#define   LINE_PORT   Serial7
-#define   LINE_BAUD   115200
-#define   LINE_SYNC0  0xA5      // A5/5A sync, distinct from the US link's AA/55
-#define   LINE_SYNC1  0x5A
+#define LINE_PORT  Serial7
+#define LINE_BAUD  115200
+#define LINE_SYNC0 0xA5   // A5/5A sync, distinct from the US link's AA/55
+#define LINE_SYNC1 0x5A
 
 // Loop / send pacing (deterministic). 1000 us = 1 kHz.
 const unsigned long SEND_PERIOD_US = 1000;
@@ -91,33 +91,32 @@ const unsigned long SEND_PERIOD_US = 1000;
 enum { LN_RIGHT_BIT = 0, LN_FRONT_BIT = 1, LN_LEFT_BIT = 2, LN_BACK_BIT = 3 };
 
 // ----------------------------- USB debug -----------------------------------
-#define   DEBUG_ENABLE        1
+#define DEBUG_ENABLE 1
 const unsigned long DEBUG_PERIOD_MS = 200;
 
 // ----------------------------- State ---------------------------------------
-int      values[NUM_SENSORS];                 // last raw ADC reads
-bool     whiteState[NUM_SENSORS] = { false };  // latched per-channel WHITE flag
-uint16_t baseline[NUM_SENSORS]   = { 0 };      // learned per-sensor GREEN level
+int      values[NUM_SENSORS];                   // last raw ADC reads
+bool     whiteState[NUM_SENSORS] = { false };   // latched per-channel WHITE flag
+uint16_t baseline[NUM_SENSORS] = { 0 };         // learned per-sensor GREEN level
 
 // baseline-learning accumulators
 uint32_t accum[NUM_SENSORS] = { 0 };
-uint32_t accN     = 0;
+uint32_t accN = 0;
 bool     learning = true;
 
 uint8_t       txSeq = 0;
-elapsedMicros loopTimer;                       // paces the read->decide->send loop
-elapsedMillis learnTimer;                      // measures the BASELINE_MS learn window
+elapsedMicros loopTimer;    // paces the read->decide->send loop
+elapsedMillis learnTimer;   // measures the BASELINE_MS learn window
 elapsedMillis debugTimer;
 
 // ============================================================================
 //  CRC-8  -  byte-IDENTICAL to the Main board's us_crc8() (poly 0x07, init 0x00).
 // ============================================================================
-static uint8_t crc8(const uint8_t *d, uint8_t n) {
+static uint8_t crc8(const uint8_t* d, uint8_t n) {
   uint8_t c = 0x00;
   while (n--) {
     c ^= *d++;
-    for (uint8_t b = 0; b < 8; b++)
-      c = (c & 0x80) ? (uint8_t)((c << 1) ^ 0x07) : (uint8_t)(c << 1);
+    for (uint8_t b = 0; b < 8; b++) c = (c & 0x80) ? (uint8_t)((c << 1) ^ 0x07) : (uint8_t)(c << 1);
   }
   return c;
 }
@@ -127,36 +126,48 @@ static uint8_t crc8(const uint8_t *d, uint8_t n) {
 // DROP below baseline = white). int math avoids unsigned underflow on a small
 // baseline. RELEASE_DROP >= ... gives optional hysteresis (see TUNE ME).
 bool decideWhite(int raw, bool prevWhite, int base) {
-  const int onLevel  = base - WHITE_DROP;     // raw <= onLevel  -> WHITE
+  const int onLevel = base - WHITE_DROP;      // raw <= onLevel  -> WHITE
   const int offLevel = base - RELEASE_DROP;   // raw >= offLevel -> GREEN (offLevel >= onLevel)
-  return prevWhite ? (raw <  offLevel)        // stay white until it climbs back near baseline
+  return prevWhite ? (raw < offLevel)         // stay white until it climbs back near baseline
                    : (raw <= onLevel);        // turn white once dropped past the edge
 }
 
 // ---------------------------------------------------------------------------
 void startLearning() {
   accN = 0;
-  for (int i = 0; i < NUM_SENSORS; i++) { accum[i] = 0; whiteState[i] = false; }
-  learning  = true;
+  for (int i = 0; i < NUM_SENSORS; i++) {
+    accum[i] = 0;
+    whiteState[i] = false;
+  }
+  learning = true;
   learnTimer = 0;
 #if DEBUG_ENABLE
   Serial.print("Learning GREEN baseline for ");
-  Serial.print(BASELINE_MS); Serial.println(" ms -- keep all sensors on GREEN...");
+  Serial.print(BASELINE_MS);
+  Serial.println(" ms -- keep all sensors on GREEN...");
 #endif
 }
 
 void finalizeBaseline() {
-  if (accN == 0) accN = 1;                     // guard (shouldn't happen)
+  if (accN == 0) accN = 1;   // guard (shouldn't happen)
   for (int i = 0; i < NUM_SENSORS; i++) baseline[i] = (uint16_t)(accum[i] / accN);
   learning = false;
 #if DEBUG_ENABLE
-  Serial.print("GREEN baseline learned over "); Serial.print(accN); Serial.println(" samples:");
+  Serial.print("GREEN baseline learned over ");
+  Serial.print(accN);
+  Serial.println(" samples:");
   for (int b = 0; b < 4; b++) {
-    Serial.print("    "); Serial.print(boardDir[b]); Serial.print(":");
-    for (int j = 0; j < boardLen[b]; j++) { Serial.print("  "); Serial.print(baseline[boardStart[b] + j]); }
+    Serial.print("    ");
+    Serial.print(boardDir[b]);
+    Serial.print(":");
+    for (int j = 0; j < boardLen[b]; j++) {
+      Serial.print("  ");
+      Serial.print(baseline[boardStart[b] + j]);
+    }
     Serial.println();
   }
-  Serial.print("RUN: WHITE when a sensor drops >= "); Serial.print(WHITE_DROP);
+  Serial.print("RUN: WHITE when a sensor drops >= ");
+  Serial.print(WHITE_DROP);
   Serial.println(" below its baseline. (send 'r' to relearn)");
 #endif
 }
@@ -175,32 +186,33 @@ void checkRelearn() {
 void setup() {
 #if DEBUG_ENABLE
   Serial.begin(115200);
-  while (!Serial && millis() < 1500) { /* brief wait for the USB monitor */ }
+  while (!Serial && millis() < 1500) { /* brief wait for the USB monitor */
+  }
 #endif
 
-  LINE_PORT.begin(LINE_BAUD);          // binary link to Main (Serial7, TX7 = pin 29)
+  LINE_PORT.begin(LINE_BAUD);   // binary link to Main (Serial7, TX7 = pin 29)
 
-  analogReadResolution(ADC_BITS);      // 12-bit, like the raw reader
-  analogReadAveraging(16);             // clean reads -- the 5-count WHITE_DROP is tiny
+  analogReadResolution(ADC_BITS);   // 12-bit, like the raw reader
+  analogReadAveraging(16);          // clean reads -- the 5-count WHITE_DROP is tiny
 
   pinMode(EMITTER_PIN, OUTPUT);
-  digitalWrite(EMITTER_PIN, HIGH);     // emitters ON
+  digitalWrite(EMITTER_PIN, HIGH);   // emitters ON
 
-  loopTimer  = 0;
+  loopTimer = 0;
   debugTimer = 0;
 
 #if DEBUG_ENABLE
   Serial.println("line_pcb_baseline ready (1 s green learn, then drop-by-5 = white).");
 #endif
-  startLearning();                     // begin the green-learn window
+  startLearning();   // begin the green-learn window
 }
 
 void loop() {
-  checkRelearn();                      // USB 'r' restarts the learn window
+  checkRelearn();   // USB 'r' restarts the learn window
 
   // ---- deterministic pacing: one read->decide->send per SEND_PERIOD_US ----
   if (loopTimer < SEND_PERIOD_US) return;
-  loopTimer -= SEND_PERIOD_US;         // subtract (not =0) to hold the average rate
+  loopTimer -= SEND_PERIOD_US;   // subtract (not =0) to hold the average rate
 
   // ---- read every channel ----
   for (int i = 0; i < NUM_SENSORS; i++) values[i] = analogRead(sensorPins[i]);
@@ -216,8 +228,7 @@ void loop() {
     // mask + counts stay 0 during learn
   } else {
     // live detection: per-channel drop below its own learned baseline
-    for (int i = 0; i < NUM_SENSORS; i++)
-      whiteState[i] = decideWhite(values[i], whiteState[i], baseline[i]);
+    for (int i = 0; i < NUM_SENSORS; i++) whiteState[i] = decideWhite(values[i], whiteState[i], baseline[i]);
     for (int b = 0; b < 4; b++) {
       uint8_t cnt = 0;
       for (int j = 0; j < boardLen[b]; j++)
@@ -245,21 +256,33 @@ void loop() {
   if (debugTimer >= DEBUG_PERIOD_MS) {
     debugTimer = 0;
     if (learning) {
-      Serial.print("[LEARN "); Serial.print((uint32_t)learnTimer);
-      Serial.print("/"); Serial.print(BASELINE_MS); Serial.print("ms] raw");
-      for (int i = 0; i < NUM_SENSORS; i++) { Serial.print(' '); Serial.print(values[i]); }
+      Serial.print("[LEARN ");
+      Serial.print((uint32_t)learnTimer);
+      Serial.print("/");
+      Serial.print(BASELINE_MS);
+      Serial.print("ms] raw");
+      for (int i = 0; i < NUM_SENSORS; i++) {
+        Serial.print(' ');
+        Serial.print(values[i]);
+      }
       Serial.println();
     } else {
       Serial.print("[RUN] ");
       for (int b = 0; b < 4; b++) {
-        Serial.print(boardDir[b]); Serial.print((mask >> b) & 1 ? "*" : ".");
-        Serial.print("("); Serial.print(count[b]); Serial.print(") ");
+        Serial.print(boardDir[b]);
+        Serial.print((mask >> b) & 1 ? "*" : ".");
+        Serial.print("(");
+        Serial.print(count[b]);
+        Serial.print(") ");
       }
-      Serial.print(" seq="); Serial.print(pkt[7]);
+      Serial.print(" seq=");
+      Serial.print(pkt[7]);
       Serial.print(" | raw/base");
       for (int i = 0; i < NUM_SENSORS; i++) {
-        Serial.print(' '); Serial.print(values[i]);
-        Serial.print('/');  Serial.print(baseline[i]);
+        Serial.print(' ');
+        Serial.print(values[i]);
+        Serial.print('/');
+        Serial.print(baseline[i]);
       }
       Serial.println();
     }
