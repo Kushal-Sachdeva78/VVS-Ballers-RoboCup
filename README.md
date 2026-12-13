@@ -192,6 +192,7 @@ Full byte-level layouts are in the
 limiter it settles near 1.6 A. With it, a Nano Every reads each driver's IPROPI current output and pulls DRVOFF at
 1.0 A, so the current stays between about 0.65 and 1.0 A
 ([`Motor_Current_Limit_1A`](RoboCup%20Internationals%202025-26/Firmware/Motor_Current/Motor_Current_Limit_1A)).
+Logged at 5 readings a second with an earlier version of the limiter.
 
 <p align="center">
   <img src="RoboCup%20Internationals%202025-26/Docs/Images/Diagrams/Bearing_Error_Graph.png" alt="Mean bearing error against ball distance: the IR ring alone reaches about 19 degrees at 10 cm; fused with the camera it stays near 4 to 5 degrees" width="720">
@@ -200,6 +201,7 @@ limiter it settles near 1.6 A. With it, a Nano Every reads each driver's IPROPI 
 **Ball bearing error against distance.** The mean bearing error of the IR ring alone and of the ring fused with the
 camera, from 10 to 120 cm. The ring alone is worst with the ball close (about 19° at 10 cm); fused with the camera
 the error stays near 4-5° across the whole range.
+Logged at 5 readings a second with an earlier version of the code.
 
 ## Lessons and next version
 
