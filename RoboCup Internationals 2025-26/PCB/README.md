@@ -24,6 +24,8 @@ install). The interactive BOM links open each board's
 the documentation site: the parts list next to a drawing of the board that shows
 where each part sits.
 
+The IR, Line, Power and Ultrasonic boards were each fabricated once, so their title blocks carry revision 1.0; their fabrication job files record no revision.
+
 ## Power board: the `24V_Out1` label
 
 The step-up converter's output terminal on the Power PCB is labelled `24V_Out1` on
@@ -123,7 +125,8 @@ KiCad cannot find. The models that KiCad's own library does not have are in
 | `DC-DC_Module_43x20mm.step` | the three DC-DC converter modules; our own simplified model | — | Power |
 
 The third-party models are the ones the boards were designed with, split out of
-the board STEP exports in each board's folder with their geometry unchanged. They
+the board STEP exports in each board's folder with their geometry unchanged, by
+[`tools/step_extract.py`](../../tools/step_extract.py) (usage in its docstring), so they can be made again from the repository. They
 are kept in git itself rather than in Git LFS
 ([`3d-models/.gitattributes`](3d-models/.gitattributes)), so a clone without Git
 LFS, like the one the board checks use, renders every part.
