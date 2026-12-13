@@ -1,0 +1,108 @@
+# Documentation site, built with MkDocs Material and published to GitHub Pages by
+# .github/workflows/docs.yml. The pages are in docs/; tools/docs_hooks.py adds the
+# photos, diagrams and BOM from the season folder, and the schematic PDFs and
+# interactive BOMs that tools/docs_kicad.py makes. To build it on a laptop, from
+# the repository root:
+#
+#   pip install -r tools/docs-requirements.txt
+#   python tools/docs_kicad.py      # schematic PDFs and interactive BOMs (needs KiCad 10)
+#   mkdocs build --strict           # or: mkdocs serve
+
+site_name: "VVS Ballers: RoboCupJunior Soccer"
+site_url: https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/
+site_description: >-
+  Two autonomous RoboCupJunior Soccer Infrared robots: the boards, the firmware,
+  how to build them and how they did.
+site_author: VVS Ballers (Kushal Sachdeva, Darsh Goel)
+repo_url: https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup
+repo_name: VVS-Ballers-RoboCup
+edit_uri: ""
+copyright: >-
+  &copy; 2026 VVS Ballers (Kushal Sachdeva, Darsh Goel). Documentation CC BY 4.0,
+  firmware MIT, hardware CERN-OHL-S-2.0.
+
+theme:
+  name: material
+  logo: media/VVS_Ballers_Logo.jpeg
+  favicon: media/VVS_Ballers_Logo.jpeg
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: green
+      accent: light green
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: green
+      accent: light green
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup
+      name: Source on GitHub
+    - icon: fontawesome/brands/instagram
+      link: https://www.instagram.com/vvs_ballers
+      name: VVS Ballers on Instagram
+
+nav:
+  - Overview: index.md
+  - Architecture: architecture.md
+  - Boards:
+      - Main board: boards/main.md
+      - IR ring: boards/ir.md
+      - Line ring: boards/line.md
+      - Power board: boards/power.md
+      - Ultrasonic board: boards/ultrasonic.md
+  - Firmware: firmware.md
+  - Build guide: build-guide.md
+  - Test results: test-results.md
+  - Season history: history.md
+
+hooks:
+  - tools/docs_hooks.py
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+watch:
+  - tools/docs_hooks.py
+  - RoboCup Internationals 2025-26/Docs
