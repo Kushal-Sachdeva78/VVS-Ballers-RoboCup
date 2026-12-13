@@ -104,7 +104,9 @@ where each part sits. Wiring PDFs for the Main, Power, IR and Line boards are in
 [How the robot works](Docs/HOW_IT_WORKS.md). A whole-robot
 [electronics block diagram](Docs/VVS_Ballers_Electronics_Block_Diagram.png) and the
 full [bill of materials](Docs/VVS_Ballers_BOM.csv) live in `Docs/`. The BOM lists
-quantities per robot and for both robots, unit costs and a total per robot, in EUR.
+part numbers, quantities per robot and for both robots, unit costs and a total per
+robot, in EUR. A part number is the maker's or seller's number from the buying link,
+or the part's own name where that is a part number; `—` marks a part with none.
 The five PCB prices are from the JLCPCB invoice; the other prices are researched
 market estimates, not what the team paid. The `.csv` is generated from
 [`VVS_Ballers_BOM.xlsx`](Docs/VVS_Ballers_BOM.xlsx) by `tools/bom_to_csv.py`, and

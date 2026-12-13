@@ -18,6 +18,11 @@
 </p>
 
 <p align="center">
+  <a href="https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/"><b>Documentation</b></a>:
+  the boards, the firmware, a build guide and the test results
+</p>
+
+<p align="center">
   <img src="RoboCup%20Internationals%202025-26/Docs/Images/Robots/Both_Robots.jpg" alt="The two Internationals 2025-26 robots with the IR ball" width="760">
 </p>
 

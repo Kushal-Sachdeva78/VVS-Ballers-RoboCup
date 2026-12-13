@@ -1,0 +1,101 @@
+name: Documentation
+
+# Builds the documentation site (mkdocs.yml, docs/) and publishes it on GitHub
+# Pages at https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/. The first
+# job makes the five schematic PDFs and Interactive HTML BOMs with KiCad 10.0.4,
+# the second builds the site with them (any warning, such as a broken link,
+# fails it), and the third publishes it. The same on a laptop:
+#   python tools/docs_kicad.py, then mkdocs build --strict
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One publish at a time; a newer run waits instead of cancelling one in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  kicad:
+    name: Schematic PDFs and interactive BOMs
+    runs-on: ubuntu-24.04
+    container:
+      image: kicad/kicad:10.0.4-full
+      options: --user root
+    steps:
+      - uses: actions/checkout@v7
+
+      # As in the board checks: a fresh container has no global library tables.
+      - name: Use KiCad's default library tables
+        run: |
+          mkdir -p "$HOME/.config/kicad/10.0"
+          cp /usr/share/kicad/template/sym-lib-table /usr/share/kicad/template/fp-lib-table "$HOME/.config/kicad/10.0/"
+
+      # --no-deps: InteractiveHtmlBom lists wxPython, which it needs only for its
+      # settings dialog. It reads the boards through KiCad's own pcbnew module.
+      - name: Install InteractiveHtmlBom
+        run: |
+          if ! python3 -m pip --version > /dev/null 2>&1; then
+            apt-get update
+            apt-get install -y --no-install-recommends python3-pip
+          fi
+          python3 -m pip install --no-deps --target /opt/ibom InteractiveHtmlBom==2.12.0
+
+      - name: Schematic PDFs and interactive BOMs
+        run: python3 tools/docs_kicad.py --ibom-path /opt/ibom --out kicad-docs
+
+      - name: Upload them for the site build
+        uses: actions/upload-artifact@v7
+        with:
+          name: kicad-docs
+          path: kicad-docs/
+          if-no-files-found: error
+
+  build:
+    name: Build the site
+    needs: kicad
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install MkDocs Material
+        run: pip install -r tools/docs-requirements.txt
+
+      - name: Get the schematic PDFs and interactive BOMs
+        uses: actions/download-artifact@v8
+        with:
+          name: kicad-docs
+          path: kicad-docs
+
+      - name: Build the site (any warning fails)
+        run: mkdocs build --strict
+
+      - name: Upload the site for GitHub Pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    name: Publish on GitHub Pages
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v5
