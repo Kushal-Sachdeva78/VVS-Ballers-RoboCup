@@ -18,7 +18,7 @@ repo_url: https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup
 repo_name: VVS-Ballers-RoboCup
 edit_uri: ""
 copyright: >-
-  &copy; 2026 VVS Ballers (Kushal Sachdeva, Darsh Goel). Documentation CC BY 4.0,
+  VVS Ballers (Kushal Sachdeva, Darsh Goel). Documentation CC BY 4.0,
   firmware MIT, hardware CERN-OHL-S-2.0.
 
 theme:
