@@ -5,7 +5,7 @@ BNO055 9-DOF IMU (heading),Adafruit 2472,1,2,25.00,50.00,market estimate,https:/
 TSSP58038 IR receiver (16-sensor ball ring),Vishay TSSP58038,16,32,1.20,38.40,market estimate,https://www.pololu.com/product/2462
 "QTR-MD-05A reflectance array (4 per robot, line ring)",Pololu QTR-MD-05A,4,8,8.00,64.00,market estimate,https://www.pololu.com/product/4245
 HC-SR04 ultrasonic (4 ring + 1 capture mouth = 5 per robot),Adafruit 3942,5,10,2.00,20.00,market estimate,https://www.adafruit.com/product/3942
-DRV8263H motor driver carrier (4 per robot),Pololu 5238,4,8,5.00,40.00,market estimate,https://www.pololu.com/product/5238
+DRV8263H motor driver carrier (4 per robot),Pololu 5238,4,8,17.50,140.00,market estimate,https://www.pololu.com/product/5238
 "Pololu 20D mm metal gearmotor 12V (drive, 4 per robot)",—,4,8,26.00,208.00,market estimate,https://www.pololu.com/category/167/20d-metal-gearmotors
 "Omni wheels — self-designed, 3D-printed PETG + TPU (4 per robot)",—,4,8,10.00,80.00,market estimate,made at home
 OpenMV H7 R2 camera (goal vision),OpenMV Cam H7 R2,1,2,80.00,160.00,market estimate,https://openmv.io/products/openmv-cam-h7-r2
@@ -24,5 +24,5 @@ Battery capacity indicator,—,1,2,3.00,6.00,market estimate,https://www.aliexpr
 Main power switch + fuse holder,—,1,2,3.00,6.00,market estimate,https://www.aliexpress.com
 3D-printed chassis & mounts — PETG (per robot set),—,1,2,20.00,40.00,market estimate,made at home
 "Misc: bulk capacitors, connectors, headers, wiring (per robot)",—,1,2,15.00,30.00,market estimate,https://www.aliexpress.com
-TOTAL (2 robots),,,,,1134.40,,
-TOTAL per robot,,,,,567.20,,
+TOTAL (2 robots),,,,,1234.40,,
+TOTAL per robot,,,,,617.20,,
