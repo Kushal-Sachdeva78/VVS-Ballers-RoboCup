@@ -115,7 +115,7 @@ KiCad cannot find. The models that KiCad's own library does not have are in
 | `2472.STEP` | BNO055 breakout, product 2472 | Adafruit | Main |
 | `drv8263h-single-brushed-dc-motor-carrier.step` | DRV8263H motor driver carrier | Pololu | Main |
 | `CW-019.stp` | CW-019 relay module, the kicker relay | — (generic module) | Main |
-| `modul_v3.step` | RoboCupJunior Soccer communication module | RoboCupJunior, which publishes its files in [soccer-communication-module](https://github.com/robocup-junior/soccer-communication-module) under Apache-2.0 | Main |
+| `modul_v3.step` | RoboCupJunior Soccer communication module | RoboCupJunior, which publishes its files in [soccer-communication-module](https://github.com/robocup-junior/soccer-communication-module) under Apache-2.0; its licence text is in [`modul_v3.LICENSE.txt`](3d-models/modul_v3.LICENSE.txt) | Main |
 | `qtr-md-05x.step` | QTR-MD-05A reflectance sensor array | Pololu | Line |
 | `RF1-1A-DC-2-R-1--3DModel-STEP-510211.STEP` | RF1-1A-DC-2-R-1 rocker switch | Switch Components | Power |
 | `HC-SR04.step` | HC-SR04 ultrasonic sensor | — (generic module) | Ultrasonic |
@@ -127,6 +127,10 @@ the board STEP exports in each board's folder with their geometry unchanged. The
 are kept in git itself rather than in Git LFS
 ([`3d-models/.gitattributes`](3d-models/.gitattributes)), so a clone without Git
 LFS, like the one the board checks use, renders every part.
+
+`modul_v3.step` is passed on under the Apache License 2.0, as the licence asks, with its
+unmodified text next to the model in [`3d-models/modul_v3.LICENSE.txt`](3d-models/modul_v3.LICENSE.txt).
+The upstream repository has no NOTICE file.
 
 - **IR ring receivers.** The 16 TSSP58038 receivers use KiCad's own model of the
   Vishay Minicast package (`OptoDevice.3dshapes/Vishay_MINICAST-3Pin.step`), the
@@ -160,7 +164,7 @@ also inside the board STEP exports (`*/*.step`, and `Line/Line_PCB.stl`, which i
 STEP export too) and the fabrication zips: Teensy 4.1 (PJRC), BNO055 breakout
 `2472` (Adafruit), DRV8263H carrier and QTR-MD-05x (Pololu), Arduino Nano Every
 `ABX00028` (Arduino), `RF1-1A-DC-2-R-1` rocker switch (Switch Components), the
-RoboCupJunior Soccer communication module `modul_v3` (RoboCupJunior, Apache-2.0),
+RoboCupJunior Soccer communication module `modul_v3` (RoboCupJunior, Apache-2.0, licence text in `3d-models/modul_v3.LICENSE.txt`),
 and the `CW-019` relay module and HC-SR04 sensor (generic modules, maker not
 known). They remain their owners' work under their owners' terms.
 `3d-models/DC-DC_Module_43x20mm.step` is our own and is covered.
