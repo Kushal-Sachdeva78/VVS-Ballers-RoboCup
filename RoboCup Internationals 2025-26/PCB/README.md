@@ -138,8 +138,7 @@ The upstream repository has no NOTICE file.
   gives (5.0 x 6.95 x 4.8 mm). The receivers are fitted from the underside of the
   ring with the lens facing outwards, as on the robot, so the model hangs below the
   board.
-- **DC-DC converter modules.** The step-up module (the BOM lists an XL6019 boost
-  module) and the 5 V and 3.3 V step-down modules share one simplified model,
+- **DC-DC converter modules.** The step-up module and the 5 V and 3.3 V step-down modules share one simplified model,
   written by [`tools/make_dcdc_model.py`](../../tools/make_dcdc_model.py): a module
   board with the outline and pin positions marked on the Power board's silkscreen
   (43 x 20 mm, pins 39 x 16 mm apart), resting on the pin headers' plastic, with a
