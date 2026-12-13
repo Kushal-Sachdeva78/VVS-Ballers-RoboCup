@@ -28,6 +28,7 @@ The first main-board revision is kept in
 | Ultrasonic_Sensor1 | header for the capture HC-SR04 in the ball mouth | 3.3 V, TRIG, ECHO, GND |
 | Solenoid1 | header for the 1-channel relay module that switches the solenoid | GND, 5 V, IN1 |
 | IR_PCB, Line_PCB, US_PCB, Camera1 | 2-pin link headers | TX and RX of each link |
+| C2, C3 | capacitors (value field 104) | across 3.3 V and across 5 V |
 | J5 | RoboCupJunior Communication Module | GO/STOP outputs OUT1 and OUT2, and the module's UART |
 | J6 | power for the Communication Module | 3.3 V, GND |
 | OLED | optional display | SDA, SCL |
@@ -97,8 +98,9 @@ the wiring PDF and the firmware. Bring up the [Power board](power.md) first.
       attacker counts the ball as captured after two pings in a row under 45 mm;
       the defender starts its clearing kick when the reading drops under 50 mm.
 - [ ] Connect the IR, line, ultrasonic and camera links one at a time. The attacker's
-      debug line marks a link `(STALE)` when no valid frame has arrived for 200 ms;
-      none should stay stale.
+      debug line marks the ultrasonic, line and camera links `(STALE)` when no valid
+      frame has arrived for 200 ms; none should stay stale. For the IR link watch
+      `dir=` (the ball is dropped after 250 ms without a frame).
 - [ ] Attacker only: wave a goal to the robot's right while it holds the ball; it
       must turn right. If it turns away, flip `AIM_TURN_SIGN`.
 - [ ] Fit the motor-current limiter: DRVOFF lifted from ground to D2 to D5 of the

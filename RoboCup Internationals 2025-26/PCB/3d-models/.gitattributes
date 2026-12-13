@@ -1,5 +1,7 @@
 # The part models are kept in git itself, not in Git LFS like the other STEP
 # files in this folder tree, so that a plain clone (and the board checks) can
 # render every board with all its parts.
-* -filter -diff -merge -text
+*.step -filter -diff -merge -text
+*.STEP -filter -diff -merge -text
+*.stp -filter -diff -merge -text
 .gitattributes text diff merge

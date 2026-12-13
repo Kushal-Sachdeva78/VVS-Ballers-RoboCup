@@ -224,7 +224,7 @@ static uint8_t crc8(const uint8_t *d, uint8_t n) {
 
 ```python
 def crc8(data):
-    # CRC-8, poly 0x07, init 0x00 - byte-identical to us_crc8() on the main board.
+    # CRC-8, poly 0x07, init 0x00 - the same as crc8() in Firmware/Shared/crc8.h.
     c = 0
     for b in data:
         c ^= b

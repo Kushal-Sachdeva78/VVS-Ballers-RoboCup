@@ -30,7 +30,6 @@
 ```bash
 git clone https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup
 ```
-<!-- DEMO: cut a 5-10 s GIF from "RoboCup Nationals 2025-26/Gallery/Finals Video.mp4", save as docs/demo.gif, then replace this line with ![robots playing](docs/demo.gif) -->
 
 ---
 
@@ -38,7 +37,7 @@ git clone https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup
 
 | Season | Competition | Result |
 |---|---|---|
-| 2025-26 | RoboCup 2026, Incheon, South Korea (international), Soccer Infrared league | **Top 10** (9th place) |
+| 2025-26 | RoboCup 2026, Incheon, South Korea (international), Soccer Infrared league | **Top 10** |
 | 2025-26 | Nationals, India | **1st place** |
 | 2025-26 | Regionals, India | Best Innovation Award |
 | 2024-25 | RoboCup 2025, Salvador, Brazil (international) | Top 20 |
@@ -126,7 +125,7 @@ IR link), keeping the fast sensor loops off the main control CPU.
 
 | Board | MCU | Does | KiCad | Firmware |
 |---|---|---|---|---|
-| **Main** | Teensy 4.1 | Drive (4x DRV8263H), BNO055 IMU, capture sensor, kicker relay, all links | `PCB/Main` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/Main_PCB_2.0.html)) | `Firmware/Attacker`, `Firmware/Defender` |
+| **Main** | Teensy 4.1 | Drive (4x DRV8263H), BNO055 IMU, capture sensor, kicker relay, all links | `PCB/Main` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/Main_PCB_2.0.html)) | `Firmware/RobotMain` (built from `Firmware/Attacker` and `Firmware/Defender`) |
 | **IR ring** | Teensy 4.1 | 16x TSSP58038 for ball bearing and distance | `PCB/IR` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/IR/IR_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/IR/IR_PCB.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/IR_PCB.html)) | `Firmware/IR_Ball_Sensor/Code2_Calibrated` |
 | **Line ring** | Teensy 4.1 | 4x QTR-MD-05A (18 ch) for white-line detection | `PCB/Line` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Line/Line_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Line/Line_PCB.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/Line_PCB.html)) | `Firmware/Line_Sensor/Line_PCB_Detect` |
 | **Ultrasonic** | Arduino Nano Every | 4x HC-SR04 for wall distances | `PCB/Ultrasonic` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Ultrasonic/Ultrasonic_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Ultrasonic/Ultrasonic_PCB.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/Ultrasonic_PCB.html)) | `Firmware/Ultrasonic` |
