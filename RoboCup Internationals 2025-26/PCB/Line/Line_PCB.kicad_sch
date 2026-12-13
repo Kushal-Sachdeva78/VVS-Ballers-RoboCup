@@ -7,6 +7,7 @@
 	(title_block
 		(title "Line ring PCB")
 		(date "2026-03-22")
+		(rev "1.0")
 		(company "Kushal Sachdeva")
 	)
 	(lib_symbols

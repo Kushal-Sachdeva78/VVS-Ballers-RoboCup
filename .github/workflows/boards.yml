@@ -1,9 +1,10 @@
 name: Board checks
 
 # Runs KiCad ERC and DRC on the five boards and exports the schematic PDFs,
-# BOMs, Gerbers with drill files, and 3D renders. Any ERC or DRC error fails
-# the check; the outputs are uploaded either way. The same command works on a
-# laptop with KiCad 10:  python tools/kicad_checks.py --export
+# BOMs, Gerbers with drill files, 3D renders and an interactive HTML BOM per
+# board. Any ERC or DRC error fails the check; the outputs are uploaded either
+# way. The same checks work on a laptop with KiCad 10:
+#   python tools/kicad_checks.py --export
 
 on:
   push:
@@ -34,6 +35,30 @@ jobs:
 
       - name: ERC, DRC and exports
         run: python3 tools/kicad_checks.py --export --out kicad-out
+
+      # One InteractiveHtmlBom page per board, kicad-out/ibom/<board>.html. It
+      # reads the boards through KiCad's own Python module (pcbnew), so only the
+      # package itself is installed (--no-deps: wxPython and jsonschema serve its
+      # settings window and its JSON input). INTERACTIVE_HTML_BOM_NO_DISPLAY lets
+      # it run without a display, and INTERACTIVE_HTML_BOM_CLI_MODE keeps it from
+      # registering itself as a KiCad plugin. --dest-dir is a full path because a
+      # relative one is read from the board's own folder.
+      - name: Interactive BOMs
+        if: always()
+        env:
+          INTERACTIVE_HTML_BOM_NO_DISPLAY: "1"
+          INTERACTIVE_HTML_BOM_CLI_MODE: "1"
+          PIP_BREAK_SYSTEM_PACKAGES: "1"
+        run: |
+          python3 -m pip --version || { apt-get update && apt-get install -y --no-install-recommends python3-pip; }
+          python3 -m pip install --no-deps --target "$RUNNER_TEMP/ibom" InteractiveHtmlBom==2.12.0
+          export PYTHONPATH="$RUNNER_TEMP/ibom${PYTHONPATH:+:$PYTHONPATH}"
+          for board in Main/Main_PCB_2.0 IR/IR_PCB Line/Line_PCB Power/Power_PCB Ultrasonic/Ultrasonic_PCB; do
+            python3 -m InteractiveHtmlBom.generate_interactive_bom --no-browser \
+              --dest-dir "$GITHUB_WORKSPACE/kicad-out/ibom" --name-format "%f" \
+              --include-tracks --include-nets \
+              "RoboCup Internationals 2025-26/PCB/$board.kicad_pcb"
+          done
 
       - name: Upload outputs
         if: always()
