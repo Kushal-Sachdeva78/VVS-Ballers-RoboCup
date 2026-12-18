@@ -5,14 +5,14 @@ wiring and ready-to-order fab packages.
 
 | Folder | Board | Contents | View in the browser |
 |---|---|---|---|
-| `Main/` | Main board (Teensy 4.1 carrier) | KiCad source + Gerbers — drivers, IMU, links, kicker relay (Main_PCB 2.0) | [schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/Main_PCB_2.0.html) |
+| `Main/` | Main board (Teensy 4.1 carrier) | KiCad source + Gerbers: drivers, IMU, links, kicker relay (Main_PCB 2.0) | [schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/Main_PCB_2.0.html) |
 | `IR/` | IR ball ring | 16× TSSP58038 + Teensy | [schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/IR/IR_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/IR/IR_PCB.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/IR_PCB.html) |
 | `Line/` | Line ring | 4× QTR-MD-05A + Teensy | [schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Line/Line_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Line/Line_PCB.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/Line_PCB.html) |
 | `Ultrasonic/` | Ultrasonic board | 4× HC-SR04 + Nano Every | [schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Ultrasonic/Ultrasonic_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Ultrasonic/Ultrasonic_PCB.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/Ultrasonic_PCB.html) |
 | `Power/` | Power board | 12 V / 5 V / 3.3 V rails + 48 V solenoid boost (see the note on `24V_Out1` below) | [schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Power/Power_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Power/Power_PCB.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/Power_PCB.html) |
-| `Wiring/` | — | **wiring PDFs** for the Main, Power, IR and Line boards (the netlist in plain language) | — |
-| `Fabrication/` | — | ready-to-order Gerber **zips** | — |
-| `3d-models/` | — | 3D models of the boards' parts (see [3D models](#3d-models)) | — |
+| `Wiring/` | - | **wiring PDFs** for the Main, Power, IR and Line boards (the netlist in plain language) | - |
+| `Fabrication/` | - | ready-to-order Gerber **zips** | - |
+| `3d-models/` | - | 3D models of the boards' parts (see [3D models](#3d-models)) | - |
 
 The previous main board revision is archived in
 [`../Legacy/PCB/Main_v1`](../Legacy/PCB/Main_v1) ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/Legacy/PCB/Main_v1/Main_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/Legacy/PCB/Main_v1/Main_PCB.kicad_pcb)).
@@ -34,7 +34,7 @@ kicker. The solenoid later ran at 48 V from a stronger boost converter.
 
 ## Opening the sources
 
-Each board folder is a KiCad project — open the `*.kicad_pro` (the matching
+Each board folder is a KiCad project: open the `*.kicad_pro` (the matching
 `.kicad_pcb` and `.kicad_sch` sit beside it). The loose `*.gbr` / `*.drl` /
 `*.gbrjob` files are **generated** fabrication outputs; for ordering, prefer the
 zipped packages in [`Fabrication/`](Fabrication). KiCad local-settings files
@@ -116,13 +116,13 @@ KiCad cannot find. The models that KiCad's own library does not have are in
 | `Teensy 4.1--3DModel-STEP-269445.STEP` | Teensy 4.1 | PJRC | Main, IR, Line |
 | `2472.STEP` | BNO055 breakout, product 2472 | Adafruit | Main |
 | `drv8263h-single-brushed-dc-motor-carrier.step` | DRV8263H motor driver carrier | Pololu | Main |
-| `CW-019.stp` | CW-019 relay module, the kicker relay | — (generic module) | Main |
+| `CW-019.stp` | CW-019 relay module, the kicker relay | - (generic module) | Main |
 | `modul_v3.step` | RoboCupJunior Soccer communication module | RoboCupJunior, which publishes its files in [soccer-communication-module](https://github.com/robocup-junior/soccer-communication-module) under Apache-2.0; its licence text is in [`modul_v3.LICENSE.txt`](3d-models/modul_v3.LICENSE.txt) | Main |
 | `qtr-md-05x.step` | QTR-MD-05A reflectance sensor array | Pololu | Line |
 | `RF1-1A-DC-2-R-1--3DModel-STEP-510211.STEP` | RF1-1A-DC-2-R-1 rocker switch | Switch Components | Power |
-| `HC-SR04.step` | HC-SR04 ultrasonic sensor | — (generic module) | Ultrasonic |
+| `HC-SR04.step` | HC-SR04 ultrasonic sensor | - (generic module) | Ultrasonic |
 | `ABX00028.step` | Arduino Nano Every (ABX00028) | Arduino | Ultrasonic |
-| `DC-DC_Module_43x20mm.step` | the three DC-DC converter modules; our own simplified model | — | Power |
+| `DC-DC_Module_43x20mm.step` | the three DC-DC converter modules; our own simplified model | - | Power |
 
 The third-party models are the ones the boards were designed with, split out of
 the board STEP exports in each board's folder with their geometry unchanged, by

@@ -1,4 +1,4 @@
-# Comms — inter-robot role switching (`RobotLink`)
+# Comms: inter-robot role switching (`RobotLink`)
 
 A peer-to-peer **2.4 GHz nRF24L01+** link that lets the two robots share one
 firmware and pick their role at runtime:
@@ -15,11 +15,11 @@ base-attacker resumes attacking at the next referee **GO** (kick-off).
   `python tools/sync_robotmain.py` refreshes it, and the firmware build check fails
   if the two differ.
 - **Scaffold:** [`RoleDispatch_Example/RoleDispatch_Example.ino`](RoleDispatch_Example/RoleDispatch_Example.ino)
-- **Library required:** RF24 (TMRh20) — <https://github.com/nRF24/RF24>
+- **Library required:** RF24 (TMRh20): <https://github.com/nRF24/RF24>
 
 > Radio pins, the RF channel, and the timings are marked `>>> BENCH-VERIFY` in
-> `RobotLink.h` — confirm them against Main_PCB_2.0 before wiring. A dead or absent
-> radio is safe by design — see *Fail-safe* below.
+> `RobotLink.h`; confirm them against Main_PCB_2.0 before wiring. A dead or absent
+> radio is safe by design; see *Fail-safe* below.
 
 > **RCJ compliance:** robot-to-robot only. No PC, phone, or access point in the
 > link; 2.4 GHz peer-to-peer is the permitted inter-robot band.
@@ -28,7 +28,7 @@ base-attacker resumes attacking at the next referee **GO** (kick-off).
 
 ## 1. Hardware / wiring
 
-One nRF24L01+ per main board, on **SPI1** — **not** SPI0, because SPI0's MOSI/MISO
+One nRF24L01+ per main board, on **SPI1**, **not** SPI0, because SPI0's MOSI/MISO
 (pins 11/12) are Motor 4.
 
 | nRF24L01+ | Teensy 4.1 | Notes |
@@ -40,7 +40,7 @@ One nRF24L01+ per main board, on **SPI1** — **not** SPI0, because SPI0's MOSI/
 | CSN | 31 | free GPIO · `>>> BENCH-VERIFY broken out & free` |
 | VCC | 3V3 | **add a 10 µF cap across VCC/GND** (the module browns out on TX bursts otherwise) |
 | GND | GND | common ground |
-| IRQ | — | unused (we poll, non-blocking) |
+| IRQ | - | unused (we poll, non-blocking) |
 
 Occupied main-board pins the radio must avoid: `2,3,4,5,6,7,8,9,10,11,12,14,15,16,
 20,21,22,24,25,34`, plus Serial7/comms `28/29` and Wire1/OLED `18/19`. Confirm
@@ -62,7 +62,7 @@ bench-flagged in the header.
 
 ## 3. Wire protocol (house framing)
 
-8-byte payload, same convention as the wired links — 2-byte sync, little-endian
+8-byte payload, same convention as the wired links: 2-byte sync, little-endian
 body, rolling seq, CRC-8 (poly 0x07, init 0x00, the same as `crc8()` in
 [`Shared/crc8.h`](../Shared/crc8.h)). The nRF's own hardware CRC runs underneath
 as a second integrity layer.
@@ -86,7 +86,7 @@ The current role is compile-time (you flash attacker XOR defender). To make it a
    - `runAttacker()` ← the body of `Attacker_Chase_Aim_Kick_Line.ino` `loop()`
    - `runDefender()` ← the body of `Defender_Full.ino` `loop()`
    Shared init (motor pins, BNO055, IR/US/line/camera links, kicker) should run
-   **once** in `setup()` — don't double-init a peripheral (e.g. call `bno.begin()`
+   **once** in `setup()`; don't double-init a peripheral (e.g. call `bno.begin()`
    a single time). Role-specific-only init can stay in a per-role setup.
 4. Dispatch each pass:
 
@@ -130,7 +130,7 @@ mid-play. The alive↔lost edge is debounced (`ALIVE_DEBOUNCE_MS`).
 
 - **No partner yet →** DEFENDER (zero/default `Role` is the safe one).
 - **Radio won't init (absent/dead/mis-wired) →** `radioOk()` is false and the
-  robot runs its **static `MY_BASE_ROLE`** forever. It never blocks or stalls —
+  robot runs its **static `MY_BASE_ROLE`** forever. It never blocks or stalls;
   you simply lose dynamic switching. This is explicit in `begin()`/`update()`.
 
 ## 7. Bench-test procedure
@@ -143,7 +143,7 @@ mid-play. The alive↔lost edge is debounced (`ALIVE_DEBOUNCE_MS`).
    `PARTNER_TIMEOUT_MS` (~0.75 s) the survivor must report `partner=LOST` and flip
    to `role=DEF`. Verify a base-attacker survivor is now the keeper.
 3. **Restore the partner.** The survivor should report `partner=alive` again but
-   **stay** `DEF` — it must **not** snap back to attacker on its own.
+   **stay** `DEF`; it must **not** snap back to attacker on its own.
 4. **Simulate kick-off:** drive `setRefereeGo(true)` (press GO, or temporarily
    hard-code a GO pulse). Only then should the base-attacker return to `role=ATK`.
    (With no GO wired, confirm it instead resumes after `PROMOTE_RESUME_MS`.)

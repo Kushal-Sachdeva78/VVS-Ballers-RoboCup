@@ -2,16 +2,16 @@
   <img src="Docs/Images/VVS_Ballers_Logo.jpeg" alt="VVS Ballers" width="220">
 </p>
 
-<h1 align="center">VVS Ballers — RoboCupJunior Soccer (Internationals 2025-26)</h1>
+<h1 align="center">VVS Ballers: RoboCupJunior Soccer (Internationals 2025-26)</h1>
 
 <p align="center">
-  Two fully autonomous robots — an <b>attacker</b> and a <b>defender</b> — for the
+  Two fully autonomous robots, an <b>attacker</b> and a <b>defender</b>, for the
   <b>RoboCupJunior Soccer Infrared</b> (formerly Lightweight) league.<br>
   Firmware(C++) · multi-board electronics (KiCad) · mechanical design (Fusion 360).
 </p>
 
 <p align="center">
-  <img src="Docs/Images/Robots/Both_Robots.jpg" alt="The two robots — one white, one green — facing off over the IR ball" width="760">
+  <img src="Docs/Images/Robots/Both_Robots.jpg" alt="The two robots (one white, one green) facing off over the IR ball" width="760">
 </p>
 
 ---
@@ -19,7 +19,7 @@
 ## About
 
 This folder is the **Internationals 2025-26** season of the VVS Ballers
-RoboCupJunior Soccer robots — the firmware that runs them, the PCBs that make up
+RoboCupJunior Soccer robots: the firmware that runs them, the PCBs that make up
 their electronics, and the CAD for their chassis. The robots chase an infrared-emitting ball, find the goal with a
 camera, kick with a solenoid, and stay inside the field using a line-sensor ring
 backed up by ultrasonic ranging.
@@ -28,11 +28,11 @@ In **RoboCupJunior Soccer**, two teams of two robots play autonomous soccer on a
 green field with white boundary lines. A goal is scored when the ball touches the
 **back wall of the goal**; touching a wall or driving fully into the marked
 penalty area is an **out-of-bounds penalty**. Every design decision here
-is made against those facts — score in the goal, never cross the line, stay legal.
+is made against those facts: score in the goal, never cross the line, stay legal.
 (See [How the robot works](Docs/HOW_IT_WORKS.md) for the full technical write-up.)
 
 > **2026 ball note:** the Soccer Infrared league switched to the new 42 mm
-> open-source [IR golf ball](https://github.com/robocup-junior/ir-golf-ball) — the
+> open-source [IR golf ball](https://github.com/robocup-junior/ir-golf-ball), the
 > same size as the Vision-league golf ball. The IR ring firmware here is tuned for it.
 
 ## Competition documents & media
@@ -44,7 +44,7 @@ is made against those facts — score in the goal, never cross the line, stay le
 | 🖼️ **Poster** | [`Docs/RoboCup_Internationals_Poster.png`](Docs/RoboCup_Internationals_Poster.png) |
 | 🎤 **Group-interview deck** | [`Docs/VVS_Ballers_GroupInterview_Deck.pptx`](Docs/VVS_Ballers_GroupInterview_Deck.pptx) |
 | 📊 **Block diagram & BOM** | [`Docs/VVS_Ballers_Electronics_Block_Diagram.png`](Docs/VVS_Ballers_Electronics_Block_Diagram.png) · [`Docs/VVS_Ballers_BOM.csv`](Docs/VVS_Ballers_BOM.csv) (table) · [`Docs/VVS_Ballers_BOM.xlsx`](Docs/VVS_Ballers_BOM.xlsx) |
-| 📷 **Photo gallery** | [`Docs/Images/`](Docs/Images) — robots · electronics · mechanical · diagrams · team |
+| 📷 **Photo gallery** | [`Docs/Images/`](Docs/Images): robots · electronics · mechanical · diagrams · team |
 
 <p align="center">
   <a href="Docs/RoboCup_Internationals_Poster.png"><img src="Docs/RoboCup_Internationals_Poster.png" alt="RoboCup Internationals 2025-26 poster" width="340"></a>
@@ -77,7 +77,7 @@ the main board differs.
 | Goal / aim | OpenMV camera → open-corner bearing | (camera optional) |
 | Kicker | 48 V solenoid, camera-gated | Short clearing kick |
 
-## Electronics — the boards
+## Electronics: the boards
 
 The robot is a **multi-board design**: each subsystem has its own microcontroller,
 and the boards talk to the main board over compact **UART links** (CRC-8-framed, bar
@@ -90,9 +90,9 @@ the fast sensor loops off the main control CPU.
 | **IR ring** | Teensy 4.1 | 16× TSSP58038 → ball bearing & distance | `PCB/IR` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/IR/IR_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/IR/IR_PCB.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/IR_PCB.html)) | `Firmware/IR_Ball_Sensor/Code2_Calibrated` |
 | **Line ring** | Teensy 4.1 | 4× QTR-MD-05A (18 ch) → white-line detection | `PCB/Line` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Line/Line_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Line/Line_PCB.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/Line_PCB.html)) | `Firmware/Line_Sensor/Line_PCB_Detect` |
 | **Ultrasonic** | Arduino Nano Every | 4× HC-SR04 → wall distances | `PCB/Ultrasonic` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Ultrasonic/Ultrasonic_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Ultrasonic/Ultrasonic_PCB.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/Ultrasonic_PCB.html)) | `Firmware/Ultrasonic` |
-| **Camera** | OpenMV H7 | Goal / keeper / open-corner vision | — | `Firmware/Camera` |
-| **Power** | — | 12 V / 5 V / 3.3 V rails + 48 V solenoid boost. The silkscreen label `24V_Out1` is from the first plan, a 24 V solenoid supply; the solenoid later ran at 48 V from a stronger boost converter. | `PCB/Power` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Power/Power_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Power/Power_PCB.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/Power_PCB.html)) | — |
-| **Motor-current limiter** | Arduino Nano Every | Reads each DRV8263H's IPROPI current output and coasts that motor (DRVOFF) whenever it is above ~1 A | — | `Firmware/Motor_Current/Motor_Current_Limit_1A` |
+| **Camera** | OpenMV H7 | Goal / keeper / open-corner vision | - | `Firmware/Camera` |
+| **Power** | - | 12 V / 5 V / 3.3 V rails + 48 V solenoid boost. The silkscreen label `24V_Out1` is from the first plan, a 24 V solenoid supply; the solenoid later ran at 48 V from a stronger boost converter. | `PCB/Power` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Power/Power_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Power/Power_PCB.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/Power_PCB.html)) | - |
+| **Motor-current limiter** | Arduino Nano Every | Reads each DRV8263H's IPROPI current output and coasts that motor (DRVOFF) whenever it is above ~1 A | - | `Firmware/Motor_Current/Motor_Current_Limit_1A` |
 
 The schematic and board links open each board's KiCad files from this repository in
 [KiCanvas](https://kicanvas.org), a viewer that runs in the browser (nothing to
@@ -119,10 +119,10 @@ the firmware build check fails if it is out of date.
   <img src="Docs/Images/Electronics/Power_PCB.png" alt="Power PCB" width="19%">
   <img src="Docs/Images/Electronics/Ultrasonic_PCB.png" alt="Ultrasonic PCB" width="19%">
 </p>
-<p align="center"><i>The five boards — Main 2.0 · IR ring · Line ring · Power · Ultrasonic
+<p align="center"><i>The five boards: Main 2.0 · IR ring · Line ring · Power · Ultrasonic
 (KiCad renders; build photos in <a href="Docs/Images/Electronics">Docs/Images/Electronics</a>)</i></p>
 
-## How it plays — design choices vs. the game
+## How it plays: design choices vs. the game
 
 Everything here is built around what actually wins (and loses) a RoboCupJunior
 Soccer match:
@@ -135,7 +135,7 @@ Soccer match:
   beat a keeper.
 
 - **Never cross the line (the expensive mistake).** Touching a wall *or* driving
-  fully into the marked penalty area is an **out-of-bounds penalty** — the robot is
+  fully into the marked penalty area is an **out-of-bounds penalty**; the robot is
   removed for a minute, and any goal scored while it's penalised is wiped. The
   attacker therefore treats a side as the field boundary **only when the line ring
   and the ultrasonics agree** (white line seen *and* wall within 300 mm), then flees
@@ -144,19 +144,19 @@ Soccer match:
 
 - **Keep the keeper on its line, not inside the box.** No robot may be *fully* inside
   the penalty area (that's out of bounds), so the defender uses the line ring to ride
-  the **edge of the goal area ("the D")** — staying on the line rather than crossing
-  it — while tracking the ball laterally and clearing it on contact.
+  the **edge of the goal area ("the D")**, staying on the line rather than crossing
+  it, while tracking the ball laterally and clearing it on contact.
 
 - **Stay legal in the Infrared league.** IR-emitting rangefinders (ToF, LiDAR, IR
   distance sensors) are **banned** in the Infrared league because they'd swamp other
-  robots' IR ball sensors — which is exactly why walls are ranged with **ultrasonic**
+  robots' IR ball sensors, which is exactly why walls are ranged with **ultrasonic**
   HC-SR04s here, not IR. The reflectance line sensors face **down at the floor** and
   are shrouded so their light can't be mistaken for the orange ball by other teams'
   cameras.
 
 - **Power within the rules.** The rules cap robot power at **48 V DC**; the solenoid
-  kicker runs from a 48 V boost converter — right at the legal ceiling for the
-  hardest legal kick — while logic and motors run from 3.3 V / 5 V / 12 V rails.
+  kicker runs from a 48 V boost converter, right at the legal ceiling for the
+  hardest legal kick, while logic and motors run from 3.3 V / 5 V / 12 V rails.
 
 - **Referee start/stop.** The main board reads the RoboCupJunior **Communication
   Module** GO/STOP lines, so a referee can start and halt the robot as the rules
@@ -211,10 +211,10 @@ exact core and library versions they build with are listed in
 | Target | Board setting | Libraries / notes |
 |---|---|---|
 | Main board (attacker/defender) | Teensy 4.1, USB Type *Serial* | Adafruit BNO055 + Adafruit Unified Sensor (Defender OLED option also needs SSD1306 + GFX) |
-| IR ring | Teensy 4.1 | none (core `analogRead`) — flash `Code2_Calibrated` |
-| Line ring | Teensy 4.1 | none — flash `Line_PCB_Detect` |
+| IR ring | Teensy 4.1 | none (core `analogRead`); flash `Code2_Calibrated` |
+| Line ring | Teensy 4.1 | none; flash `Line_PCB_Detect` |
 | Ultrasonic | Arduino Nano Every (megaAVR) | none; *Registers emulation → None (ATMEGA4809)* |
-| Motor-current limiter | Arduino Nano Every | none — flash `Motor_Current_Limit_1A` |
+| Motor-current limiter | Arduino Nano Every | none; flash `Motor_Current_Limit_1A` |
 | Camera | OpenMV H7 | save `Goal_Cam.py` to the H7 flash as `main.py` |
 
 ## Inter-board links (summary)

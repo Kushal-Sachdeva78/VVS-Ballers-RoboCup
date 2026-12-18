@@ -1,4 +1,4 @@
-# RobotMain — combined firmware (one build, either role)
+# RobotMain: combined firmware (one build, either role)
 
 The single firmware that makes inter-robot role switching real: it runs **both**
 behaviours and lets [`RobotLink`](../Comms/RobotLink) pick which one each loop.
@@ -17,7 +17,7 @@ Flash the **same** sketch to both robots; they differ only by two `#define`s.
 | `DefenderRole.cpp` | The defender body, **generated** from `../Defender/Defender_Full` (its `config.h` inlined). |
 | `RobotLink.h` / `.cpp` | A copy of the radio module. The master copy is `../Comms/RobotLink`. |
 
-The two `*Role.cpp` are **generated copies** — they're wrapped in anonymous
+The two `*Role.cpp` are **generated copies**: they're wrapped in anonymous
 namespaces so the two sketches' identical globals (`setMotor`, `crc8`, …) and
 clashing `#define`s (`CAPTURE_BALL_MM` 45 vs 50, the two kicker tables) stay
 isolated and link cleanly. Edit the **canonical** Attacker/Defender sketches and

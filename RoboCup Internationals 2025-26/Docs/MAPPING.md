@@ -58,7 +58,7 @@ and how it was renamed.
 | Original (`CAD/…`) | Repo (`CAD/…`) |
 |---|---|
 | `Fusion 1.0/` | `Fusion/` (files de-spaced, e.g. `Main Robot.f3z` → `Main_Robot.f3z`) |
-| `Print/Print Round 1..3/` | `Printable/` — re-grouped **by subsystem** (`Chassis/`, `Drive/`, `Ball_Capture/`, `Sensor_Mounts/`) rather than by print round |
+| `Print/Print Round 1..3/` | `Printable/`, re-grouped **by subsystem** (`Chassis/`, `Drive/`, `Ball_Capture/`, `Sensor_Mounts/`) rather than by print round |
 
 ## Legacy (archived, superseded)
 

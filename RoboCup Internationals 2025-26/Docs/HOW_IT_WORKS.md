@@ -1,6 +1,6 @@
 # How the Robot Works
 
-A full technical walkthrough of the VVS Ballers RoboCupJunior Soccer robots — the
+A full technical walkthrough of the VVS Ballers RoboCupJunior Soccer robots: the
 electronics, the firmware on each board, how the boards talk to each other, and the
 behaviours that let the robot chase, aim, shoot, and stay in bounds. Everything here
 is drawn from the firmware in [`Firmware/`](../Firmware) and the wiring in
@@ -45,7 +45,7 @@ is rejected rather than acted on.
 | Ultrasonic | Nano Every | Serial3 (binary) | [`Firmware/Ultrasonic`](../Firmware/Ultrasonic) |
 | Camera | OpenMV H7 | Serial2 (binary) | [`Firmware/Camera`](../Firmware/Camera) |
 | Comms module | (referee) | Serial7 + GO/STOP pins | rules module |
-| Motor-current limiter | Nano Every | — (drives each motor driver's DRVOFF) | [`Firmware/Motor_Current/Motor_Current_Limit_1A`](../Firmware/Motor_Current/Motor_Current_Limit_1A) |
+| Motor-current limiter | Nano Every | - (drives each motor driver's DRVOFF) | [`Firmware/Motor_Current/Motor_Current_Limit_1A`](../Firmware/Motor_Current/Motor_Current_Limit_1A) |
 
 ---
 
@@ -73,7 +73,7 @@ From [`PCB/Wiring/Power_PCB.pdf`](../PCB/Wiring/Power_PCB.pdf) and
   - **3.3 V buck** → main, IR, line boards (sensor logic).
   - **48 V boost** → the solenoid kicker supply (bulk cap ≥ 63 V).
 
-The **48 V** solenoid rail sits exactly at the rules' power ceiling (≤ 48 V DC) — the
+The **48 V** solenoid rail sits exactly at the rules' power ceiling (≤ 48 V DC), the
 hardest legal kick. Logic and motors stay on the lower rails.
 
 On the main board the Teensy 4.1 takes 5 V on VIN; the BNO055, capture HC-SR04 and
@@ -81,7 +81,7 @@ sensor logic run at 3.3 V; the four motor drivers take 12 V power and 3.3 V logi
 
 ---
 
-## 3. Drive base — omni wheels, drivers, heading hold
+## 3. Drive base: omni wheels, drivers, heading hold
 
 ### Motors and pin map
 
@@ -107,21 +107,21 @@ The **FAULT** outputs are broken out but unused.
 The robot drives in straight "sectors" while a gyro keeps it pointing forward. Two
 sign tables do the mixing:
 
-- `moveSign[sector][motor]` — the four wheel signs for FORWARD / RIGHT / LEFT / BACK.
-- `turnSign[4] = {-1, +1, -1, +1}` — the spin-in-place mix.
+- `moveSign[sector][motor]`: the four wheel signs for FORWARD / RIGHT / LEFT / BACK.
+- `turnSign[4] = {-1, +1, -1, +1}`: the spin-in-place mix.
 
 `driveSector(sector, speed, correction)` = `moveSign·speed + turnSign·correction`.
 With `speed = 0` only the `turnSign·correction` term survives, which is a **pure spin
-in place** — exactly how the attacker rotates to aim. Both drives **normalise** their
-four wheel commands — if any would exceed 255, all four are scaled by 255/max, so the
+in place**, exactly how the attacker rotates to aim. Both drives **normalise** their
+four wheel commands; if any would exceed 255, all four are scaled by 255/max, so the
 heading and translation direction are preserved at full tilt rather than distorted by
 per-wheel clamping. The defender additionally uses a fuller holonomic mixer,
 `driveXY(vx, vy, corr)`, combining a forward and a sideways velocity.
 
 ### Heading-hold PID (BNO055)
 
-A **BNO055** IMU on `Wire2` (SDA 25, SCL 24, address 0x28) runs in **IMUPLUS** mode
-— gyro + accelerometer fusion, magnetometer ignored, so nearby motors and steel
+A **BNO055** IMU on `Wire2` (SDA 25, SCL 24, address 0x28) runs in **IMUPLUS** mode:
+gyro + accelerometer fusion, magnetometer ignored, so nearby motors and steel
 can't pull the heading. At boot the firmware averages 20 yaw samples to define
 "forward", then a PID holds it:
 
@@ -138,12 +138,12 @@ IMUPLUS yaw drifts slowly, the defender adds a **heading dead-band** (ignore err
 
 ## 4. Sensors
 
-### 4.1 IR ball ring — where is the ball?
+### 4.1 IR ball ring: where is the ball?
 
 **Hardware** ([`PCB/Wiring/IR_PCB.pdf`](../PCB/Wiring/IR_PCB.pdf)): 16× **TSSP58038**
 IR receivers in a ring on a dedicated Teensy 4.1, analog channels **A0–A15**, with
-**front = channel 15**, 22.5° apart (360/16). Each channel is an RC low-pass —
-`IRout → 10 kΩ → pin, pin → 0.22 µF → GND` — whose time constant
+**front = channel 15**, 22.5° apart (360/16). Each channel is an RC low-pass:
+`IRout → 10 kΩ → pin, pin → 0.22 µF → GND`, whose time constant
 (10 k × 0.22 µF = 2.2 ms ≈ 72 Hz) sets the real ceiling on how fast a moving ball can
 be tracked.
 
@@ -153,17 +153,17 @@ be tracked.
    sensors pull *down* with IR, so a lower raw means a stronger signal). Anything at
    or below `NOISE_FLOOR = 12` is treated as ambient and zeroed.
 2. Damp a **lone hot channel** whose both neighbours are dark (a reflection/noise
-   spike) — a real ball always lights ≥ 2 adjacent sensors.
+   spike); a real ball always lights ≥ 2 adjacent sensors.
 3. Take the **intensity-weighted vector sum** over every lit channel and
    `atan2(Σw·sinθ, Σw·cosθ)` → the ball **bearing**. Summing vectors is smooth across
    the 0°/360° wrap and more robust than "strongest sensor ± 2".
 4. **Detection hysteresis:** assert "ball seen" when the peak intensity ≥ 60, release
-   below 35 — no chattering at the edge of range.
+   below 35; no chattering at the edge of range.
 5. Smooth the bearing with an EWMA (α = 0.45).
 
 **Calibration** (baked into `Code2_Calibrated`, captured 2026-06-27): per-channel
 no-ball baselines (≈ 1006–1007, just under the 10-bit rail) and per-channel gains
-(all within ±4 % of 1.0 — the ring is well matched, so gain is not the limiting
+(all within ±4 % of 1.0; the ring is well matched, so gain is not the limiting
 factor). `Code2_Calibrated` is the IR sketch that ran at RoboCup 2026 in Incheon.
 Setting `USE_CALIBRATION` to `0` in its `config.h` builds the same code with
 default (uncalibrated) values: every baseline `ADC_MAX` and every gain 1.0, as the
@@ -173,9 +173,9 @@ baselines and streams all 16 channels to the Serial Plotter.
 **Output to main** (IR board Serial2 → main Serial4): legacy ASCII frame
 `"<dir>a\t\r\n<dist>b\t\r\n"`, with `500` as the no-ball sentinel. The main board
 parses `a` as end-of-direction and `b` as end-of-frame, and treats the bearing in a
-**reversed** convention (a ball *ahead* reads near ±180°) — see §6.
+**reversed** convention (a ball *ahead* reads near ±180°); see §6.
 
-### 4.2 Ultrasonic ring — where are the walls?
+### 4.2 Ultrasonic ring: where are the walls?
 
 **Hardware** ([`PCB/Wiring/`](../PCB/Wiring) + [`Firmware/Ultrasonic`](../Firmware/Ultrasonic)):
 an **Arduino Nano Every** with **4× HC-SR04**, one per side:
@@ -189,7 +189,7 @@ an **Arduino Nano Every** with **4× HC-SR04**, one per side:
 
 **Opposite-pair pinging** is the key trick: firing all four at once lets an adjacent
 sensor hear another's burst (false short reading); firing one at a time is safe but
-slow. So the board fires **FRONT + BACK together, then RIGHT + LEFT together** — two
+slow. So the board fires **FRONT + BACK together, then RIGHT + LEFT together**; two
 adjacent sensors never sound at the same instant, and the cycle is halved. Distance
 uses a **temperature-compensated speed of sound** (`c = 331.4 + 0.6·T`), a per-sensor
 **median-of-3** kills single fliers, and on a missed echo the sensor **coasts** on
@@ -205,7 +205,7 @@ the board if `loop()` ever stalls.
 > that enum is the one place to fix. Because the ultrasonic board is **5 V** and the
 > Teensy RX is **3.3 V-only**, its TX must be level-shifted into the main board.
 
-### 4.3 Line ring — where is the boundary?
+### 4.3 Line ring: where is the boundary?
 
 **Hardware** ([`PCB/Wiring/Line_PCB.pdf`](../PCB/Wiring/Line_PCB.pdf)): a Teensy 4.1
 with **4× QTR-MD-05A** reflectance arrays = **18 channels** (QTR1–3 give 5 each,
@@ -223,18 +223,18 @@ On the field surface, the **white line reads *lower*** than the green field (raw
 < ~180). A board "sees the line" when **≥ 2** of its channels are white. Three
 sketches share the exact pin map:
 
-- **`Line_PCB_Raw_Reader`** — streams raw ADC for every channel; the calibration tool.
-- **`Line_PCB_Detect`** — per-channel fixed thresholds (~200) with hysteresis, 500 Hz.
+- **`Line_PCB_Raw_Reader`**: streams raw ADC for every channel; the calibration tool.
+- **`Line_PCB_Detect`**: per-channel fixed thresholds (~200) with hysteresis, 500 Hz.
   This is the line sketch that ran at RoboCup 2026 in Incheon.
 - **`Line_PCB_Baseline`** (now in
-  [`Legacy/Firmware/Line_Sensor`](../Legacy/Firmware/Line_Sensor)) — learns each
+  [`Legacy/Firmware/Line_Sensor`](../Legacy/Firmware/Line_Sensor)): learns each
   channel's green level for 1 s at boot, then flags white on a drop of ≥ 5 below that
   baseline, 1 kHz. No per-sensor tuning; this is the easiest to deploy on a new field.
 
 Both detectors emit the **identical 9-byte packet** (§5.3), so the main board decodes
 either with no change.
 
-### 4.4 Camera — where is the goal?
+### 4.4 Camera: where is the goal?
 
 **Hardware/firmware** ([`Firmware/Camera/Goal_Cam.py`](../Firmware/Camera/Goal_Cam.py)):
 an **OpenMV H7**, forward-facing, no mirror. It does the one job no other sensor can:
@@ -244,8 +244,8 @@ exposure/gain/white-balance) so colour thresholds stay stable across a match.
 Each frame it finds the largest **yellow** or **blue** goal blob (LAB thresholds) and
 the largest **dark** blob overlapping it (the keeper), then computes:
 
-- `attackBearing` — `(cx − centre) · HFOV/width`, + = goal to the robot's right.
-- `openCornerBear` — **the aim angle.** If a keeper is present, it splits the goal at
+- `attackBearing`: `(cx − centre) · HFOV/width`, + = goal to the robot's right.
+- `openCornerBear`: **the aim angle.** If a keeper is present, it splits the goal at
   the keeper and aims the centre of the **larger open slice**; with no keeper it aims
   the **far corner**, inset slightly so the ball still goes in.
 - `attackDist` (coarse, focal-length method), `keeperBearing`, `ownGoalBearing`.
@@ -253,7 +253,7 @@ the largest **dark** blob overlapping it (the keeper), then computes:
 **Camera + IR ball fusion.** Both `Goal_Cam.py` and `Goal_Cam_Ball.py` also detect the
 orange ball and put its bearing + coarse distance in the frame (flags bit3 +
 `ballBearing` + `ballDist`, §5.2). The **IR ring stays the primary ball sensor**; the
-main board treats the camera ball as a **short-range cross-check and fallback** — if
+main board treats the camera ball as a **short-range cross-check and fallback**; if
 the IR ring loses the ball the attacker chases the camera ball, and within
 `CAM_BALL_NEAR_CM` (~25 cm) a large camera-vs-IR disagreement makes it trust the camera
 bearing (`USE_CAM_BALL_FUSION`; attacker `camPoll` + fusion block). `Goal_Cam_Ball.py`
@@ -263,7 +263,7 @@ adds a richer ball overlay for tuning. Save the chosen script to the H7 as `main
 > plan, but the **current firmware reads the camera on the main board's Serial2**
 > (RX2 = pin 7), which is what the attacker sketch decodes.
 
-### 4.5 Capture sensor — is the ball in the mouth?
+### 4.5 Capture sensor: is the ball in the mouth?
 
 A fifth **HC-SR04** on the main board looks into the dribbler/capture mouth
 (TRIG = 20, ECHO = 21). When the ball sits in the mouth it reads `< 45 mm`; after 2
@@ -279,7 +279,7 @@ sync bytes differing between links so a mis-wire can't false-lock one stream ont
 another. The **ultrasonic, line, and camera** links all carry an identical **CRC-8
 (polynomial 0x07, init 0x00)**, so the main board rejects any corrupted frame. A
 per-link **stale timeout (~200 ms)** means frozen or dead data is never acted on. The
-**IR** link (§5.4) is the exception — plain delimited ASCII with no checksum.
+**IR** link (§5.4) is the exception: plain delimited ASCII with no checksum.
 
 ### 5.1 Ultrasonic → Main (Serial3, 13 bytes)
 
@@ -314,7 +314,7 @@ The `0xA5/0x5A` sync is deliberately different from the ultrasonic link's
 ### 5.4 IR → Main (Serial4, ASCII)
 
 `"<dir>a\t\r\n<dist>b\t\r\n"`; `a` ends the direction field, `b` ends the frame, and
-`500` means "no ball". This link is **delimited ASCII with no checksum** — the `a`/`b`
+`500` means "no ball". This link is **delimited ASCII with no checksum**: the `a`/`b`
 delimiters and the `500` sentinel are the only framing. The distance field is parsed
 for sync but ignored.
 
@@ -339,16 +339,16 @@ priority each pass:
 4. IDLE
 ```
 
-**Chase.** The ball bearing from the IR ring is classified into a drive sector —
+**Chase.** The ball bearing from the IR ring is classified into a drive sector:
 forward when `|dir| ≥ 150` (the ball reads near ±180 when ahead, by this robot's
-reversed convention), right/left in the side wedges, back around 0 — and the robot
+reversed convention), right/left in the side wedges, back around 0, and the robot
 translates that way at speed 250 while the heading PID keeps it square.
 
 **Boundary escape (the out-of-bounds defence).** A side counts as the **field
 boundary only when both sensors agree**: that side's ultrasonic reads `< 300 mm`
 **and** that direction's QTR board sees the white line. The robot then flees the
 **closest** confirmed boundary (front→back, right→left, etc.). If *either* the line
-or ultrasonic link is stale, no escape fires — the robot never acts on data it can't
+or ultrasonic link is stale, no escape fires; the robot never acts on data it can't
 trust. A side must also persist for **3 consecutive passes** (`AVOID_CONFIRM`) before
 the robot flees, so a single spurious frame can't make it dart out of bounds. This
 two-of-two design is deliberate: an out-of-bounds penalty removes the robot for a
@@ -356,7 +356,7 @@ full minute and voids any goal scored meanwhile, so a **false** boundary trigger
 (needlessly fleeing) and a **missed** one (crossing the line) are both expensive, and
 requiring agreement guards against both.
 
-**Aim — "the turn thing".** The moment the ball is captured the robot freezes its
+**Aim: "the turn thing".** The moment the ball is captured the robot freezes its
 heading, then when the camera reports the goal it sets
 `aimHeading = heading + AIM_TURN_SIGN · openCornerBear` and **spins in place** (drive
 speed 0, only the heading PID turning the chassis) until the open corner is within
@@ -377,15 +377,15 @@ camera); the default match build requires the goal to be seen and aligned.
 `Firmware/Defender/Defender_Full` is a five-state machine:
 `GUARD → TRACK → CLEAR → RECOVER` (plus `STOPPED` for the referee).
 
-- **GUARD** — centre in the mouth (ultrasonic left/right difference) and hold the
+- **GUARD**: centre in the mouth (ultrasonic left/right difference) and hold the
   standoff. When the ball is seen → **TRACK**.
-- **TRACK** — a lateral PID (Kp = 3.0) slides the keeper along the goal to stay in
+- **TRACK**: a lateral PID (Kp = 3.0) slides the keeper along the goal to stay in
   front of the ball, with an **intercept boost** when the ball's bearing is changing
   fast. Hold depth meanwhile. On ball contact → **CLEAR**; if the ball is lost →
   GUARD.
-- **CLEAR** — push forward (`CLEAR_PUSH_VY = 200`) for 450 ms to knock the ball away,
+- **CLEAR**: push forward (`CLEAR_PUSH_VY = 200`) for 450 ms to knock the ball away,
   steering toward the open corner if the camera is fitted → **RECOVER**.
-- **RECOVER** — re-home depth and re-centre, then → GUARD (or on timeout).
+- **RECOVER**: re-home depth and re-centre, then → GUARD (or on timeout).
 
 **Staying on "the D".** No robot may be *fully* inside the penalty area, so the keeper
 rides the **edge** of the goal area rather than sitting in it. The **back ultrasonic**
@@ -406,7 +406,7 @@ The clearing kicker is a four-phase machine tuned shorter than the attacker's:
 
 ---
 
-## 8. Kicking — capture, solenoid, and safety
+## 8. Kicking: capture, solenoid, and safety
 
 The kicker is a relay-switched solenoid on the **48 V** rail (relay IN1 = pin 22,
 **active-HIGH** on this board, VCC 5 V). Capture is the main-board HC-SR04 in the
@@ -418,7 +418,7 @@ mouth. The firmware is deliberately conservative about energising a coil:
   `KICK_COOLDOWN_MS` before it can fire again.
 - **Hard max-on cutoff:** a guard *above* the state machine force-releases the coil if
   it is ever energised longer than `KICK_MAX_ON_MS` (600 ms on the attacker), no
-  matter what — a solenoid must never be left latched on.
+  matter what; a solenoid must never be left latched on.
 - **Boot-safe:** the relay is driven to its release level **before** its pin becomes
   an output, so a mis-set polarity can't hold the coil on at power-up.
 
@@ -454,12 +454,12 @@ The constants most worth knowing, by file:
 |---|---|---|
 | Heading PID | Kp 6.0 / Ki 0 / Kd 0.5 | all main-board sketches |
 | Control loop | 100 Hz | all main-board sketches |
-| `BOUNDARY_MM` | 300 mm | attacker — line+US must agree under this to flee |
-| `AVOID_CONFIRM` | 3 passes | attacker — boundary debounce |
-| `KICK_AIM_TOL_DEG` | 5° | attacker — kick only when open corner is this aligned |
+| `BOUNDARY_MM` | 300 mm | attacker: line+US must agree under this to flee |
+| `AVOID_CONFIRM` | 3 passes | attacker: boundary debounce |
+| `KICK_AIM_TOL_DEG` | 5° | attacker: kick only when open corner is this aligned |
 | `CAPTURE_BALL_MM` | 45 mm | capture mouth "ball present" |
 | `KICK_MS` / cooldown / max-on | 500 / 1500 / 600 ms | attacker kicker |
-| `BACK_STANDOFF_MM` | 220 mm | defender — back-ultrasonic standoff (depth datum) |
+| `BACK_STANDOFF_MM` | 220 mm | defender: back-ultrasonic standoff (depth datum) |
 | `KP_LAT` / `KP_DEPTH` | 3.0 / 1.2 | defender lateral / depth PIDs |
 | IR detect on/off | 60 / 35 | IR hysteresis |
 | IR `NOISE_FLOOR` | 12 | IR ambient rejection |
@@ -470,7 +470,7 @@ The constants most worth knowing, by file:
 
 ## 11. Known caveats (kept honest)
 
-1. **Defender line frame** — `Defender_Full` decodes the same 9-byte mask frame the line
+1. **Defender line frame**: `Defender_Full` decodes the same 9-byte mask frame the line
    boards emit (the old 8-byte depth contract is gone). Depth/standoff is the back
    ultrasonic; the line marks the box edges (§5.4, §7).
 2. **Camera is read on the main board's Serial2**, not the IR-board header on pins
