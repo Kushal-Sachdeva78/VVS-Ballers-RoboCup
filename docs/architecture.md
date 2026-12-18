@@ -75,7 +75,7 @@ frame on Serial1 and allows 300 ms.
 | Ultrasonic board | Serial3 (RX 15, TX 14) | 13 bytes, sync `AA 55` | CRC-8 | 200 ms |
 | Line ring | Serial8 (RX 34) | 9 bytes, sync `A5 5A` | CRC-8 | 200 ms |
 | Camera | Serial2 (RX 7) | 11 bytes, sync `AA 55` | CRC-8 | 200 ms |
-| Communication Module | Serial7 (RX7, TX7), GO/STOP on A12 and A13 | the referee module's own | — | — |
+| Communication Module | Serial7 (RX7, TX7), GO/STOP on A12 and A13 | the referee module's own | - | - |
 | Partner robot (RobotLink) | nRF24L01+ on SPI1 | 8-byte payload, sync `C3 3C` | CRC-8, plus the radio's own CRC | 750 ms without a heartbeat |
 
 ## Power

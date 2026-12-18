@@ -1,9 +1,9 @@
-# Ultrasonic Wall / Obstacle Ranging Board — Arduino Nano Every
+# Ultrasonic Wall / Obstacle Ranging Board: Arduino Nano Every
 
 Firmware for the **Ultrasonic_PCB**: an **Arduino Nano Every (ABX00028,
 ATmega4809)** carrier with **four HC-SR04** sensors, one on each side. It ranges
 the four field walls / nearby robots and streams the four distances to the main
-PCB over a **framed, CRC-checked UART packet** — built for a fast robot on the
+PCB over a **framed, CRC-checked UART packet**, built for a fast robot on the
 **182 cm × 243 cm** field, so the values are *accurate, fast, and correct*.
 
 Two sketches, each opens directly in the **Arduino IDE**:
@@ -11,11 +11,11 @@ Two sketches, each opens directly in the **Arduino IDE**:
 | Folder (open the matching `.ino`) | What it is |
 |---|---|
 | [`Ultrasonic_NanoEvery/`](Ultrasonic_NanoEvery) | **The board firmware.** Pings the 4 sensors, filters, and emits the packet on `Serial1`. |
-| [`Ultrasonic_Receiver_MainBoard/`](Ultrasonic_Receiver_MainBoard) | **Reference parser** for the main board — drop `ultrasonicPoll()` into your main firmware. |
+| [`Ultrasonic_Receiver_MainBoard/`](Ultrasonic_Receiver_MainBoard) | **Reference parser** for the main board: drop `ultrasonicPoll()` into your main firmware. |
 
 ---
 
-## 1. Hardware — pin map (single source of truth)
+## 1. Hardware: pin map (single source of truth)
 
 Read straight from `Ultrasonic_PCB.kicad_pcb` (verified against the routed
 netlist, not guessed). Index order is **clockwise: FRONT, RIGHT, BACK, LEFT**.
@@ -31,18 +31,18 @@ netlist, not guessed). Index order is **clockwise: FRONT, RIGHT, BACK, LEFT**.
 `"Arduino Nano"`. The four sensors sit at the four board edges around the Nano.
 
 **Other nets**
-- **UART to main PCB** — connector **RX** (J2 in the old schematic): pin 1 →
+- **UART to main PCB**: connector **RX** (J2 in the old schematic): pin 1 →
   **D1 (TX)**, pin 2 → **D0 (RX)**. On the Nano Every these are the hardware
   **`Serial1`** UART, so the USB `Serial` stays free for debugging.
-- **Power** — connector **5V** (was J1): pin 1 → **VIN**, pin 2 → **GND**. Every
+- **Power**: connector **5V** (was J1): pin 1 → **VIN**, pin 2 → **GND**. Every
   HC-SR04 `VCC` is tied to the VIN rail, so feed the 5V connector a clean **5 V**
   (HC-SR04 needs 5 V; the Nano Every's regulator also accepts it on VIN). Common
   GND with the main board is required for the UART.
 
 > **"Which sensor is FRONT?"** `FRONT` is defined here as the board edge carrying
 > **U4**. The true forward direction depends on how you bolt the board into the
-> robot. If your nose points at a different edge — or the board is mounted
-> components-down, which swaps LEFT/RIGHT — just re-order the four entries in
+> robot. If your nose points at a different edge (or the board is mounted
+> components-down, which swaps LEFT/RIGHT), just re-order the four entries in
 > `TRIG_PIN[]`/`ECHO_PIN[]` in `config.h` (keep each TRIG+ECHO pair together) so
 > index 0 faces forward, then bench-check (§6).
 
@@ -54,14 +54,14 @@ netlist, not guessed). Index order is **clockwise: FRONT, RIGHT, BACK, LEFT**.
 let an adjacent sensor (only ~5 cm away on the board, 90° apart) hear another's
 burst directly and report a falsely-short distance. Firing strictly **one at a
 time** is safe but slow (up to ~60 ms/cycle). So the firmware pings the two
-**opposite-facing** sensors together — **FRONT+BACK**, then **RIGHT+LEFT**. Two
+**opposite-facing** sensors together: **FRONT+BACK**, then **RIGHT+LEFT**. Two
 adjacent sensors never fire at the same instant (no cross-talk), yet the cycle is
 halved. The two echoes of a pair are timed **concurrently** in a single tight
 polling loop, so there is no interrupt jitter and no second blocking wait.
 
 **Distance.** `distance_mm = echo_µs × c / 2`, with a temperature-compensated
 speed of sound `c = 331.4 + 0.6·T` m/s (`AMBIENT_TEMP_C`, default 20 °C). Timing
-resolution is a few µs ≈ sub-mm — well below the HC-SR04's real ~±1 cm accuracy.
+resolution is a few µs ≈ sub-mm, well below the HC-SR04's real ~±1 cm accuracy.
 
 **Accuracy filtering.** A per-sensor **median-of-3** removes the HC-SR04's
 occasional single-sample fliers at just one sample of lag (ideal for a fast
@@ -71,7 +71,7 @@ it. On a missed echo the sensor **coasts** on its last good value for
 make a wall "blink away" under the main board.
 
 **Range bound.** The field's longest span is 243 cm, so `MAX_RANGE_MM` defaults
-to **2600 mm**. This also caps the per-ping timeout (~16 ms) — anything farther
+to **2600 mm**. This also caps the per-ping timeout (~16 ms); anything farther
 is reported as out-of-range rather than stalling the loop.
 
 **Rate.** A full four-sensor set runs at up to **~50 Hz** (`MEASUREMENT_PERIOD_MS
@@ -103,7 +103,7 @@ Integrity, by design: the **2-byte sync** makes false frame-locks unlikely, the
 **sequence counter** lets it spot dropped packets / a board reset. The 13 bytes
 take ~1.1 ms at 115200, so the link is never the bottleneck.
 
-A human-readable mirror prints on the **USB Serial** (`DEBUG_USB`) for bring-up —
+A human-readable mirror prints on the **USB Serial** (`DEBUG_USB`) for bring-up;
 it does not touch the `Serial1` data link.
 
 ---
@@ -149,7 +149,7 @@ frame. If the main board runs at 3.3 V, level-shift this board's 5 V TX down.
 1. **Sanity.** Power up, open the USB Serial Monitor. Point each side at a wall
    ~30–100 cm away; the matching `F/R/B/L` value should read roughly that
    distance in mm and track as you move the board.
-2. **Confirm the FRONT mapping.** Wave a hand only in front of the robot — only
+2. **Confirm the FRONT mapping.** Wave a hand only in front of the robot: only
    `F` should drop. Repeat per side. If the wrong letter responds, re-order
    `TRIG_PIN[]`/`ECHO_PIN[]` in `config.h` (§1 note).
 3. **Temperature.** For best absolute accuracy set `AMBIENT_TEMP_C` to the room
@@ -159,7 +159,7 @@ frame. If the main board runs at 3.3 V, level-shift this board's 5 V TX down.
    if you need even more rate, drop `MEASUREMENT_PERIOD_MS` toward 15 (watch for
    reverberation artifacts in a small, hard-walled arena).
 
-### Tuning knobs — all in `Ultrasonic_NanoEvery/config.h`
+### Tuning knobs: all in `Ultrasonic_NanoEvery/config.h`
 
 | Knob | Default | Trade-off |
 |---|---|---|
@@ -179,10 +179,10 @@ frame. If the main board runs at 3.3 V, level-shift this board's 5 V TX down.
 
 - **Wall vs. robot is the main board's job.** A single ranging sensor only gives
   distance. The main board can flag "robot" when a side reads *much* shorter than
-  the wall distance expected for the robot's known pose — this firmware gives it
+  the wall distance expected for the robot's known pose; this firmware gives it
   clean, fresh, trustworthy distances + per-sensor status to do that.
 - **HC-SR04 caveats:** ~15° beam, soft/angled surfaces and acute corners can
-  scatter the echo (occasional dropouts — handled by coasting + status). Min
+  scatter the echo (occasional dropouts, handled by coasting + status). Min
   reliable range ~2 cm (values clamp to `MIN_RANGE_MM`).
 - **For maximum cross-talk immunity** at half the rate, ping one sensor per phase
   instead of in opposite pairs (edit `PING_PHASE`/the `loop()` phases).
