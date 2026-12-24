@@ -56,6 +56,7 @@ is made against those facts: score in the goal, never cross the line, stay legal
 |---|---|
 | **Kushal Sachdeva** (Team Leader) | Electronics, firmware and CAD |
 | **Darsh Goel** | Mechanical: assembled both robots, set the sensor positions, helped design the omni wheels |
+| **Aaryan Singhania** (until Nationals) | Base CAD for our Nationals robot, which the 2026 chassis starts from |
 
 Region: **India** · League: **RoboCupJunior Soccer Infrared**
 

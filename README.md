@@ -219,6 +219,7 @@ Logged at 10 readings a second with an earlier version of the code.
 |---|---|
 | **Kushal Sachdeva** (Team Leader) | Electronics, firmware and CAD |
 | **Darsh Goel** | Mechanical: assembled both robots, set the sensor positions, helped design the omni wheels |
+| **Aaryan Singhania** (until Nationals) | Base CAD for our Nationals robot, which the 2026 chassis starts from |
 
 Region: **India** · League: **RoboCupJunior Soccer Infrared**
 
