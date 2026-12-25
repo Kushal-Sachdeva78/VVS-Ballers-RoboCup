@@ -207,8 +207,8 @@ Logged at 10 readings a second with an earlier version of the code.
 
 - **What failed:** at a stall the motor drivers overheated, the ultrasonic board reset when the motors drew current,
   and the IR ring's bearing was unreliable with the ball close to the robot.
-- **What we changed:** with our mentor's help, a separate Nano Every now cuts any motor above about 1 A, a bulk
-  capacitor stopped the ultrasonic resets, and smoothing plus camera fusion fixed the IR ring at short range.
+- **What we changed:** with our mentor's help, a separate Nano Every (Kushal's idea) now cuts any motor above about
+  1 A, a bulk capacitor stopped the ultrasonic resets, and smoothing plus camera fusion fixed the IR ring at short range.
 - **Next version:** wire the referee module's GO signal into `refereeGo()` so role switching resumes cleanly after a
   stoppage, move the current limiting onto the main board, and correct the Power board's `24V_Out1` label in its
   next revision.
