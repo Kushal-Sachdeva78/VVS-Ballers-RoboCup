@@ -77,7 +77,7 @@ as a second integrity layer.
 On its own, each role sketch holds one role.
 [`RobotMain`](../RobotMain/README.md) makes the role a
 **runtime** variable: it wraps each `loop()` body in a function and lets
-`RobotLink.role()` pick. The steps:
+`RobotLink.role()` pick. To do the same in your own sketch:
 
 1. Copy `RobotLink.h` / `RobotLink.cpp` next to your main sketch (or install as a
    library) and `#include "RobotLink.h"`.
