@@ -19,12 +19,12 @@ page.
 
 ## Ball bearing error against distance
 
-![Mean bearing error against ball distance: the IR ring alone reaches about 19 degrees at 10 cm; fused with the camera it stays near 4 to 5 degrees](media/Diagrams/Bearing_Error_Graph.png)
+![Mean bearing error against ball distance: the IR ring alone reaches about 19 degrees at 10 cm; fused with the camera it stays near 3.5 to 5 degrees](media/Diagrams/Bearing_Error_Graph.png)
 
 **Ball bearing error against distance.** The mean bearing error of the IR ring alone
 and of the ring fused with the camera, from 10 to 120 cm. The ring alone is worst
 with the ball close (about 19° at 10 cm); fused with the camera the error stays near
-4-5° across the whole range.
+3.5-5° across the whole range.
 Logged at 10 readings a second with an earlier version of the code.
 
 How the ring computes the bearing and how the camera cross-checks it are on the

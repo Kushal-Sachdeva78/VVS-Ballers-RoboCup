@@ -28,7 +28,7 @@ which fuses everything and drives the wheels and kicker.
    (Teensy 4.1)                  │  • BNO055 heading PID    │                     (Nano Every)
                                  │  • behaviour state mach. │
    Comms module ─Serial7/GO-STOP►│  • 4× DRV8263H omni drive│
-   (referee start/stop)          │  • capture sensor + kick │
+   (referee start/stop)          │  • kicker                │
                                  └─────────────────────────┘
                                         │            │
                                   4 omni wheels   48 V solenoid kicker
@@ -77,7 +77,7 @@ From [`PCB/Wiring/Power_PCB.pdf`](../PCB/Wiring/Power_PCB.pdf) and
 The **48 V** solenoid rail sits exactly at the rules' power ceiling (≤ 48 V DC), the
 hardest legal kick. Logic and motors stay on the lower rails.
 
-On the main board the Teensy 4.1 takes 5 V on VIN; the BNO055, capture HC-SR04 and
+On the main board the Teensy 4.1 takes 5 V on VIN; the BNO055 and
 sensor logic run at 3.3 V; the four motor drivers take 12 V power and 3.3 V logic.
 
 ---
@@ -264,12 +264,6 @@ adds a richer ball overlay for tuning. Save the chosen script to the H7 as `main
 > plan, but the **current firmware reads the camera on the main board's Serial2**
 > (RX2 = pin 7), which is what the attacker sketch decodes.
 
-### 4.5 Capture sensor: is the ball in the mouth?
-
-A fifth **HC-SR04** on the main board looks into the dribbler/capture mouth
-(TRIG = 20, ECHO = 21). When the ball sits in the mouth it reads `< 45 mm`; after 2
-consecutive in-range pings the ball is "captured" and the kicker can arm (§6, §7).
-
 ---
 
 ## 5. Inter-board communication
@@ -407,14 +401,12 @@ The clearing kicker is a four-phase machine tuned shorter than the attacker's:
 
 ---
 
-## 8. Kicking: capture, solenoid, and safety
+## 8. Kicking: solenoid and safety
 
 The kicker is a relay-switched solenoid on the **48 V** rail (relay IN1 = pin 22,
-**active-HIGH** on this board, VCC 5 V). Capture is the main-board HC-SR04 in the
-mouth. The firmware is deliberately conservative about energising a coil:
+**active-HIGH** on this board, VCC 5 V). The firmware is deliberately conservative
+about energising a coil:
 
-- **Capture debounce:** the ball must read `< 45 mm` for 2 consecutive pings before
-  it counts as captured.
 - **Pulse + cooldown:** the coil is on for a fixed `KICK_MS`, then forced to rest for
   `KICK_COOLDOWN_MS` before it can fire again.
 - **Hard max-on cutoff:** a guard *above* the state machine force-releases the coil if
@@ -458,7 +450,6 @@ The constants most worth knowing, by file:
 | `BOUNDARY_MM` | 300 mm | attacker: line+US must agree under this to flee |
 | `AVOID_CONFIRM` | 3 passes | attacker: boundary debounce |
 | `KICK_AIM_TOL_DEG` | 5° | attacker: kick only when open corner is this aligned |
-| `CAPTURE_BALL_MM` | 45 mm | capture mouth "ball present" |
 | `KICK_MS` / cooldown / max-on | 500 / 1500 / 600 ms | attacker kicker |
 | `BACK_STANDOFF_MM` | 220 mm | defender: back-ultrasonic standoff (depth datum) |
 | `KP_LAT` / `KP_DEPTH` | 3.0 / 1.2 | defender lateral / depth PIDs |
@@ -494,7 +485,6 @@ The constants most worth knowing, by file:
 | Motor SLEEP (shared) | 6 |
 | M1 / M2 / M3 / M4 IN1,IN2 | 2,3 / 4,5 / 9,10 / 11,12 |
 | BNO055 IMU (Wire2) | SDA 25, SCL 24 |
-| Capture HC-SR04 | TRIG 20, ECHO 21 |
 | Kicker relay IN1 | 22 |
 | IR link (Serial4 RX) | 16 |
 | Ultrasonic link (Serial3 RX/TX) | 15 / 14 |

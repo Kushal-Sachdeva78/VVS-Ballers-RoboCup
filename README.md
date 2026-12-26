@@ -124,7 +124,7 @@ IR link), keeping the fast sensor loops off the main control CPU.
 
 | Board | MCU | Does | KiCad | Firmware |
 |---|---|---|---|---|
-| **Main** | Teensy 4.1 | Drive (4x DRV8263H), BNO055 IMU, capture sensor, kicker relay, all links | `PCB/Main` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/Main_PCB_2.0.html)) | `Firmware/RobotMain` (built from `Firmware/Attacker` and `Firmware/Defender`) |
+| **Main** | Teensy 4.1 | Drive (4x DRV8263H), BNO055 IMU, kicker relay, all links | `PCB/Main` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Main/Main_PCB_2.0.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/Main_PCB_2.0.html)) | `Firmware/RobotMain` (built from `Firmware/Attacker` and `Firmware/Defender`) |
 | **IR ring** | Teensy 4.1 | 16x TSSP58038 for ball bearing and distance | `PCB/IR` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/IR/IR_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/IR/IR_PCB.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/IR_PCB.html)) | `Firmware/IR_Ball_Sensor/Code2_Calibrated` |
 | **Line ring** | Teensy 4.1 | 4x QTR-MD-05A (18 ch) for white-line detection | `PCB/Line` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Line/Line_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Line/Line_PCB.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/Line_PCB.html)) | `Firmware/Line_Sensor/Line_PCB_Detect` |
 | **Ultrasonic** | Arduino Nano Every | 4x HC-SR04 for wall distances | `PCB/Ultrasonic` ([schematic](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Ultrasonic/Ultrasonic_PCB.kicad_sch) · [board](https://kicanvas.org/?github=https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/blob/main/RoboCup%20Internationals%202025-26/PCB/Ultrasonic/Ultrasonic_PCB.kicad_pcb) · [interactive BOM](https://kushal-sachdeva78.github.io/VVS-Ballers-RoboCup/ibom/Ultrasonic_PCB.html)) | `Firmware/Ultrasonic` |
@@ -194,12 +194,12 @@ limiter it settles near 1.6 A. With it, a Nano Every reads each driver's IPROPI 
 Logged at 10 readings a second with an earlier version of the limiter.
 
 <p align="center">
-  <img src="RoboCup%20Internationals%202025-26/Docs/Images/Diagrams/Bearing_Error_Graph.png" alt="Mean bearing error against ball distance: the IR ring alone reaches about 19 degrees at 10 cm; fused with the camera it stays near 4 to 5 degrees" width="720">
+  <img src="RoboCup%20Internationals%202025-26/Docs/Images/Diagrams/Bearing_Error_Graph.png" alt="Mean bearing error against ball distance: the IR ring alone reaches about 19 degrees at 10 cm; fused with the camera it stays near 3.5 to 5 degrees" width="720">
 </p>
 
 **Ball bearing error against distance.** The mean bearing error of the IR ring alone and of the ring fused with the
 camera, from 10 to 120 cm. The ring alone is worst with the ball close (about 19° at 10 cm); fused with the camera
-the error stays near 4-5° across the whole range.
+the error stays near 3.5-5° across the whole range.
 Logged at 10 readings a second with an earlier version of the code.
 
 ## Lessons and next version

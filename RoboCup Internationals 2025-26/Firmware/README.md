@@ -122,7 +122,7 @@ answers for the logic in the headers above:
   300 mm threshold, the closest side winning, ties, and stale links, written with
   the raw indices and mask bits used on the wires.
 - **Kicker timing:** both roles' state machines on a simulated millisecond clock:
-  the attacker's 2-ping capture, aim gate, 500 ms pulse, 1500 ms rest and 600 ms
+  the attacker's capture check, aim gate, 500 ms pulse, 1500 ms rest and 600 ms
   hard cutoff, and the keeper's 250 ms delay, 100 ms pulse and 2000 ms rest.
 - **IR bearing:** the channel angles, the bearing of a vector, and
   `IRSensor::update()` itself, built for the PC with a stand-in ADC

@@ -25,7 +25,7 @@ Earlier and alternative versions are kept in
 
 ### Control loop and heading hold
 
-The main loop polls every link, the capture sensor and the kicker on each pass, and
+The main loop polls every link and the kicker on each pass, and
 runs the control step at 100 Hz. The BNO055 sits on `Wire2` (address 0x28) in
 IMUPLUS mode: gyro and accelerometer fusion with the magnetometer ignored, so nearby
 motors and steel cannot pull the heading. At boot the firmware averages 20 heading
@@ -63,7 +63,7 @@ order of priority:
 
 ```mermaid
 flowchart TD
-    A{"Ball captured?<br>two pings under 45 mm"} -- yes --> AIM["AIM<br>spin in place until the open corner<br>is within 5°, then kick"]
+    A{"Ball captured?"} -- yes --> AIM["AIM<br>spin in place until the open corner<br>is within 5°, then kick"]
     A -- no --> B{"Boundary confirmed?<br>line and ultrasonic agree<br>for 3 passes"}
     B -- yes --> AVOID["AVOID<br>drive away from the closest<br>confirmed boundary"]
     B -- no --> C{"Ball seen?<br>IR ring, or the camera<br>when the ring loses it"}
@@ -333,7 +333,6 @@ connects to the main board's Serial2.
 | `BOUNDARY_MM` | 300 mm | attacker: line and ultrasonic must agree under this to escape |
 | `AVOID_CONFIRM` | 3 passes | attacker: boundary debounce |
 | `KICK_AIM_TOL_DEG` | 5° | attacker: kick only when the open corner is this close to dead ahead |
-| `CAPTURE_BALL_MM` | 45 mm (attacker), 50 mm (defender) | ball in the capture mouth |
 | `KICK_MS`, cooldown, max-on | 500, 1500, 600 ms | attacker kicker |
 | `BACK_STANDOFF_MM` | 220 mm | defender: back-ultrasonic distance from the goal |
 | `KP_LAT`, `KP_DEPTH` | 3.0, 1.2 | defender lateral and depth PIDs |

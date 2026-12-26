@@ -99,9 +99,8 @@ ring and the camera at the top. The steps follow the robots as built.
     ![Robot 1 from the front](media/Robots/Robot_1_Front_View.jpg){ width="70%" }
 
 7. **Kicker.** The solenoid sits in the capture mouth at the front: a printed mount
-   and coupling line its plunger up with the centre of the ball, and the capture
-   HC-SR04 looks into the mouth. The relay on the main board switches it from the
-   48 V rail.
+   and coupling line its plunger up with the centre of the ball. The relay on the
+   main board switches it from the 48 V rail.
 
 8. **Handle and debug door.** Fit the lifting handle on top. A printed flap in the
    base's side wall opens onto the motors and the wiring inside, so they can be

@@ -18,7 +18,6 @@ flowchart LR
     US["Ultrasonic board<br>Nano Every · 4× HC-SR04"]
     CAM["OpenMV H7 camera"]
     REF["RCJ Communication Module"]
-    CAP["Capture HC-SR04"]
     MAIN["Main board<br>Teensy 4.1 · BNO055"]
     DRV["4× DRV8263H drivers"]
     MOT["4× Pololu 20D gearmotors<br>omni wheels"]
@@ -31,7 +30,6 @@ flowchart LR
     US -->|"Serial3 · 13 bytes · CRC-8"| MAIN
     CAM -->|"Serial2 · 11 bytes · CRC-8"| MAIN
     REF -->|"Serial7 · GO/STOP"| MAIN
-    CAP -->|"TRIG 20 · ECHO 21"| MAIN
     MAIN -->|"IN1/IN2 · SLEEP"| DRV
     DRV --> MOT
     DRV -->|"IPROPI"| LIM
@@ -50,7 +48,7 @@ The block diagram labels the camera frame 9 bytes; the frame the camera sends is
 
 | Board | Microcontroller | Job | Firmware that ran at Incheon | Details |
 |---|---|---|---|---|
-| Main | Teensy 4.1 | Drive (4× DRV8263H), BNO055 heading, capture sensor, kicker relay, every link | `RobotMain` | [Main board](boards/main.md) |
+| Main | Teensy 4.1 | Drive (4× DRV8263H), BNO055 heading, kicker relay, every link | `RobotMain` | [Main board](boards/main.md) |
 | IR ring | Teensy 4.1 | Ball bearing and distance from 16 TSSP58038 receivers | `Code2_Calibrated` | [IR ring](boards/ir.md) |
 | Line ring | Teensy 4.1 | White-line detection with 4× QTR-MD-05A (18 channels) | `Line_PCB_Detect` | [Line ring](boards/line.md) |
 | Ultrasonic | Arduino Nano Every | Wall distances from 4× HC-SR04 | `Ultrasonic_NanoEvery` | [Ultrasonic board](boards/ultrasonic.md) |
@@ -94,7 +92,7 @@ node. Only the positive lead is fused and switched; ground is common to every bo
 
 The rules cap robot power at 48 V DC, so the solenoid rail sits at the legal ceiling
 for the hardest legal kick, while logic and motors stay on the lower rails. On the
-main board the Teensy 4.1 takes 5 V on VIN; the BNO055, the capture HC-SR04 and the
+main board the Teensy 4.1 takes 5 V on VIN; the BNO055 and the
 sensor logic run at 3.3 V; the four motor drivers take 12 V power and 3.3 V logic.
 
 ## Main-board pin map
@@ -104,7 +102,6 @@ sensor logic run at 3.3 V; the four motor drivers take 12 V power and 3.3 V logi
 | Motor SLEEP (shared by all four drivers) | 6 |
 | Motors M1 / M2 / M3 / M4, IN1 and IN2 | 2, 3 / 4, 5 / 9, 10 / 11, 12 |
 | BNO055 IMU (Wire2) | SDA 25, SCL 24 |
-| Capture HC-SR04 | TRIG 20, ECHO 21 |
 | Kicker relay IN1 | 22 |
 | IR link (Serial4 RX) | 16 |
 | Ultrasonic link (Serial3 RX / TX) | 15 / 14 |

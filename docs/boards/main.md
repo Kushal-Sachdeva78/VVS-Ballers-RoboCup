@@ -25,7 +25,7 @@ The first main-board revision is kept in
 | IC1 | Teensy 4.1 | 5 V on VIN from the Power board |
 | J1, J2, J3, J4 | DRV8263H motor-driver carriers, one per wheel, on 13-pin headers | GND, 3.3 V logic, SLEEP, IN1, IN2 and IPROPI for motors 1 to 4 |
 | Gyro_Sensor1 | BNO055 breakout (Adafruit 2472) | 3.3 V, GND, SDA and SCL on Wire2 |
-| Ultrasonic_Sensor1 | header for the capture HC-SR04 in the ball mouth | 3.3 V, TRIG, ECHO, GND |
+| Ultrasonic_Sensor1 | HC-SR04 header | 3.3 V, TRIG, ECHO, GND |
 | Solenoid1 | header for the 1-channel relay module that switches the solenoid | GND, 5 V, IN1 |
 | IR_PCB, Line_PCB, US_PCB, Camera1 | 2-pin link headers | TX and RX of each link |
 | C2, C3 | capacitors (value field 104) | across 3.3 V and across 5 V |
@@ -94,9 +94,6 @@ the wiring PDF and the firmware. Bring up the [Power board](power.md) first.
 - [ ] The kicker relay is active-HIGH on this board (`RELAY_ACTIVE_LOW 0`): the
       coil must stay off from power-up. Check it with the solenoid supply
       disconnected before connecting the 48 V rail.
-- [ ] Hold the ball in the mouth and watch the capture HC-SR04's reading. The
-      attacker counts the ball as captured after two pings in a row under 45 mm;
-      the defender starts its clearing kick when the reading drops under 50 mm.
 - [ ] Connect the IR, line, ultrasonic and camera links one at a time. The attacker's
       debug line marks the ultrasonic, line and camera links `(STALE)` when no valid
       frame has arrived for 200 ms; none should stay stale. For the IR link watch

@@ -18,10 +18,10 @@ Flash the **same** sketch to both robots; they differ only by two `#define`s.
 | `RobotLink.h` / `.cpp` | A copy of the radio module. The master copy is `../Comms/RobotLink`. |
 
 The two `*Role.cpp` are **generated copies**: they're wrapped in anonymous
-namespaces so the two sketches' identical globals (`setMotor`, `crc8`, …) and
-clashing `#define`s (`CAPTURE_BALL_MM` 45 vs 50, the two kicker tables) stay
-isolated and link cleanly. Edit the **canonical** Attacker/Defender sketches and
-regenerate these, not the copies.
+namespaces so the two sketches' identical globals (`setMotor`, `crc8`, …),
+clashing `#define`s and the two kicker tables stay isolated and link cleanly.
+Edit the **canonical** Attacker/Defender sketches and regenerate these, not the
+copies.
 
 To regenerate, run this from the repository root:
 
