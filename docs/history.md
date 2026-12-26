@@ -53,8 +53,7 @@ playing its first tournament. The defender was an EV3 hybrid: the EV3 brick ran 
 with a HiTechnic IR seeker and compass, faster colour sensors, and an Arduino Nano
 kicker (a relay-driven solenoid fired by an ultrasonic capture sensor). The EV3
 brick has only four motor ports and its own colour sensors were slow to catch the
-line, hence the Nano kicker and the faster colour sensors; the defender stayed on the
-EV3 because our IR board was still in testing.
+line, hence the Nano kicker and the faster colour sensors.
 
 [`RoboCup Nationals 2025-26`](https://github.com/Kushal-Sachdeva78/VVS-Ballers-RoboCup/tree/main/RoboCup%20Nationals%202025-26)
 holds the defender's EV3 program and kicker sketch, the attacker's IR-ring code

@@ -6,8 +6,9 @@ behaviours that let the robot chase, aim, shoot, and stay in bounds. Everything 
 is drawn from the firmware in [`Firmware/`](../Firmware) and the wiring in
 [`PCB/Wiring/`](../PCB/Wiring).
 
-> The **attacker** and **defender** are the same robot with different main-board
-> firmware. Sections below cover the shared hardware first, then the two roles.
+> The **attacker** and **defender** are the same robot running the same firmware; only
+> the attacker carries the camera. Sections below cover the shared hardware first, then
+> the two roles.
 
 ---
 

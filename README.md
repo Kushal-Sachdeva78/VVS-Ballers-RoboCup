@@ -96,25 +96,24 @@ team of two. The trophy and finals footage from the 2025-26 Nationals are in the
   the EV3 brick ran DC motors, with a HiTechnic IR seeker and compass, faster colour
   sensors, and an Arduino Nano kicker (a relay-driven solenoid fired by an ultrasonic
   capture sensor). The EV3 brick has only four motor ports and its own colour sensors
-  were slow to catch the line, hence the Nano kicker and the faster colour sensors; the
-  defender stayed on the EV3 because our IR board was still in testing. The attacker's
-  IR-ring code from Nationals is in
+  were slow to catch the line, hence the Nano kicker and the faster colour sensors. The
+  attacker's IR-ring code from Nationals is in
   [`RoboCup Nationals 2025-26/Code/Nationals_IR_Code`](RoboCup%20Nationals%202025-26/Code/Nationals_IR_Code).
 
 ---
 
 ## Internationals 2025-26: the robots at a glance
 
-Both robots share one electronics stack and one chassis; only the role firmware on
-the main board differs.
+Both robots share one electronics stack, one chassis and the same firmware; only the
+attacker carries the camera.
 
 | | Attacker | Defender (goalkeeper) |
 |---|---|---|
 | Job | Win the ball, aim, and shoot the open corner | Hold the goal mouth and clear the ball |
-| Main firmware | `Firmware/Attacker/Attacker_Chase_Aim_Kick_Line` | `Firmware/Defender/Defender_Full` |
+| Main firmware | `Firmware/RobotMain` (attacker role) | `Firmware/RobotMain` (keeper role) |
 | Ball | IR ring (16 sensors) | IR ring |
 | Staying in bounds | **Line ring + ultrasonic fused** boundary escape | **Line** keeps it on the goal-area ("D") line; ultrasonic cross-check |
-| Goal / aim | OpenMV camera to open-corner bearing | (camera optional) |
+| Goal / aim | OpenMV camera to open-corner bearing | No camera |
 | Kicker | 48 V solenoid, camera-gated | Short clearing kick |
 
 ## Electronics: the boards

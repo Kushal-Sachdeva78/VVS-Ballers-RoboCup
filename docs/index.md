@@ -4,8 +4,9 @@
 
 Two autonomous robots, an attacker and a defender (goalkeeper), for the
 **RoboCupJunior Soccer Infrared** league (formerly Lightweight). They chase an
-infrared-emitting ball, find the goal with a camera, kick with a solenoid, and stay
-inside the field using a line-sensor ring backed up by ultrasonic ranging. A team of
+infrared-emitting ball, kick with a solenoid, and stay inside the field using a
+line-sensor ring backed up by ultrasonic ranging. The attacker finds the goal with a
+camera. A team of
 two designed, wired and programmed both robots around five custom boards, with a
 Teensy 4.1 on the main board, and they finished in the **top 10 at RoboCup 2026 in
 Incheon**.
@@ -44,7 +45,7 @@ when it is flashed (see [Firmware](firmware.md#role-switching-robotlink)).
 | Role code | `Attacker_Chase_Aim_Kick_Line` | `Defender_Full` |
 | Ball | IR ring (16 receivers), with the camera as a short-range cross-check | IR ring |
 | Staying in bounds | Escapes a side only when the line ring **and** the ultrasonics agree | Line ring keeps it on the edge of the goal area ("the D"); the back ultrasonic holds its distance from the goal |
-| Goal and aim | OpenMV camera gives the bearing of the open corner | (camera optional) |
+| Goal and aim | OpenMV camera gives the bearing of the open corner | No camera |
 | Kicker | 48 V solenoid, fired only once the ball is held and the open corner is ahead | Short clearing kick |
 
 How each of these works is on the [Architecture](architecture.md) and

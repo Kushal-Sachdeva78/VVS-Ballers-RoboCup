@@ -86,4 +86,4 @@ To get the timed resume, remove the `RobotLink.setRefereeGo(refereeGo());` line:
 RobotLink then never sees a call and falls back to `PROMOTE_RESUME_MS`. To get the
 kick-off behaviour instead, make `refereeGo()` return the GO state; `commsRunning()`
 in `Defender_Full` (behind `USE_COMMS`, off by default) shows how the GO/STOP pins
-are read. The repository does not record whether `RobotMain` ran at Incheon.
+are read. `RobotMain` ran on both robots at Incheon 2026.

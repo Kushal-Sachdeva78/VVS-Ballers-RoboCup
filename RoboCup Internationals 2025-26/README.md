@@ -20,9 +20,9 @@
 
 This folder is the **Internationals 2025-26** season of the VVS Ballers
 RoboCupJunior Soccer robots: the firmware that runs them, the PCBs that make up
-their electronics, and the CAD for their chassis. The robots chase an infrared-emitting ball, find the goal with a
-camera, kick with a solenoid, and stay inside the field using a line-sensor ring
-backed up by ultrasonic ranging.
+their electronics, and the CAD for their chassis. The robots chase an infrared-emitting ball, kick with a
+solenoid, and stay inside the field using a line-sensor ring backed up by ultrasonic
+ranging. The attacker finds the goal with a camera.
 
 In **RoboCupJunior Soccer**, two teams of two robots play autonomous soccer on a
 green field with white boundary lines. A goal is scored when the ball touches the
@@ -66,16 +66,16 @@ Region: **India** · League: **RoboCupJunior Soccer Infrared**
 
 ## The robots at a glance
 
-Both robots share one electronics stack and one chassis; only the role firmware on
-the main board differs.
+Both robots share one electronics stack, one chassis and the same firmware; only the
+attacker carries the camera.
 
 | | Attacker | Defender (goalkeeper) |
 |---|---|---|
 | Job | Win the ball, aim, and shoot the open corner | Hold the goal mouth and clear the ball |
-| Main firmware | `Firmware/Attacker/Attacker_Chase_Aim_Kick_Line` | `Firmware/Defender/Defender_Full` |
+| Main firmware | `Firmware/RobotMain` (attacker role) | `Firmware/RobotMain` (keeper role) |
 | Ball | IR ring (16 sensors) | IR ring |
 | Staying in bounds | **Line ring + ultrasonic fused** boundary escape | **Line** keeps it on the goal-area ("D") line; ultrasonic cross-check |
-| Goal / aim | OpenMV camera → open-corner bearing | (camera optional) |
+| Goal / aim | OpenMV camera → open-corner bearing | No camera |
 | Kicker | 48 V solenoid, camera-gated | Short clearing kick |
 
 ## Electronics: the boards
