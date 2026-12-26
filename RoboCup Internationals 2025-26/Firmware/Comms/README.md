@@ -74,9 +74,10 @@ as a second integrity layer.
 
 ## 4. Integrating into the existing firmware
 
-The current role is compile-time (you flash attacker XOR defender). To make it a
-**runtime** variable, wrap each existing `loop()` body in a function and let
-`RobotLink.role()` pick:
+On its own, each role sketch holds one role.
+[`RobotMain`](../RobotMain/README.md) makes the role a
+**runtime** variable: it wraps each `loop()` body in a function and lets
+`RobotLink.role()` pick. The steps:
 
 1. Copy `RobotLink.h` / `RobotLink.cpp` next to your main sketch (or install as a
    library) and `#include "RobotLink.h"`.
