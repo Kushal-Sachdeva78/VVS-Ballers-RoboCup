@@ -49,7 +49,7 @@ WhatsApp group. Half the funding came from sponsors and half from parents.
 ## 2025-26: Nationals (India), 1st place
 
 Two robots. The attacker was fully custom, a Teensy 4.1 with our own IR ring board,
-and still in testing. The defender was an EV3 hybrid: the EV3 brick ran DC motors,
+playing its first tournament. The defender was an EV3 hybrid: the EV3 brick ran DC motors,
 with a HiTechnic IR seeker and compass, faster colour sensors, and an Arduino Nano
 kicker (a relay-driven solenoid fired by an ultrasonic capture sensor). The EV3
 brick has only four motor ports and its own colour sensors were slow to catch the
