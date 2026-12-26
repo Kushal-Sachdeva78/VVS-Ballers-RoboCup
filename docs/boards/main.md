@@ -35,8 +35,7 @@ The first main-board revision is kept in
 | 5V_Power1, 3.3V_Power1 | supply inputs from the Power board | 5 V and GND, 3.3 V and GND |
 
 The motor drivers take their 12 V motor supply from the Power board; the
-[pin map](../architecture.md#main-board-pin-map) lists every Teensy pin the
-firmware uses.
+[pin map](../architecture.md#main-board-pin-map) lists the main Teensy pins.
 
 ## Motor-current limiter
 
